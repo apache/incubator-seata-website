@@ -31,11 +31,13 @@ Seata Go v2.1.0 is the current stable release, covering AT, TCC, SAGA, and XA mo
 
 ## Stable Version
 
+The source archive below is the official Apache Seata Go (incubating) release. Go Modules provides a convenient way to add the SDK to an application; the signed source archive remains available for independent release verification.
+
 ```mdx-code-block
 <section class="full_width_table_section">
 ```
 
-| Version | Source                                                                                                                                                                                                                                                                                                                                                                                                                         | Release Notes                                                                        | Reference Docs        |
+| Version | Source release                                                                                                                                                                                                                                                                                                                                                                                                                         | Release Notes                                                                        | Reference Docs        |
 | ------- |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------| ----------------------|
 | 2.1.0 | [incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512) | [v2.1.0 changelog](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) | [Samples & docs](https://github.com/apache/incubator-seata-go-samples) |
 
@@ -53,32 +55,36 @@ Seata Go v2.1.0 is the current stable release, covering AT, TCC, SAGA, and XA mo
 - Verify dependency integrity before committing: `go list seata.apache.org/seata-go/v2/...`.
 
 ## Verify the releases
-It is crucial to verify the integrity of downloaded artifacts using GPG signatures or SHA checksums. Download the KEYS, `.asc`, and `.sha512` files directly from the Apache distribution directory rather than mirrors.
 
-### Verify Signatures
-1. Download the signatures [KEYS](https://downloads.apache.org/incubator/seata/KEYS) and the desired release files with their `.asc` signatures.
-2. Import the public keys:
-   ```bash
-   gpg --import KEYS
-   ```
-3. Validate each artifact, for example:
-   ```bash
-   gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-src.tar.gz
-   ```
-   A result similar to the following indicates a valid signature:
-   ```bash
-   gpg: Signature made Thu Feb 12 11:51:50 2026 CST
-   gpg:                using RSA key 0EF4C22256EF22519F9FB280B29581E977CD3E1E
-   gpg: Good signature from "xxx" [ultimate]
-   ```
+Verify the downloaded archive before using it. SHA-512 checksums detect incomplete or changed downloads; OpenPGP signatures verify that the archive was signed by the corresponding key. A checksum alone does not authenticate the publisher.
 
-### Verify Checksums
-1. Download the `.sha512` file corresponding to the artifact.
-2. Run the checksum validation:
-   ```bash
-   shasum -c incubator-seata-go-v2.1.0-src.tar.gz.sha512
-   ```
-   Output ending with `OK` confirms the archive is intact.
+Download [KEYS](https://downloads.apache.org/incubator/seata/KEYS), the `.asc` signature and the `.sha512` checksum directly from the Apache distribution directory using the links above. KEYS contains public keys; it is not a signature file.
+
+### Verify signatures
+
+Import the public keys:
+
+```bash
+gpg --import KEYS
+```
+
+Run the command for each archive you downloaded:
+
+```bash
+gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-src.tar.gz
+```
+
+A `Good signature` result verifies the signature against the imported key. Also confirm the signer's key fingerprint; importing KEYS does not by itself establish trust in a key. See the [ASF verification guide](https://www.apache.org/info/verification.html) for details.
+
+### Verify checksums
+
+Keep each archive and its `.sha512` file in the same directory, then run the matching command:
+
+```bash
+shasum -a 512 -c incubator-seata-go-v2.1.0-src.tar.gz.sha512
+```
+
+An `OK` result confirms that the archive matches the published checksum.
 
 ## Additional Resources
 - Seata Go repository: [apache/incubator-seata-go](https://github.com/apache/incubator-seata-go)
