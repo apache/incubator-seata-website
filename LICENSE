@@ -199,3 +199,14 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+Third-party assets distributed with the website
+
+The KaTeX 0.5.1 fonts in static/font/ are licensed under the SIL Open Font
+License 1.1. See static/font/KaTeX-LICENSE.txt for the copyright notices,
+reserved font names and license terms.
+
+The React, React DOM, React Router DOM, Moment.js and Ant Design files in
+static/saga-designer-legacy/dist/ are licensed under the MIT license. See
+static/saga-designer-legacy/dist/THIRD-PARTY-LICENSES.txt for their notices
+and license terms.
