@@ -1,42 +1,74 @@
 ---
 title: New contributor guide
 keywords: [Seata, contributor]
-description: This is a guide for new comers who wants to contribute to Seata.
+description: Getting started with contributions and reviews in Apache Seata.
 ---
 
 # New contributor guide
 
-This is a guide for new comers who wants to contribute to Apache Seata™ (incubating).
+Anyone can contribute to Apache Seata™ (incubating). Code, documentation, translations,
+reproductions, tests, user support and constructive reviews all help the community.
 
-### Subscribe to the mailing list
+## Join the discussion
 
-- subscribe: dev-subscribe@seata.apache.org
-- unsubscribe: dev-unsubscribe@seata.apache.org
+Subscribe by emailing [dev-subscribe@seata.apache.org](mailto:dev-subscribe@seata.apache.org)
+and following the confirmation instructions. Read the
+[public dev mailing-list archive](https://lists.apache.org/list.html?dev@seata.apache.org).
+To unsubscribe, email [dev-unsubscribe@seata.apache.org](mailto:dev-unsubscribe@seata.apache.org).
 
-### Reporting issue
+## Report a problem or propose a change
 
-You can always reporting an issue to Seata via Github [Issues](https://github.com/apache/incubator-seata/issues).
+Search existing [issues](https://github.com/apache/incubator-seata/issues) and
+[pull requests](https://github.com/apache/incubator-seata/pulls) first. Use the
+[issue chooser](https://github.com/apache/incubator-seata/issues/new/choose) for bug reports
+or feature requests, and [Q&A discussions](https://github.com/apache/incubator-seata/discussions/categories/q-a)
+for usage questions. Include the version, environment, observed and expected behavior,
+and reproduction steps when reporting a bug. Remove credentials and private data.
 
-If you are reporting bugs, please refer to the issue report [template](https://github.com/apache/incubator-seata/issues/new?template=BUG_REPORT.md).
+Report suspected vulnerabilities privately using the
+[security policy](https://github.com/apache/incubator-seata/security/policy), not a public issue.
+Discuss substantial design changes on `dev@seata.apache.org` and link the discussion in the issue or PR.
 
-If you are reporting feature, please refer to the issue report [template](https://github.com/apache/incubator-seata/issues/new?template=FEATURE_REQUEST.md).
+## Send a pull request
 
-If you are reporting regular issues, like raise an question, you can open an [regular issue](https://github.com/apache/incubator-seata/issues/new).
-
-### Sending pull request
-
-* Follow the checklist in the [pull request template](https://github.com/apache/incubator-seata/blob/develop/.github/PULL_REQUEST_TEMPLATE.md)
-* Before you sending out the pull request, please sync your forked repository with remote repository, this will make your pull request simple and clear. See guide below:
+The current Java development branch is `2.x`. Check the target repository's default branch
+and contribution instructions before starting; other Seata repositories have different branches.
+In a clean clone of your fork, add the upstream remote once, then create a topic branch:
 
 ```sh
-git remote add upstream git@github.com:apache/incubator-seata.git
+git remote add upstream https://github.com/apache/incubator-seata.git
 git fetch upstream
-git rebase upstream/master
-git checkout -b your_awesome_patch
-... add some work
-git push origin your_awesome_patch
+git switch -c your_awesome_patch upstream/2.x
+# Make and commit your changes.
+git push -u origin your_awesome_patch
 ```
 
-### Code convention
+Open the PR against `apache/incubator-seata:2.x`. Follow the current
+[contributing guide](https://github.com/apache/incubator-seata/blob/2.x/CONTRIBUTING.md),
+[build instructions](https://github.com/apache/incubator-seata/blob/2.x/BUILDING.md) and
+[PR checklist](https://github.com/apache/incubator-seata/blob/2.x/.github/PULL_REQUEST_TEMPLATE.md).
+Link the issue, explain the behavior changed and provide the commands/results used to validate it.
+Keep the change focused and record it in the required English and Chinese changelogs.
 
-Please check the [CONTRIBUTING.md](https://github.com/apache/incubator-seata/blob/develop/CONTRIBUTING.md) for code convention.
+## Help review a pull request
+
+Commit access is not required to read a patch, reproduce a bug, run tests or leave useful review feedback.
+Choose an [open PR](https://github.com/apache/incubator-seata/pulls) in an area you know:
+
+1. Read its issue and design discussion, then identify the affected behavior and compatibility risks.
+2. Check the current head commit. Record that commit, your environment, commands and results when testing.
+3. Leave concrete feedback on the PR, distinguishing a blocking correctness concern from a suggestion or question.
+4. State what you reviewed and what remains untested. Revisit relevant feedback when the author updates the patch.
+
+A useful review can be narrow: validating documentation instructions or adding a reproduction is valuable.
+A review does not grant merge permission or replace the repository's required approvals and checks.
+If you cannot finish, leave a short handoff describing what is done and where another reviewer can help.
+For a PR awaiting attention, ask on `dev@seata.apache.org` with its link and a concise summary of the remaining review.
+
+## Grow your responsibilities
+
+Sustained helpful contributions build community trust, including work beyond code.
+The [committer nomination guide](../ppmc-guide/nominate-committer_dev.md) and
+[PPMC nomination guide](../ppmc-guide/nominate-ppmc_dev.md) describe the nomination process.
+There is no automatic promotion based on a PR count. Personnel deliberations belong on the private list;
+public contributions and constructive collaboration give the community evidence to consider.
