@@ -6,6 +6,8 @@ description: Consul Registry Center.
 
 # Consul Registry
 
+## Overview {#reading-overview}
+
 Consul is an important registry implementation in the Seata component.
 
 This article is based on Seata 1.4.2 and registers Seata to Consul with file as the configuration center.
@@ -36,7 +38,7 @@ Download [Seata 1.4.2 release](https://github.com/apache/incubator-seata/release
 
 Modify the corresponding configuration center in /conf/registry.conf, and refer to the rest of the [configuration](https://github.com/apache/incubator-seata/blob/develop/script/client/conf/registry.conf).
 
-```
+```text
 registry {
   type = "consul"
 

@@ -6,6 +6,11 @@ description: Seata upgrade.
 
 # 版本升级指南
 
+升级前，请依次阅读当前版本与目标版本之间的各版本注意事项。
+
+<details>
+<summary>展开版本索引</summary>
+
 <a href="#12" target="_self">12. 升级到 seata 2.7 有哪些兼容性事项是需要注意的？</a>
 <br/>
 
@@ -43,7 +48,9 @@ description: Seata upgrade.
 <a href="#1" target="_self">1. 0.8、0.9版本如何升级到1.0版本？</a>
 <br/>
 
-------
+</details>
+
+## 各版本注意事项 {#reading-notes}
 
 <h3 id='12'>12. 升级到 seata 2.7 有哪些兼容性事项是需要注意的？</h3>
 <details>

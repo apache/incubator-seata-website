@@ -6,14 +6,14 @@ description: Seata AT mode.
 
 #  Seata AT mode
 
-# The basic idea
+## The basic idea
 
-## Prerequisite
+### Prerequisite
 
 - Relational databases that support local ACID transaction.
 - Java applications that access database via JDBC.
 
-## Overall mechanism
+### Overall mechanism
 
 Evolution from the two phases commit protocol:
 
@@ -22,7 +22,7 @@ Evolution from the two phases commit protocol:
   - for commit case, do the work asynchronously and quickly.
   - for rollback case, do compensation, base on the rollback log created in the phase 1.
 
-# Write isolation
+## Write isolation
 
 - The **global lock** must be acquired before committing the local transaction of phase 1. 
 - If the **global lock** is not acquired, the local transaction should not be committed.
@@ -48,7 +48,7 @@ However, now the local lock is held by tx2 which hopes to acquire the **global l
 
 Because the **global lock** is held by tx1 during the whole process, there isn't no problem of **dirty write**.
 
-# Read isolation
+## Read isolation
 
 The isolation level of local database is **read committed** or above, so the default isolation level of the global transaction is **read uncommitted**.
 
@@ -60,7 +60,7 @@ The **global lock** is be applied during the execution of SELECT FOR UPDATE stat
 
 For the performance consideration, Fescar only does proxy work for SELECT FOR UPDATE. For the general SELECT statement, do nothing.
 
-# Work process
+## Work process
 
 Take an example to illustrate it.
 
@@ -78,7 +78,7 @@ The sql of branch transaction in AT mode:
 update product set name = 'GTS' where name = 'TXC';
 ```
 
-## Phase 1
+### Phase 1
 
 Process:
 
@@ -160,7 +160,7 @@ Got the after image:
 7. Commit local transaction: commit the update of PRODUCT table and the insert of UNDO_LOG table in the same local transaction.
 8. Report the result of step 7 to TC.
 
-## Phase 2 - Rollback case
+### Phase 2 - Rollback case
 
 1. After receive the rollback request from TC, begin a local transaction, execute operation as following.
 2. Retrieve the UNDO LOG by XID and Branch ID. 
@@ -173,14 +173,14 @@ update product set name = 'TXC' where id = 1;
 
 5. Commit local transaction, report the result of execution of local transaction(The rollback result of the Branch transaction) to TC.
 
-## Phase 2 - Commit case
+### Phase 2 - Commit case
 
 1. After receive the commit request from TC, put the request into a work queue, return success to TC immediately. 
 2. During the phase of doing the asynchronous work in the queue, the UNDO LOGs are deleted in batch way.
 
-# Appendix
+## Appendix
 
-## Undo log table
+### Undo log table
 
 UNDO_LOG Table：there is a little bit difference on the data type for different databases.
 

@@ -8,7 +8,7 @@ description: Seata SQL Decoration
 
 Seata's isolation level defaults to read uncommitted. In this mode, the SQL decoration usage of select statements in this article table is supported. Using for update proxy can make Seata achieve read committed. In this mode, the usage of select statements can only be partially supported.
 
-### DML Statement Support
+## DML Statement Support
 
 | Type         | SQL Example                                           | Supported or not                                                       |
 | :----------- | :---------------------------------------------------- | :--------------------------------------------------------------------- | --- |
@@ -18,7 +18,7 @@ Seata's isolation level defaults to read uncommitted. In this mode, the SQL deco
 | BETWEEN      | `UPDATE ... WHERE col_name1 BETWEEN expr1 AND expr2`  | Yes                                                                    |
 | ON DUPLICATE | `INSERT INTO tb1_name [(col_name,...)]VALUES (\{expr  | DEFAULT},...),(...),...[ ON DUPLICATE KEY UPDATE col_name=expr, ... ]` | Yes |
 
-### Select Statement Support
+## Select Statement Support
 
 | Type                                       | SQL Example                                                                                                                  | Read Uncommitted | Read Committed |
 | :----------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- | :--------------- | :------------- |

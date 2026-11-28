@@ -6,6 +6,8 @@ description: Consul 注册中心。
 
 # Consul 注册中心
 
+## 概述 {#reading-overview}
+
 Consul 是 Seata 组件中重要的注册中心实现
 
 本文基于 Seata 1.4.2，把 Seata 注册到 Consul 上，以 file 作为配置中心
@@ -37,7 +39,7 @@ Client 端则需要增加 Maven 依赖以及配置
 
 在 /conf/registry.conf 中修改对应配置中心，其余[配置参考](https://github.com/apache/incubator-seata/blob/develop/script/client/conf/registry.conf)
 
-```
+```text
 registry {
   type = "consul"
 

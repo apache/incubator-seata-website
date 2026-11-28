@@ -9,6 +9,10 @@ date: 2019-11-25
 
 # Deploy Seata Server By Docker
 
+## Overview {#reading-overview}
+
+Run Seata Server in a container. Choose an explicit image tag, start the service, then apply the configuration needed by your registry and storage setup.
+
 [View 1.4.2 Legacy Guide](./deploy-by-docker-142)
 
 ## Precautions and Image Tags

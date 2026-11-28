@@ -6,6 +6,8 @@ description: Seata事务隔离
 
 # Seata事务隔离
 
+## 概述 {#reading-overview}
+
 > 本文目标：帮助用户明白使用Seata **AT模式**时，该如何正确实现事务隔离，防止脏读脏写。
 >
 > **希望读者在阅读本文前，已阅读过seata官网中对AT模式的介绍，并且对数据库本地锁有所了解**
@@ -181,7 +183,7 @@ class DbServiceA {
 
 ---
 
-# **源码展示**
+## **源码展示**
 ```java
 @Service
 public class StorageService {
@@ -231,7 +233,7 @@ public class StorageService {
   - 带有`@GlobalTransactional`如何处理
   - 带有`@GlobalLock`如何处理
 
-## **DataSourceProxy的作用**
+### **DataSourceProxy的作用**
 
 DataSourceProxy帮助我们获得几个重要的代理对象
 
@@ -295,7 +297,7 @@ DataSourceProxy帮助我们获得几个重要的代理对象
     
     ```
 
-## **通过`ConnectionProxy.prepareStatement(...)`获得`StatementProxy`**
+### **通过`ConnectionProxy.prepareStatement(...)`获得`StatementProxy`**
 
   ```java
   package io.seata.rm.datasource;
@@ -359,7 +361,7 @@ DataSourceProxy帮助我们获得几个重要的代理对象
   > **`RootContext.getBranchType()`的返回值怎么会是AT？**
   
 
-## **`StatementProxy.execute()`的处理逻辑**
+### **`StatementProxy.execute()`的处理逻辑**
 
 - 当调用`io.seata.rm.datasource.StatementProxy.execute()`会将sql交给`io.seata.rm.datasource.exec.ExecuteTemplate.execute(...)`处理。
     ```java
@@ -773,7 +775,7 @@ DataSourceProxy帮助我们获得几个重要的代理对象
            }
         ```
 
-## **`ConnectionProxy.commit()`的处理逻辑**
+### **`ConnectionProxy.commit()`的处理逻辑**
 ```java
 public class ConnectionProxy extends AbstractConnectionProxy {
 
@@ -900,7 +902,7 @@ public class ConnectionProxy extends AbstractConnectionProxy {
 - 除了以上情况（`else`分支）
     - 让数据库commit本次事务
 
-## 介绍`RootContext`
+### 介绍`RootContext`
 我们在上面留下了3个“扣儿”，现在到了结合`RootContext`源码来解答的时候。
 1. **`RootContext.getBranchType()`的返回值怎么会是AT？**  
    该方法的判断逻辑是：只要判断出**当前处于全局事务中**（即，只要有地方调用过`RootContext.bind(xid)`）, 就会返回默认`BranchType.AT`
@@ -1077,7 +1079,7 @@ public class ConnectionProxy extends AbstractConnectionProxy {
     在看过代码后，我们知道，只要有地方在`RootContext`中设置了xid，或`bindGlobalLockFlag()`,就会识别成不同的状态。
     那么哪儿调用的呢？答案就在下方的`GlobalTransactionalInterceptor`中。
 
-## **`GlobalTransactionalInterceptor`处理带有`@GlobalTransactional`或`@GlobalLock`的方法**
+### **`GlobalTransactionalInterceptor`处理带有`@GlobalTransactional`或`@GlobalLock`的方法**
 带有`@GlobalTransactional`和`@GlobalLock`的方法会被代理，交给`GlobalTransactionalInterceptor`处理
 ```java
 public class GlobalTransactionalInterceptor implements ConfigurationChangeListener, MethodInterceptor {
@@ -1108,7 +1110,7 @@ public class GlobalTransactionalInterceptor implements ConfigurationChangeListen
 
 ```
 
-### **先看处理`@GlobalTransactional`**
+#### **先看处理`@GlobalTransactional`**
 
 ```java
 public class GlobalTransactionalInterceptor implements ConfigurationChangeListener, MethodInterceptor {
@@ -1225,7 +1227,7 @@ public class DefaultGlobalTransaction implements GlobalTransaction {
 ```
 看到了吗？`RootContext.bind(xid);`
 
-### **接着看处理`@GlobalLock`**
+#### **接着看处理`@GlobalLock`**
 ```java
 public class GlobalTransactionalInterceptor implements ConfigurationChangeListener, MethodInterceptor {
 

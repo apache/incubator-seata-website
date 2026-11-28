@@ -6,6 +6,8 @@ description: Seata Transaction Isolation
 
 # Seata Transaction Isolation
 
+## Overview {#reading-overview}
+
 > This article aims to help users understand how to correctly implement transaction isolation when using Seata **AT mode** to prevent dirty reads and writes.
 >
 > **It is expected that readers have already read the introduction to the AT mode on the Seata official website and have an understanding of local database locks.**
@@ -181,7 +183,7 @@ class DbServiceA {
 
 ---
 
-# **Source Code Display**
+## **Source Code Display**
 ```java
 @Service
 public class StorageService {
@@ -231,7 +233,7 @@ Although this code looks very basic and does not use the persistence layer frame
    - How to handle with `@GlobalTransactional`
    - How to deal with `@GlobalLock`
 
-## **The role of DataSourceProxy**
+### **The role of DataSourceProxy**
 
 DataSourceProxy helps us obtain several important proxy objects
 
@@ -299,7 +301,7 @@ DataSourceProxy helps us obtain several important proxy objects
     
     ```
 
-## **Get `StatementProxy` through `ConnectionProxy.prepareStatement(...)`**
+### **Get `StatementProxy` through `ConnectionProxy.prepareStatement(...)`**
 
   ```java
   package io.seata.rm.datasource;
@@ -364,7 +366,7 @@ DataSourceProxy helps us obtain several important proxy objects
   > First, let's raise a question here, and explain it later.  
   > **How could `RootContext.getBranchType()` return AT?**
 
-## **Processing logic for `StatementProxy.execute()`**
+### **Processing logic for `StatementProxy.execute()`**
 
 - When calling `io.seata.rm.datasource.StatementProxy.execute()`, the SQL will be handed over to `io.seata.rm.datasource.exec.ExecuteTemplate.execute(...)` for processing.
     ```java
@@ -774,7 +776,7 @@ DataSourceProxy helps us obtain several important proxy objects
            }
         ```
 
-## **Processing Logic of `ConnectionProxy.commit()`**
+### **Processing Logic of `ConnectionProxy.commit()`**
 ```java
 public class ConnectionProxy extends AbstractConnectionProxy {
 
@@ -902,7 +904,7 @@ public class ConnectionProxy extends AbstractConnectionProxy {
 - Other than the above cases (the `else` branch)
     - Let the database commit the current transaction.
 
-## Introduction to `RootContext`
+### Introduction to `RootContext`
 
 We left three "clues" above, now it's time to answer them in conjunction with the `RootContext` source code.
 1. **How could the return value of `RootContext.getBranchType()` be AT?**  
@@ -1079,7 +1081,7 @@ We left three "clues" above, now it's time to answer them in conjunction with th
     After looking at the code, we know that as long as somewhere in `RootContext` sets xid, or `bindGlobalLockFlag()`, it will be recognized as a different state.
     So where is it called? The answer is in the `GlobalTransactionalInterceptor` below.
 
-## **`GlobalTransactionalInterceptor` handles methods with `@GlobalTransactional` or `@GlobalLock`**
+### **`GlobalTransactionalInterceptor` handles methods with `@GlobalTransactional` or `@GlobalLock`**
 Methods with `@GlobalTransactional` and `@GlobalLock` will be proxied and handled by `GlobalTransactionalInterceptor`
 ```java
 public class GlobalTransactionalInterceptor implements ConfigurationChangeListener, MethodInterceptor {
@@ -1111,7 +1113,7 @@ public class GlobalTransactionalInterceptor implements ConfigurationChangeListen
 ```
 
 
-### **First, handle `@GlobalTransactional`**
+#### **First, handle `@GlobalTransactional`**
 
 ```java
 public class GlobalTransactionalInterceptor implements ConfigurationChangeListener, MethodInterceptor {
@@ -1229,7 +1231,7 @@ public class DefaultGlobalTransaction implements GlobalTransaction {
 ```
 See `RootContext.bind(xid);`
 
-### **Continue to handle `@GlobalLock`**
+#### **Continue to handle `@GlobalLock`**
 ```java
 public class GlobalTransactionalInterceptor implements ConfigurationChangeListener, MethodInterceptor {
 

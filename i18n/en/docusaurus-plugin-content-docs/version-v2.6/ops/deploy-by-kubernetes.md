@@ -9,6 +9,10 @@ date: 2019-12-01
 
 # Deploy Seata Server with Kubernetes
 
+## Overview {#reading-overview}
+
+Use the manifests below to deploy Seata Server in an existing Kubernetes cluster. Review the service and configuration settings before applying them; NamingServer deployment is described separately on this page.
+
 :::tip Production Recommendation
 For production Kubernetes deployments (especially Raft clusters and automated lifecycle operations), consider using the official [Apache Seata K8s Operator (`incubator-seata-k8s`)](https://github.com/apache/incubator-seata-k8s).
 :::

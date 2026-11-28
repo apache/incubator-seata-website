@@ -9,6 +9,10 @@ date: 2022-09-06
 
 # 使用 Docker Compose 部署 Seata Server
 
+## 概述 {#reading-overview}
+
+选择注册中心与存储组合，准备对应配置，再启动下方匹配的 Docker Compose 示例。各示例是不同的部署方案。
+
 [查看 1.4.2 及以前历史版本](./deploy-by-docker-compose-142)
 
 ## 注意事项

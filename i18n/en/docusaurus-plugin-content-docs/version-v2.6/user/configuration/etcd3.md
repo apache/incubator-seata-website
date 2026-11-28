@@ -6,6 +6,8 @@ description: Etcd3 Configuration Center.
 
 # Etcd3 Configuration Center
 
+## Overview {#reading-overview}
+
 Etcd3 is an important configuration center implementation in the Seata component.
 
 ## Prerequisites
@@ -50,7 +52,7 @@ seata:
 
 Add the corresponding configuration center to the [registry.conf](https://github.com/apache/incubator-seata/blob/develop/script/server/config/registry.conf) file. For other configurations, please refer to the [Configuration Reference](https://github.com/apache/incubator-seata/tree/develop/script/server).
 
-```
+```text
 config {
   type = "etcd3"
 

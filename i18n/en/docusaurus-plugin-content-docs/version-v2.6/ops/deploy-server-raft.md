@@ -6,6 +6,8 @@ description: Deploy a high-availability Seata cluster using Seata-Raft mode with
 
 # Deploying Server-Raft
 
+## Overview {#reading-overview}
+
 Seata-Raft integrates storage and computation into a self-contained high-availability transaction store mode with high performance, easy scaling, and no external database requirement. For architectural details, see [Seata-Raft Detailed Explanation](/blog/seata-raft-detailed-explanation).
 
 Seata-Raft supports two service discovery options:

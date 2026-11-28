@@ -6,6 +6,8 @@ description: 通过一个微服务示例，15 分钟快速上手 Seata。
 
 # 快速开始
 
+## 概述 {#reading-overview}
+
 本指南将通过一个实际的微服务示例，帮助您快速上手 Seata。您将学习如何将 Seata 集成到分布式系统中，并实现分布式事务管理。
 
 **预计用时：** 15-20 分钟
@@ -295,7 +297,7 @@ bin\seata-server.bat -p 8091 -h 127.0.0.1 -m file
 
 您应该看到类似以下的输出：
 
-```
+```text
 Server started, listen port: 8091
 ```
 

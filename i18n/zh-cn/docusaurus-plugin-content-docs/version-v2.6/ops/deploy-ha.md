@@ -9,6 +9,8 @@ date: 2020-04-10
 
 # Seata 高可用部署
 
+## 概述 {#reading-overview}
+
 Seata 2.x 提供两种主流的高可用（HA）部署架构，可根据业务基础设施选择：
 
 | 方案 | 核心机制 | 外部组件依赖 | 适用场景 |
@@ -208,6 +210,8 @@ data:
 
 ## NamingServer 高可用提示
 
-若注册中心使用 `seata-namingserver`，可部署多个 NamingServer 实例，并在 Server 与 Client 端的 `seata.registry.seata.server-addr` 中使用英文逗号分隔配置多个节点地址（如 `192.168.0.10:8081,192.168.0.11:8081`）。NamingServer 节点间会自动同步事务分组映射关系，详情参见 [部署 NamingServer](./deploy-namingserver) 与 [Namingserver 注册中心文档](../user/registry/namingserver)。
+若注册中心使用 `seata-namingserver`，可部署多个 NamingServer 实例，并在 Server 与 Client 端的 `seata.registry.seata.server-addr` 中使用英文逗号分隔配置多个节点地址（如 `192.168.0.10:8081,192.168.0.11:8081`）。
+
+NamingServer 节点间会自动同步事务分组映射关系，详情参见 [部署 NamingServer](./deploy-namingserver) 与 [Namingserver 注册中心文档](../user/registry/namingserver)。
 
 更多高可用部署实践可参考博客 [Seata 高可用部署实践](/blog/seata-ha-practice)。

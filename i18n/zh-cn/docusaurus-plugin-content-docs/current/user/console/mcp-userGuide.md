@@ -5,22 +5,22 @@ description: 对Seata MCP Server使用进行讲解
 ---
 # Seata-MCP-Server使用文档
 
-# 1. MCP Server概述
+## 1. MCP Server概述
 
 MCP (Model Context Protocol) 是一个开放协议，用于标准化应用程序如何向 LLM 提供上下文。可以将 MCP 想象成 AI 应用程序的 USB接口。就像 USB为设备连接各种外设和配件提供标准化方式一样，MCP 为 AI 模型连接不同的数据源和工具提供了标准化的方式。
 
 本功能基于 Apache Seata 架构，集成 MCP（Model Context Protocol）服务，实现 LLM 与 Seata Console 的对接，提供 AI 增强的事务管控能力。实现通过自然语言交互和智能分析，帮助用户更高效地完成事务管理。
 
-# 2. 系统设计
+## 2. 系统设计
 
-## 2.1 总体架构
+### 2.1 总体架构
 
 - Seata Console：作为用户鉴权入口，拦截所有MCP请求并作权限管控
 - Seata MCP Server：作为协议桥梁以及MCP传输实现，处理来自MCP Client以及LLM的请求，调用Seata或数据库等后端资源
 - Seata Server：负责分布式事务协调与管理
 - Seata NamingServer：负责TC节点的注册发现，给MCP Server提供可用TC节点选择，实现MCP/Console请求转发至TC节点
 
-## 2.2 Seata MCP Server是如何请求Seata TC节点接口并获取相关数据的
+### 2.2 Seata MCP Server是如何请求Seata TC节点接口并获取相关数据的
 
 - 通过Seata NamingServer的TC节点注册发现功能，使得MCP Server可以请求NamingServer的namespace接口获取可用TC节点信息
 - 之后有关向TC节点获取/修改数据（如获取修改事务/锁信息，获取运行日志等）的操作，都需要传入**NameSpaceDetail** (包含指定一个TC节点的必要信息：namespace、cluster、vGroup)，来指定对应要操作的TC节点
@@ -28,7 +28,7 @@ MCP (Model Context Protocol) 是一个开放协议，用于标准化应用程序
 
 ![img](/img/console/mcp-architecture-cn.png)
 
-## 2.3 模块划分
+### 2.3 模块划分
 
  **事务管理模块**
 
@@ -45,15 +45,15 @@ MCP (Model Context Protocol) 是一个开放协议，用于标准化应用程序
 - 协议支持：SSE 协议、StreamableHttp协议
 - StreamableHttp传输与SSE传输支持
 
-# 3. 功能详细说明
+## 3. 功能详细说明
 
-## 3.1 MCP Tool工具说明
+### 3.1 MCP Tool工具说明
 
 MCP Tool 是 MCP Server暴露给MCP Client以及LLM的**接口**，它基于 **MCP（Model Context Protocol）** 协议，为用户提供了自然语言与 Seata 系统交互的能力。可以把它理解成一个「AI助手」，帮助用户更轻松地完成事务管控、数据查询和日志分析。
 
 下面说明的功能**均被封装为MCPTool**，供LLM调用
 
-## 3.2 可用TC节点发现与选择
+### 3.2 可用TC节点发现与选择
 
 - 通过**getTCNameSpaces**的Tool工具，用户可以通过向LLM说明查询可用的TC节点并调用这个Tool来获取**NamingSpaceDetail** **(详见2.2)**
 - ***后续所有有关*TC**节点的操作都需要传入**NamingSpaceDetail**来指定要操作的TC节点
@@ -61,14 +61,14 @@ MCP Tool 是 MCP Server暴露给MCP Client以及LLM的**接口**，它基于 **M
 
 ![](/img/console/mcp-TCNodes-cn.png)
 
-## 3.3 修改令牌获取
+### 3.3 修改令牌获取
 
 - 需要传入用户的确认信息，会进行信息是否包含'确认' 或者 'confirm'关键词来判断
 - 有关修改事务的请求**都需要**传入修改令牌来进行验证
 - 令牌**有效时间为120s**，过期将不可使用
 - LLM会**自动判断**是否需要获取修改令牌，并在获取之后**向用户确认修改内容**
 
-## 3.4 **事务管控**
+### 3.4 **事务管控**
 
 - **查询事务**
 
@@ -114,7 +114,7 @@ MCP Tool 是 MCP Server暴露给MCP Client以及LLM的**接口**，它基于 **M
 
   - ![](/img/console/mcp-modifyTransaction-cn.png)
 
-## 3.5 全局锁管控
+### 3.5 全局锁管控
 
 - **全局锁查询**
   - 可传入参数
@@ -145,16 +145,16 @@ MCP Tool 是 MCP Server暴露给MCP Client以及LLM的**接口**，它基于 **M
     - **使用示例：**
     - ![](/img/console/mcp-deleteLock-cn.png)
 
-# 4. 使用指南
+## 4. 使用指南
 
-## 4.1 环境准备
+### 4.1 环境准备
 
 - 部署Seata Server、NamingServer和Console
 - 有两种部署方式:
   - 分别独立部署console和namingserver, 此时需要在console配置文件中配置好namingserver的地址
   - namingserver与console共同部署, 此时不需要配置namingserver地址, 可以直接使用MCP功能
 
-## 4.2 快速上手
+### 4.2 快速上手
 
 - 将下面的SystemPrompt提供给LLM进行分析：
 
@@ -621,7 +621,7 @@ MCP Tool 是 MCP Server暴露给MCP Client以及LLM的**接口**，它基于 **M
 
 - 在**支持MCP的客户端**配置好请求参数，即可进行连接调用
 
-## 4.3 支持MCP的客户端推荐：
+### 4.3 支持MCP的客户端推荐：
 
 1. 最推荐**ClaudeDesktop**，所有MCP功能都支持，不会出现LLM不按Tool规定的逻辑进行回答的问题
 2. 其次是**Cursor**，目前只支持Tool调用功能，但对MCP协议的支持比较完善，也不会出现不按规定逻辑回答问题。**但若使用Auto模式的LLM，则可能会出现逻辑问题。**

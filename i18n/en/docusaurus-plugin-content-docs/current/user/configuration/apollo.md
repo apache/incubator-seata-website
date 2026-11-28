@@ -50,7 +50,7 @@ seata:
 
 Add the corresponding configuration center in [registry.conf](https://github.com/apache/incubator-seata/blob/develop/script/server/config/registry.conf), and refer to the rest of the [configuration](https://github.com/apache/incubator-seata/tree/develop/script/server):
 
-```
+```text
 config {
   type = "apollo"
 

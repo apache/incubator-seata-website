@@ -16,7 +16,7 @@ description: Seata 事务分组与高可用的最佳实践
 
 那么正常情况下，client端的配置如下所示：
 
-```
+```text
 seata.tx-service-group=projectA
 seata.service.vgroup-mapping.projectA=Guangzhou
 ```
@@ -25,7 +25,7 @@ seata.service.vgroup-mapping.projectA=Guangzhou
 
 假如此时guangzhou集群分组整个down掉，或者因为网络原因projectA暂时无法与Guangzhou机房通讯，那么我们将配置中心中的Guangzhou集群分组改为Shanghai，如下：
 
-```
+```text
 seata.service.vgroup-mapping.projectA=Shanghai
 ```
 
@@ -41,7 +41,7 @@ seata.service.vgroup-mapping.projectA=Shanghai
 
 我们将seata集群中的六个实例两两分组，使其分别服务于projectA、projectB与projectC，那么此时seata-server端的配置如下（以nacos注册中心为例）：
 
-```
+```text
 registry {
   type = "nacos"
   loadBalance = "RandomLoadBalance"
@@ -62,7 +62,7 @@ registry {
 
 client端的配置如下：
 
-```
+```text
 seata.tx-service-group=projectA
 #同理，projectB与projectC配置 project-b-group / project-c-group
 seata.service.vgroup-mapping.projectA=project-a-group
@@ -92,7 +92,7 @@ seata.service.vgroup-mapping.projectA=project-a-group
 
 此时，seata-server的 file.conf 配置如下
 
-```
+```text
 store {
   mode = "db"
 
@@ -116,7 +116,7 @@ store {
 
 seata-server的 registry.conf 配置如下（以nacos为例）
 
-```
+```text
 registry {
   type = "nacos"
   loadBalance = "RandomLoadBalance"

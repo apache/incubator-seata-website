@@ -6,6 +6,8 @@ description: Nacos Registry Center.
 
 # Nacos Registry
 
+## Overview {#reading-overview}
+
 Nacos is an important registry implementation in the Seata component.
 
 ## Prerequisites

@@ -4,7 +4,12 @@ keywords: [Seata, Server, 部署]
 description: Seata Server 支持多种方式部署：二进制包直接部署、NamingServer、Raft 集群、Docker、Docker Compose、Kubernetes、Helm。
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 部署 Server
+
+## 概述 {#reading-overview}
 
 Seata Server 支持二进制包直接部署以及 Docker、Docker Compose、Kubernetes、Helm 等多种容器化部署方式。
 
@@ -42,7 +47,8 @@ cd apache-seata-2.6.0-incubating-bin
 
 ### 2. 启动 `seata-server`
 
-- Linux / macOS：
+<Tabs groupId="seata-server-os">
+<TabItem value="unix" label="Linux / macOS" default>
 
 ```bash
 cd seata-server
@@ -56,12 +62,20 @@ sh ./bin/seata-server.sh stop
 sh ./bin/seata-server.sh restart
 ```
 
-- Windows：
+</TabItem>
+<TabItem value="windows" label="Windows">
 
 ```cmd
 cd seata-server
 bin\seata-server.bat
 ```
+
+</TabItem>
+</Tabs>
+
+### 3. 验证部署 {#verify-deployment}
+
+检查启动日志中的错误，再确认客户端能够访问配置的服务地址与端口。完成注册中心和客户端配置后，再验证事务；仅进程启动并不能证明集成成功。
 
 ### 支持的启动参数
 

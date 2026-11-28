@@ -6,6 +6,8 @@ description: Deploy Seata NamingServer via binary package, Docker, Docker Compos
 
 # Deploy NamingServer
 
+## Overview {#reading-overview}
+
 Seata NamingServer is Seata's native registry center. Since Seata 2.4, it also hosts the **Seata Console** and the **MCP Server** (`/mcp`), listening on HTTP port `8081` by default.
 
 :::caution

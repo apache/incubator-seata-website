@@ -4,8 +4,9 @@ keywords: [Seata, Transaction Status]
 description: Global Transaction Status, Branch Transaction Status
 ---
 
+# Transaction states {#reading-guide}
 
-# Global Transaction Status Table
+## Global Transaction Status Table
 Taking the db mode as an example, global_table is the global transaction table of Seata. You can determine which state the global transaction is in by observing the status field in the global_table.
 
 
@@ -31,7 +32,7 @@ Taking the db mode as an example, global_table is the global transaction table o
 | Unknown status                                   | 0    | Unknown status                                         |
 
 
-# Branch Transaction Status Table
+## Branch Transaction Status Table
 | Status                                                                | Code | Note                         |
 | ------------------------------------------------------------------- | ---- | ---------------------------- |
 | Branch Transaction Registered                                        | 1    | Register branch transaction with TC (Registered)     |

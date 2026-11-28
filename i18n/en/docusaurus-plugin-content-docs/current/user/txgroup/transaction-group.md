@@ -6,17 +6,17 @@ description: Seata transaction grouping.
 
 # Introduction
 
-### What is a transaction group?
+## What is a transaction group?
 - Transaction group: The logical resource of Seata can be defined by the application (client) according to the needs of microservices, with each group having a unique name.
 - Cluster: A cluster is made up of one or more nodes of the Seata server. When using the application (client), the mapping relationship between the transaction logic group and the Seata server cluster needs to be specified.
 
-### How to find the backend Seata cluster for the transaction group?
+## How to find the backend Seata cluster for the transaction group?
 1. First, the application (client) configures the transaction group (txServiceGroup parameter of the GlobalTransactionScanner constructor). If the application is SpringBoot, it is configured through seata.tx-service-group.
 2. The application (client) will use the user-configured configuration center to find service.vgroupMapping.[*transaction group configuration item*], and the value of the configuration item is the name of the TC cluster. If the application is SpringBoot, it is configured through seata.service.vgroup-mapping.transaction group name=cluster name.
 3. With the cluster name, the program constructs the service name by adding a certain prefix and suffix to the cluster name. The service name implementation varies in different configuration centers (provided that Seata-Server has completed service registration and Seata-Server reports that the cluster name is consistent with the cluster name configured by the application (client)).
 4. With the service name, the program goes to the corresponding registration center to pull the service list of the corresponding service name and obtain the real backend TC service list (i.e., the Seata-Server cluster node list).
 
-### Why is it designed this way instead of directly using the service name?
+## Why is it designed this way instead of directly using the service name?
 There is an additional layer of configuration to map the transaction group to the cluster. With this design, the transaction group can serve as the logical isolation unit of resources. When a cluster failure occurs, failover can be quickly performed by switching to the corresponding group, reducing the impact of the failure to the service level. However, this requires a sufficient number of server clusters.
 
 ## Transaction Group Usage Case
@@ -27,7 +27,7 @@ Seata registration and configuration centers are divided into two categories:
 ### Category 1: Built-in File
 #### Seata Server-side
 registry.conf
-```
+```text
 registry {
   # file, nacos, eureka, redis, zk, consul, etcd3, sofa
   type = "file"                ---------------> Use file as the registry center
@@ -43,7 +43,7 @@ config {
 - Start Seata Server in file or db mode, see the node at the top of the article: Start Seata Server
 #### Client-side
 registry.conf
-```
+```text
 registry {
   # file, nacos, eureka, redis, zk, consul, etcd3, sofa
   type = "file"                ---------------> Use file as the registry center
@@ -57,14 +57,14 @@ config {
 }
 ```
 file.conf
-```
+```text
     service {
       vgroupMapping.my_test_tx_group = "default"
       default.grouplist = "127.0.0.1:8091"
     }
 ```
 application.properties
-```
+```text
 seata.tx-service-group=my_test_tx_group ---------------> Transaction group configuration (default value is default_tx_group after v1.5)
 ```
 - Read configuration
@@ -80,7 +80,7 @@ seata.tx-service-group=my_test_tx_group ---------------> Transaction group confi
 ### Type 2: Registry Center and Configuration Center (Using Nacos as an Example)
 #### Seata Server
 registry.conf
-```
+```text
 registry {
   # file, nacos, eureka, redis, zk, consul, etcd3, sofa
   type = "nacos"                  ---------------> Use Nacos as the registry center
@@ -123,7 +123,7 @@ config {
   Start `seata-server` and register it in the Nacos registry center. Check the service list in the Nacos console to confirm if the registration is successful.
 
 #### Client side
-```
+```text
 seata.tx-service-group=my_test_tx_group ---------------> Transaction group configuration (default value is default_tx_group after v1.5)
 registry {
   # file, nacos, eureka, redis, zk, consul, etcd3, sofa
@@ -145,7 +145,7 @@ config {
 
 #### Client side (SpringBoot)
 application.properties
-```
+```text
 seata.tx-service-group=my_test_tx_group ---------------> Transaction group configuration (default value is default_tx_group after v1.5)
 seata.service.vgroup-mapping.my_test_tx_group=default  ---------------> Specify the transaction group to cluster mapping (the cluster name on the right side of the equal sign should be consistent with the cluster registered in Seata-server)
 seata.registry.type=nacos      ---------------> Use Nacos as the registry center

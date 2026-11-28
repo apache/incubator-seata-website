@@ -9,6 +9,10 @@ date: 2019-12-01
 
 # 使用 Kubernetes 部署 Seata Server
 
+## 概述 {#reading-overview}
+
+使用下方清单在已有 Kubernetes 集群中部署 Seata Server。应用前检查 Service 与配置设置；本页另有 NamingServer 的部署步骤。
+
 :::tip 生产环境推荐
 在生产级 Kubernetes 集群中部署 Seata（尤其是 Raft 模式与自动化运维场景），推荐优先使用官方提供的 [Apache Seata K8s Operator (`incubator-seata-k8s`)](https://github.com/apache/incubator-seata-k8s)。
 :::

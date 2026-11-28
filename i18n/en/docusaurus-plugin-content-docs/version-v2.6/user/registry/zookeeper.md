@@ -5,6 +5,8 @@ description: Zookeeper Registry Center.
 ---
 #  ZooKeeper Registry Center
 
+## Overview {#reading-overview}
+
 ZooKeeper serves as a critical registry center implementation within the Seata component.
 
 This document is based on Seata 2.0.0, demonstrating how to register Seata with ZooKeeper using a file as the configuration center.
@@ -40,7 +42,7 @@ seata:
 
 Execute `/bin/seata-server.bat` (Windows) or `/bin/seata-server.sh` (Unix) to start Seata. The service will run on the local port 8091. Open the ZooKeeper command-line client and enter `ls /registry/zk/default`, check if the node address is listed, indicating successful registration (as shown below).
 
-```
+```text
 [zk: localhost:2181(CONNECTED) 1] ls /registry/zk/default
 [127.0.0.1:8091]
 ```
@@ -68,12 +70,12 @@ seata:
 ```
 Alternatively, if you are using the `io.seata:seata-all` dependency, you need to add transaction group and cluster mapping in the `file.conf` as follows:
 
-```
+```text
 vgroupMapping.default_tx_group = "default"
 ```
 Additionally, include ZooKeeper configuration in the `registry.conf` file. For other configurations, please refer to the [configuration reference](https://github.com/apache/incubator-seata/tree/2.x/script/client/conf):
 
-```
+```text
 zk {
     serverAddr = "127.0.0.1:2181"
     sessionTimeout = 6000

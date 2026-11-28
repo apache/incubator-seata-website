@@ -6,6 +6,8 @@ description: Get started with Seata in 15 minutes using a microservices example.
 
 # Quick Start
 
+## Overview {#reading-overview}
+
 This guide will help you quickly get started with Seata by walking through a practical microservices example. You'll learn how to integrate Seata into your distributed system and enable distributed transaction management.
 
 **Estimated Time:** 15-20 minutes
@@ -297,7 +299,7 @@ bin\seata-server.bat -p 8091 -h 127.0.0.1 -m file
 
 You should see output like:
 
-```
+```text
 Server started, listen port: 8091
 ```
 

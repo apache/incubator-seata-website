@@ -39,12 +39,12 @@ Seata 涉及的重要参数有：
 | skywalking.agent.service_name              |字符串属性，标识本应用服务在SkyWalking的唯一标识|
 
 Seata客户端探针参数可参考
-```
+```text
 java -javaagent:{path}/skywalking-agent.jar -Dskywalking.agent.service_name=seata_biz -Dskywalking.plugin.jdbc.trace_sql_parameters=true -jar seata_biz.jar
 ```
 
 Seata服务端探针参数可参考
-```
+```text
 java -javaagent:{path}/skywalking-agent.jar -Dskywalking.agent.service_name=seata_tc -Dskywalking.plugin.jdbc.trace_sql_parameters=true -Dskywalking.plugin.seata.server=true -jar seata_tc.jar
 ```
 

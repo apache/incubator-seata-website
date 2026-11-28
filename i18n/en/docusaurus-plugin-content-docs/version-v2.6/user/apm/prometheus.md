@@ -5,10 +5,13 @@ description: Seata supports enabling Metrics data collection in TC and outputtin
 ---
 
 # Prometheus Metrics Configuration Guide
+
+## Overview {#reading-overview}
+
 Seata supports enabling Metrics data collection in TC and outputting it to the Prometheus monitoring system.
 
-### Configure Metrics in TC
-#### Step 1: Open the Metrics configuration in TC
+## Configure Metrics in TC
+### Step 1: Open the Metrics configuration in TC
 
 Seata Server already includes the metrics (seata-metrics-all) dependency, but it is disabled by default. You need to enable the collection configuration for metrics.
 
@@ -23,7 +26,7 @@ seata:
 ```
 
 Enter `http://tc-server-ip:9898/metrics` to obtain the latest Metrics data, for example:
-```
+```text
 # HELP seata seata
 # TYPE seata untyped
 seata_transaction{meter="counter",role="tc",status="committed",} 1358.0 1551946035372
@@ -42,7 +45,7 @@ Obtaining similar data as above proves that the metric is successfully enabled.
 > Note:
 > 1. If certain transaction statuses, such as rollback, do not occur, the corresponding metric indicators will not exist (output).
 
-#### Step 2: Modify the Prometheus configuration file and start Prometheus
+### Step 2: Modify the Prometheus configuration file and start Prometheus
 Open the Prometheus configuration file `prometheus.yml` and add a scrape configuration to fetch Seata TC's Metrics data:
 
 ```yaml
@@ -67,7 +70,7 @@ static_configs:
 - targets: ['tc-server-ip:9898']
 ```
 
-#### Step 3: View Seata TC Metrics in Prometheus UI or Grafana
+### Step 3: View Seata TC Metrics in Prometheus UI or Grafana
 Open Prometheus UI `http://localhost:9090/graph` in a browser, select `seata_transaction`, and click on "Execute" to retrieve the latest data:
 
 ![tc-prometheus](/img/doc/O1CN01r6916n1DiXhwH07dj_6000000000250-2-tps-1698-959.png)

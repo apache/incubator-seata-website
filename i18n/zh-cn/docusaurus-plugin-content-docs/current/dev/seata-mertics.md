@@ -4,9 +4,11 @@ keywords: [Seata]
 description: Metrics。
 ---
 
-### Metrics
+# Metrics
 
-#### 设计思路
+<span id="metrics" />
+
+## 设计思路
 
 1. Seata 作为一个被集成的数据一致性框架，Metrics 模块将尽可能少的使用第三方依赖以降低发生冲突的风险；
 2. Metrics 模块将竭力争取更高的度量性能和更低的资源开销，尽可能降低开启后带来的副作用；
@@ -14,7 +16,7 @@ description: Metrics。
 4. 不使用 Spring，使用 SPI(Service Provider Interface)加载扩展；
 5. 初始仅发布核心 Transaction 相关指标，之后结合社区的需求，逐步完善运维方面的所有其他指标。
 
-#### 模块说明
+## 模块说明
 
 由 2 个核心 API 模块`seata-metrics-api`和`seata-metrics-core`，以及 N 个实现模块例如`seata-metrics-registry-compact`、`seata-metrics-exporter-prometheus`构成：
 
@@ -62,9 +64,9 @@ Metrics 核心模块，根据配置组织（加载）1 个 Registry 和 N 个 Ex
 
 > 说明：不同的监控系统，采集度量数据的方式不尽相同，例如 Zabbix 支持用 zabbix-agent 推送，Prometheus 则推荐使用 prometheus-server[拉取](https://prometheus.io/docs/practices/pushing/)的方式；同样数据交换协议也不同，因此往往需要逐一适配。
 
-#### 如何使用
+## 如何使用
 
-##### 新增配置
+### 新增配置
 
 如果需要开启 TC 的 Metrics，需要在其配置中增加配置项：
 
@@ -107,7 +109,7 @@ metrics.exporterPrometheusPort=9898
 
 > 提示：默认使用`9898`端口，Prometheus 已登记的端口列表[在此查看](https://github.com/prometheus/prometheus/wiki/Default-port-allocations)，如果想更换端口，可通过`metrics.exporter.prometheus.port`来修改配置。
 
-##### 下载并启动 Prometheus
+### 下载并启动 Prometheus
 
 下载完毕后，修改 Prometheus 的配置文件`prometheus.yml`，在`scrape_configs`中增加一项抓取 Seata 的度量数据：
 
@@ -131,7 +133,7 @@ scrape_configs:
       - targets: ['tc-server-ip:9898']
 ```
 
-##### 查看数据输出
+### 查看数据输出
 
 推荐结合配置[Grafana](https://prometheus.io/docs/visualization/grafana/)获得更好的查询效果，初期 Seata 导出的 Metrics 包括：
 
@@ -159,7 +161,7 @@ seata.transaction(role=tm,name=\{GlobalTransactionalName},meter=counter,status=a
 稍后实现，包括诸如：
 seata.transaction(role=rm,name=\{BranchTransactionalName},mode=at/mt,meter=counter,status=active/committed/rollback)：以 BranchTransactionalName 为维度以及 AT/MT 维度区分不同分支 Transactional 的状态。
 
-#### 如何扩展
+## 如何扩展
 
 如果有下面几种情况：
 

@@ -6,6 +6,8 @@ description: 使用二进制包、Docker、Docker Compose 或 Kubernetes 部署 
 
 # 部署 NamingServer
 
+## 概述 {#reading-overview}
+
 Seata NamingServer 是 Seata 原生的服务注册中心，同时自 Seata 2.4 起承载了 **Seata Console（控制台）** 与 **MCP Server**（端点 `/mcp`），默认监听 HTTP 端口 `8081`。
 
 :::caution

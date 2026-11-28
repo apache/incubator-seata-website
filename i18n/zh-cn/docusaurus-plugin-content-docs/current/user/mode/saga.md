@@ -294,7 +294,7 @@ Seata Saga 提供了一个可视化的状态机设计器方便用户使用，代
 
 ## API referance
 
-#### StateMachineEngine API
+### StateMachineEngine API
 
 ```java
 public interface StateMachineEngine {
@@ -406,7 +406,7 @@ public interface StateMachineEngine {
 }
 ```
 
-#### StateMachine Execution Instance API:
+### StateMachine Execution Instance API:
 
 ```java
 StateLogRepository stateLogRepository = stateMachineEngine.getStateMachineConfig().getStateLogRepository();
@@ -463,7 +463,7 @@ public interface StateLogRepository {
 }
 ```
 
-#### StateMachine Definition API:
+### StateMachine Definition API:
 
 ```java
 StateMachineRepository stateMachineRepository = stateMachineEngine.getStateMachineConfig().getStateMachineRepository();
@@ -522,7 +522,7 @@ public interface StateMachineRepository {
 
 ## Config referance
 
-#### 在 Spring Bean 配置文件中配置一个 StateMachineEngine
+### 在 Spring Bean 配置文件中配置一个 StateMachineEngine
 
 ```xml
 <bean id="dataSource" class="...">
@@ -990,7 +990,9 @@ public String doTransactionCommit(){
 
 **问:** saga 服务流程可以不配置吗，使用全局事务 id 串起来，这样省去配置的工作量，再加上人工配置难免会配置错误？
 
-**答:** saga 一般有两种实现，一种是基于状态机定义，比如 apache camel saga、eventuate，一种是基于注解+拦截器实现，比如 serviceComb saga，后者是不需要配置状态图的。由于 Saga 事务不保证隔离性, 在极端情况下可能由于脏写无法完成回滚操作, 比如举一个极端的例子, 分布式事务内先给用户 A 充值, 然后给用户 B 扣减余额, 如果在给 A 用户充值成功, 在事务提交以前, A 用户把余额消费掉了, 如果事务发生回滚, 这时则没有办法进行补偿了，有些业务场景可以允许让业务最终成功, 在回滚不了的情况下可以继续重试完成后面的流程, 基于状态机引擎除可以提供“回滚”能力外, 还可以提供“向前”恢复上下文继续执行的能力, 让业务最终执行成功, 达到最终一致性的目的，所以在实际生产中基于状态机的实现应用更多。后续也会提供基于注解+拦截器实现。
+**答:** saga 一般有两种实现，一种是基于状态机定义，比如 apache camel saga、eventuate，一种是基于注解+拦截器实现，比如 serviceComb saga，后者是不需要配置状态图的。
+
+由于 Saga 事务不保证隔离性, 在极端情况下可能由于脏写无法完成回滚操作, 比如举一个极端的例子, 分布式事务内先给用户 A 充值, 然后给用户 B 扣减余额, 如果在给 A 用户充值成功, 在事务提交以前, A 用户把余额消费掉了, 如果事务发生回滚, 这时则没有办法进行补偿了，有些业务场景可以允许让业务最终成功, 在回滚不了的情况下可以继续重试完成后面的流程, 基于状态机引擎除可以提供“回滚”能力外, 还可以提供“向前”恢复上下文继续执行的能力, 让业务最终执行成功, 达到最终一致性的目的，所以在实际生产中基于状态机的实现应用更多。后续也会提供基于注解+拦截器实现。
 
 ---
 

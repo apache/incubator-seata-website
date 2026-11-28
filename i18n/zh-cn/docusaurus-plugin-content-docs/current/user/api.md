@@ -4,16 +4,18 @@ keywords: [Seata]
 description: Seata API 分为两大类：High-Level API 和 Low-Level API。
 ---
 
-# 1. 概述
+# API 使用指南 {#reading-guide}
+
+## 1. 概述
 
 Seata API 分为两大类：High-Level API 和 Low-Level API ：
 
 - **High-Level API** ：用于事务边界定义、控制及事务状态查询。
 - **Low-Level API** ：用于控制事务上下文的传播。
 
-# 2. High-Level API
+## 2. High-Level API
 
-## 2.1 GlobalTransaction
+### 2.1 GlobalTransaction
 
 全局事务：包括开启事务、提交、回滚、获取当前状态等方法。
 
@@ -58,7 +60,7 @@ public interface GlobalTransaction {
 }
 ```
 
-## 2.2 GlobalTransactionContext
+### 2.2 GlobalTransactionContext
 
 GlobalTransaction 实例的获取需要通过 GlobalTransactionContext：
 
@@ -91,7 +93,7 @@ GlobalTransaction 实例的获取需要通过 GlobalTransactionContext：
     }
 ```
 
-## 2.3 TransactionalTemplate
+### 2.3 TransactionalTemplate
 
 事务化模板：通过上述 GlobalTransaction 和 GlobalTransactionContext API 把一个业务服务的调用包装成带有分布式事务支持的服务。
 
@@ -156,7 +158,7 @@ public class TransactionalTemplate {
 
 模板方法执行的异常：ExecutionException
 
-```
+```text
     class ExecutionException extends Exception {
 
         // 发生异常的事务实例
@@ -180,9 +182,9 @@ public class TransactionalTemplate {
 - **RollbackFailure** （全局回滚失败）：getCause() 得到全局回滚失败的框架异常，getOriginalException() 业务应用的原始异常。
 - **RollbackDone** （全局回滚成功）：getCause() 为空，getOriginalException() 业务应用的原始异常。
 
-# 3. Low-Level API
+## 3. Low-Level API
 
-## 3.1 RootContext
+### 3.1 RootContext
 
 事务的根上下文：负责在应用的运行时，维护 XID 。
 
@@ -230,7 +232,7 @@ RootContext 的默认实现是基于 ThreadLocal 的，即 XID 保存在当前�
 
 Low-Level API 的两个典型的应用场景：
 
-### 1. 远程调用事务上下文的传播
+#### 1. 远程调用事务上下文的传播
 
 远程调用前获取当前 XID：
 
@@ -244,7 +246,7 @@ String xid = RootContext.getXID();
 RootContext.bind(rpcXid);
 ```
 
-### 2. 事务的暂停和恢复
+#### 2. 事务的暂停和恢复
 
 在一个全局事务中，如果需要某些业务逻辑不在全局事务的管辖范围内，则在调用前，把 XID 解绑：
 
@@ -258,7 +260,7 @@ RootContext.bind(unbindXid);
 ```
 
 
-# 4. TCC API
+## 4. TCC API
 
 TCC接口定义
 ```java
@@ -355,11 +357,11 @@ TCC API 使用方式
 - 4，用代理类一阶段提交。
 
 
-## 4.1 TCC注解描述
+### 4.1 TCC注解描述
 
 TCC有两个核心注解，分别是TwoPhaseBusinessAction和LocalTCC。
 
-### 4.1.1 @TwoPhaseBusinessAction
+#### 4.1.1 @TwoPhaseBusinessAction
 
 @TwoPhaseBusinessAction表示了当前方法使用TCC模式管理事务提交。
 
@@ -377,14 +379,14 @@ TCC模式的三个执行阶段分别是：
 - Cancel 阶段，事务回滚（Rollback）
 这一阶段使用rollbackMethod属性所指向的方法，来执行Rollback的工作。
 
-### 4.1.2 @LocalTCC
+#### 4.1.2 @LocalTCC
 @LocalTCC注解用来表示实现了二阶段提交的本地的TCC接口。如果使用Dubbo作为RPC通信组件则无须用此注解。
 
 
-## 4.2 重要参数描述
+### 4.2 重要参数描述
 
 
-## 4.2.1 BusinessActionContext
+### 4.2.1 BusinessActionContext
 可以使用此入参在TCC模式下，在事务上下文中，传递查询参数。如下属性：
 - xid 全局事务id
 - branchId 分支事务id
@@ -392,7 +394,7 @@ TCC模式的三个执行阶段分别是：
 - actionContext 业务传递参数Map，可以通过@BusinessActionContextParameter来标注需要传递的参数。
 
 
-## 4.2.2 @BusinessActionContextParameter
+### 4.2.2 @BusinessActionContextParameter
 用此注解标注需要在事务上下文中传递的参数。被此注解修饰的参数，会被设置在BusinessActionContext中，
 可以在commit和rollback阶段中，可以通过BusinessActionContext的getActionContext方法获取传递的业务参数值。
 如下：

@@ -204,7 +204,7 @@ seata:
 
 如果你使用idea自带的httpclient，可参考以下方式获取token
 
-```
+```text
 POST http://localhost:8081/api/v1/auth/login
 Content-Type: application/json
 
@@ -224,7 +224,7 @@ curl -X POST http://localhost:8081/api/v1/auth/login \
 
 将会得到如下响应，请复制其中的data放入后续的`authorization`请求头中
 
-```
+```text
 {
   "code": "200",
   "message": "success",

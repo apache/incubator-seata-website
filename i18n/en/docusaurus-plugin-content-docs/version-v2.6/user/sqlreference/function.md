@@ -8,7 +8,7 @@ description: Seata Functions
 
 The table below lists the support for functions in DQL and DML statements. It is important to note that functions cannot be used as primary keys in DML statements. 
 
-### DML Statement Support
+## DML Statement Support
 
 
 | Type                                                  | Supported or not |
@@ -85,7 +85,7 @@ The table below lists the support for functions in DQL and DML statements. It is
 | SUM()                                                 | No        |
 | COUNT()                                               | No        |
 
-### DQL Statement Support
+## DQL Statement Support
 
 
 | Type                                                  | Read Uncommitted | Read Committed |

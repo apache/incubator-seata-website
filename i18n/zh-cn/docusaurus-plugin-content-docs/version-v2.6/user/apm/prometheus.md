@@ -7,8 +7,8 @@ description: Seata支持在TC开启Metrics数据采集并输出到Prometheus监�
 # Prometheus Metrics 配置指南
 Seata支持在TC开启Metrics数据采集并输出到Prometheus监控系统中。
 
-### 在 TC 中配置开启 Metrics
-#### 步骤一：打开 TC 中 Metrics 的配置项
+## 在 TC 中配置开启 Metrics
+### 步骤一：打开 TC 中 Metrics 的配置项
 
 Seata Server 已经包含了 metrics(seata-metrics-all)依赖, 但是默认是关闭状态，需要开启 metrics 的采集配置。
 
@@ -23,7 +23,7 @@ seata:
 ```
 
 输入`http://tc-server-ip:9898/metrics`，即可获得最新的Metrics数据，例如：
-```
+```text
 # HELP seata seata
 # TYPE seata untyped
 seata_transaction{meter="counter",role="tc",status="committed",} 1358.0 1551946035372
@@ -42,7 +42,7 @@ seata_transaction{meter="timer",role="tc",statistic="average",status="committed"
 >提示：
 >1. 如果某些Transaction状态没有发生，例如rollback，那么对应的Metrics指标也不会存在（输出）。
 
-#### 步骤二：修改Prometheus配置文件并启动Prometheus
+### 步骤二：修改Prometheus配置文件并启动Prometheus
 打开Prometheus的配置文件 `prometheus.yml`，在 `scrape_configs` 中增加一项抓取Seata TC的Metrics数据：
 
 ```yaml
@@ -65,7 +65,7 @@ scrape_configs:
     - targets: ['tc-server-ip:9898']
 ```
 
-#### 步骤三：在Prometheus UI或Grafana中查看Seata TC的Metrics
+### 步骤三：在Prometheus UI或Grafana中查看Seata TC的Metrics
 在浏览器中打开Prometheus UI`http://localhost:9090/graph`，选择`seata_transaction`，点击查询，即可获取到最新数据：
 
 ![tc-prometheus](/img/doc/O1CN01r6916n1DiXhwH07dj_6000000000250-2-tps-1698-959.png)

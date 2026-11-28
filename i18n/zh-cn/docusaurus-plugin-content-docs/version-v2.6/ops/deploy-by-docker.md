@@ -9,6 +9,10 @@ date: 2019-11-25
 
 # 使用 Docker 部署 Seata Server
 
+## 概述 {#reading-overview}
+
+通过容器运行 Seata Server。先选择明确的镜像版本并启动服务，再按注册中心和存储方案调整配置。
+
 [查看 1.4.2 历史版本](./deploy-by-docker-142)
 
 ## 注意事项与镜像说明

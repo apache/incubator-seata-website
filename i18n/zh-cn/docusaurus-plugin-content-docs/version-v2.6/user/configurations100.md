@@ -8,9 +8,9 @@ description: Seata 参数配置。
 
 <a href="./configurations090">查看 0.9.0.1 之前版本</a>
 
-### 变更记录
+## 变更记录
 
-```
+```text
 20191221: 增加seata.enabled、client.report.success.enable、
 transport.enable-client-batch-send-request、client.log.exceptionRate
 ```
@@ -80,8 +80,8 @@ transport.enable-client-batch-send-request、client.log.exceptionRate
 | client.log.exceptionRate                                | 日志异常输出概率                       | 默认 100，目前用于 undo 回滚失败时异常堆栈输出，百分之一的概率输出，回滚失败基本是脏数据，无需输出堆栈占用硬盘空间 |
 | service.vgroup_mapping.my_test_tx_group                 | 事务群组（附录 1）                     | my_test_tx_group 为分组，配置项值为 TC 集群名                                                                      |
 | service.default.grouplist                               | TC 服务列表（附录 2）                  | 仅注册中心为 file 时使用                                                                                           |
-| service.disableGlobalTransaction                        | 全局事务开关                           | 默认 false。false 为开启，true 为关闭                                                                              |
-| service.enableDegrade                                   | 降级开关（待实现）                     | 默认 false。业务侧根据连续错误数自动降级不走 seata 事务                                                            |
+| service.disableGlobalTransaction                        | 全局事务开关                           | 默认 false。 false 为开启，true 为关闭                                                                              |
+| service.enableDegrade                                   | 降级开关（待实现）                     | 默认 false。 业务侧根据连续错误数自动降级不走 seata 事务                                                            |
 | client.rm.async.commit.buffer.limit                     | 异步提交缓存队列长度                   | 默认 10000。 二阶段提交成功，RM 异步清理 undo 队列                                                                 |
 | client.rm.lock.retry.internal                           | 校验或占用全局锁重试间隔               | 默认 10，单位毫秒                                                                                                  |
 | client.rm.lock.retry.times                              | 校验或占用全局锁重试次数               | 默认 30                                                                                                            |

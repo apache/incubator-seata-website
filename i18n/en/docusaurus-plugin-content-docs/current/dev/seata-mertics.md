@@ -4,9 +4,11 @@ keywords: [Seata, Metrics]
 description: Seata Metrics
 ---
 
-### Metrics
+# Metrics
 
-#### Design Philosophy
+<span id="metrics" />
+
+## Design Philosophy
 
 1. Seata, as an integrated data consistency framework, will minimize the use of third-party dependencies to reduce the risk of conflicts in the Metrics module.
 2. The Metrics module will strive for higher measurement performance and lower resource overhead, minimizing side effects when enabled.
@@ -14,7 +16,7 @@ description: Seata Metrics
 4. Using Service Provider Interface (SPI) for loading extensions instead of Spring.
 5. Initially, only core Transaction-related metrics will be published, and all other operational metrics will be gradually improved based on community needs.
 
-#### Module Description
+## Module Description
 
 It consists of two core API modules, `seata-metrics-api` and `seata-metrics-core`, as well as N implementation modules such as `seata-metrics-registry-compact` and `seata-metrics-exporter-prometheus`:
 
@@ -61,9 +63,9 @@ It also implements an in-memory Registry and Prometheus Exporter to synchronize 
 
 > Note: Different monitoring systems have different ways of collecting measurement data. For example, Zabbix supports pushing with zabbix-agent, while Prometheus recommends using prometheus-server [pulling](https://prometheus.io/docs/practices/pushing/). Similarly, data exchange protocols are also different, so adaptation is often needed one by one.
 
-#### How to Use
+## How to Use
 
-##### Add Configuration
+### Add Configuration
 
 If you need to enable TC Metrics, you need to add configuration items in its configuration file:
 
@@ -106,7 +108,7 @@ After starting TC, you can get the text format data of Metrics on `http://tc-ser
 
 > Tips: Port `9898` is used by default, and the list of ports registered by Prometheus [can be visited here](https://github.com/prometheus/prometheus/wiki/Default-port-allocations). If you want to change this port, you can use `metrics.exporter.prometheus.port` to modify the configuration.
 
-##### Download and start Prometheus
+### Download and start Prometheus
 
 After the download is complete, modify the Prometheus configuration file `prometheus.yml`, and add an item to grab Seata's measurement data in `scrape_configs`:
 
@@ -130,7 +132,7 @@ scrape_configs:
       - targets: ['tc-server-ip:9898']
 ```
 
-##### View data output
+### View data output
 
 It is recommended to combine the configuration [Grafana] (https://prometheus.io/docs/visualization/grafana/) to obtain better query results. The initial Metrics exported by Seata include:
 
@@ -158,7 +160,7 @@ seata.transaction(role=tm,name=\{GlobalTransactionalName},meter=counter,status=a
 RM will be implemented later, including:
 seata.transaction(role=rm, name=\{BranchTransactionalName}, mode=at/mt, meter=counter, status=active/committed/rollback): Use BranchTransactionalName as the dimension and AT/MT dimension to distinguish the transactional status of different branches.
 
-#### How to extend
+## How to extend
 
 If there are any of the following situations:
 

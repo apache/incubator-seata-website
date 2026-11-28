@@ -6,6 +6,8 @@ description: Zookeeper 注册中心。
 
 # ZooKeeper 注册中心
 
+## 概述 {#reading-overview}
+
 ZooKeeper是 Seata 组件中重要的注册中心实现
 
 本文以ZooKeeper作为注册中心，以 file 作为配置中心
@@ -76,13 +78,13 @@ seata:
 ```
 
 或者使用`io.seata:seata-all`依赖，则需要在`file.conf`中加入事务分组与集群映射关系：
-```
+```text
   vgroupMapping.default_tx_group = "default"
 ```
 
 并在`registry.conf`文件中加入zookeeper的配置项，其余[配置参考](https://github.com/apache/incubator-seata/tree/2.x/script/client/conf)
 
-```
+```text
   zk {
     serverAddr = "127.0.0.1:2181"
     sessionTimeout = 6000
