@@ -42,5 +42,5 @@ jobs:
           npm exec --yes --package=license-checker-rseidelsohn@4.4.2 --
           license-checker-rseidelsohn --production --excludePrivatePackages
           --onlyAllow 'Apache-2.0;MIT;ISC;BSD-2-Clause;BSD-3-Clause;0BSD;Unlicense;Python-2.0;BlueOak-1.0.0;CC0-1.0'
-          --excludePackages 'caniuse-lite@1.0.30001770'
+          --excludePackages 'caniuse-lite@1.0.30001829'
           --summary
