@@ -17,9 +17,9 @@
 
 import React from 'react';
 import { translate } from '@docusaurus/Translate';
-import EventCard from './eventCard';
-import ContactItem from './contactItem';
-import ContributorItem from './contributorItem';
+import EventCard from '../../components/community/eventCard';
+import ContactItem from '../../components/community/contactItem';
+import ContributorItem from '../../components/community/contributorItem';
 import Layout from '@theme/Layout';
 
 import './index.scss';
