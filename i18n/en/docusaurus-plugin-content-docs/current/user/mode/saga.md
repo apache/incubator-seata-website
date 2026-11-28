@@ -287,7 +287,7 @@ So, it is necessary to check whether the current business key already exists in 
 
 ## API reference
 
-#### StateMachineEngine API
+### StateMachineEngine API
 ``` java
 public interface StateMachineEngine {
 
@@ -399,7 +399,7 @@ public interface StateMachineEngine {
 ```
 
 
-#### StateMachine Execution Instance API:
+### StateMachine Execution Instance API:
 ``` java
 StateLogRepository stateLogRepository = stateMachineEngine.getStateMachineConfig().getStateLogRepository();
 StateMachineInstance stateMachineInstance = stateLogRepository.getStateMachineInstanceByBusinessKey(businessKey, tenantId);
@@ -456,7 +456,7 @@ public interface StateLogRepository {
 ```
 
 
-#### StateMachine Definition API:
+### StateMachine Definition API:
 ``` java
 StateMachineRepository stateMachineRepository = stateMachineEngine.getStateMachineConfig().getStateMachineRepository();
 StateMachine stateMachine = stateMachineRepository.getStateMachine(stateMachineName, tenantId);
@@ -513,7 +513,7 @@ public interface StateMachineRepository {
 ```
 
 ## Config Reference
-#### Configuring a StateMachineEngine in a Spring Bean Configuration File
+### Configuring a StateMachineEngine in a Spring Bean Configuration File
 ```xml
 <bean id="dataSource" class="...">
 ...
@@ -954,7 +954,13 @@ public String doTransactionCommit(){
 
 **Q:** Can the Saga service process be configured without using a global transaction ID to string everything together, to save on configuration work and avoid errors in manual configuration?
 
-**A:** Saga generally has two implementations: one based on state machine definition, like Apache Camel Saga and Eventuate, and the other based on annotations and interceptors, like ServiceComb Saga. The latter does not require a state diagram configuration. Since Saga transactions do not guarantee isolation, extreme cases like dirty writes might prevent rollback operations. For example, in a distributed transaction, user A is credited before user B's balance is reduced. If user A spends the balance before the transaction is committed and a rollback occurs, compensation becomes impossible. Some business scenarios might allow the business to eventually succeed by continuing retries to complete the process, so the state machine engine provides both "rollback" capability and "forward" capability to recover the context and continue execution, aiming for final consistency. Implementations based on state machines are more common in production. Implementations based on annotations and interceptors will also be provided in the future.
+**A:** Saga generally has two implementations: one based on state machine definition, like Apache Camel Saga and Eventuate, and the other based on annotations and interceptors, like ServiceComb Saga. The latter does not require a state diagram configuration.
+
+Since Saga transactions do not guarantee isolation, extreme cases like dirty writes might prevent rollback operations. For example, in a distributed transaction, user A is credited before user B's balance is reduced. If user A spends the balance before the transaction is committed and a rollback occurs, compensation becomes impossible.
+
+Some business scenarios might allow the business to eventually succeed by continuing retries to complete the process, so the state machine engine provides both "rollback" capability and "forward" capability to recover the context and continue execution, aiming for final consistency.
+
+Implementations based on state machines are more common in production. Implementations based on annotations and interceptors will also be provided in the future.
 
 **Q:** If service A is in system 1 and service B is in system 2, and a global transaction is initiated by A calling B to start a subtransaction, does system 2 also need to maintain the three tables of the Saga state machine and configure a StateMachineEngine in the Spring Bean configuration file?
 

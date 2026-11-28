@@ -76,7 +76,7 @@ store.db.password=
 更多配置中心支持可参考<a href="/docs/user/configuration/">配置中心</a>
 
 直连模式（无注册中心）
-```
+```text
 registry {
   type = "file"
 }
@@ -118,7 +118,7 @@ nacos注册中心。
 
 更多配置中心支持可参考<a href="/docs/user/configuration/">配置中心</a>
 
-```
+```text
 registry {
   type = "nacos"
   
@@ -234,7 +234,7 @@ nacos注册中心。
 
 更多配置中心支持可参考<a href="/docs/user/configuration/">配置中心</a>
 
-```
+```text
 registry {
   type = "nacos"
   

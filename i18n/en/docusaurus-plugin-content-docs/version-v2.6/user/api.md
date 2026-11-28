@@ -4,16 +4,18 @@ keywords: [Seata]
 description: Api Guide.
 ---
 
-# 1. Overview
+# API guide {#reading-guide}
+
+## 1. Overview
 
 Seata API is devided into 2 categories: High-Level API and Low-Level API
 
 - **High-Level API** : Used for defining and controlling transaction boundary, and querying transaction status.
 - **Low-Level API** : Used for controlling the propagation of transaction context.
 
-# 2. High-Level API
+## 2. High-Level API
 
-## 2.1 GlobalTransaction
+### 2.1 GlobalTransaction
 
 GlobalTransaction class contains methods about begin transaction, commit transaction, rollback transaction and get status of transaction and so on.
 
@@ -58,7 +60,7 @@ public interface GlobalTransaction {
 }
 ```
 
-## 2.2 GlobalTransactionContext
+### 2.2 GlobalTransactionContext
 
 GlobalTransaction instance can be retrieved from GlobalTransactionContext:
 
@@ -91,7 +93,7 @@ GlobalTransaction instance can be retrieved from GlobalTransactionContext:
     }
 ```
 
-## 2.3 TransactionalTemplate
+### 2.3 TransactionalTemplate
 
 TransactionalTemplate: Wrap a business service invoke into  a distributed transaction supported  service with preceding GlobalTransaction and GlobalTransactionContext API.
 
@@ -156,7 +158,7 @@ public class TransactionalTemplate {
 
 The exception of template method: ExecutionException
 
-```
+```text
     class ExecutionException extends Exception {
 
         // Transaction instance threw exception
@@ -180,9 +182,9 @@ Outer calling logic try-catch the exception, and do something based on the excep
 - **RollbackFailure** (Fail to rollback globally)：getCause() gets the framework exception of rollback transaction，getOriginalException() gets the original exception of business invoke.
 - **RollbackDone**(Global rollback success): getCause()  is null, getOriginalException() gets the original exception of business invoke.
 
-# 3. Low-Level API
+## 3. Low-Level API
 
-## 3.1 RootContext
+### 3.1 RootContext
 
 RootContext: It's responsible for maintaining XID during runtime of application.
 
@@ -230,7 +232,7 @@ The default implementation of RootContext is based on ThreadLocal, which is the 
 
 Two classic scenes of Low-Level API :
 
-### 1. The propagation of transaction context by remote invoke
+#### 1. The propagation of transaction context by remote invoke
 
 Retrieve current XID by remote invoke:
 
@@ -244,7 +246,7 @@ Propagating the XID to the provider of service by RPC, bind the XID to current R
 RootContext.bind(rpcXid);
 ```
 
-### 2. Pause and recover of transaction
+#### 2. Pause and recover of transaction
 
 In a global transaction, if some business logic shouldn't be in the scope of the global transaction, unbind XID before invoke it.
 
@@ -259,7 +261,7 @@ RootContext.bind(unbindXid);
 
 
 
-# 4. TCC API
+## 4. TCC API
 
 TCC interface definition
 ```java
@@ -355,11 +357,11 @@ Brief description
 - 3，Create a TCC proxy object using ProxyUtil.createProxy (T target).
 - 4，Commit in phase 1 with the proxy class.
 
-## 4.1 TCC Annotation Description
+### 4.1 TCC Annotation Description
 
 TCC has two core annotations, TwoPhaseBusinessAction and LocalTCC.
 
-### 4.1.1 @TwoPhaseBusinessAction
+#### 4.1.1 @TwoPhaseBusinessAction
 
 @TwoPhaseBusinessAction indicates that the current method uses the TCC mode to manage transaction submission.
 
@@ -381,19 +383,19 @@ This phase uses the method pointed to by the commitMethod attribute to perform t
 
 This phase uses the method pointed to by the rollbackMethod attribute to perform the Rollback work.
 
-### 4.1.2 @LocalTCC
+#### 4.1.2 @LocalTCC
 The @LocalTCC annotation is used to indicate the local TCC interface that implements the two-phase commit. If Dubbo is used as the RPC communication component, this annotation is not required.
 
-## 4.2 Important parameter description
+### 4.2 Important parameter description
 
-## 4.2.1 BusinessActionContext
+### 4.2.1 BusinessActionContext
 You can use this input parameter to pass query parameters in the transaction context in TCC mode. The following attributes:
 - xid global transaction id
 - branchId branch transaction id
 - actionName branch resource id, (resource id)
 - actionContext business transfer parameter Map, you can use @BusinessActionContextParameter to annotate the parameters that need to be passed.
 
-## 4.2.2 @BusinessActionContextParameter
+### 4.2.2 @BusinessActionContextParameter
 Use this annotation to annotate the parameters that need to be passed in the transaction context. The parameters modified by this annotation will be set in BusinessActionContext.
 You can use the getActionContext method of BusinessActionContext to obtain the passed business parameter values in the commit and rollback phases.
 As follows:

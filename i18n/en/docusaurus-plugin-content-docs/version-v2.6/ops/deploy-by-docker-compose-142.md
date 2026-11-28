@@ -77,7 +77,7 @@ For more configuration center support, please refer to <a href="/docs/user/confi
 
 Direct connection mode (no registration center)
 
-```
+```text
 registry {
    type = "file"
 }
@@ -120,7 +120,7 @@ For more registration center support, please refer to <a href="/docs/user/regist
 
 For more configuration center support, please refer to <a href="/docs/user/configuration/">Configuration Center</a>
 
-```
+```text
 registry {
    type = "nacos"
   
@@ -236,7 +236,7 @@ For more registration center support, please refer to <a href="/docs/user/regist
 
 For more configuration center support, please refer to <a href="/docs/user/configuration/">Configuration Center</a>
 
-```
+```text
 registry {
    type = "nacos"
   

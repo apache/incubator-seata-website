@@ -6,6 +6,8 @@ description: Nacos Configuration Center.
 
 # Nacos Configuration Center
 
+## Overview {#reading-overview}
+
 Nacos is an important configuration center implementation in the Seata component.
 
 ## Prerequisites
@@ -53,7 +55,7 @@ seata:
 
 Add the corresponding configuration center in [registry.conf](https://github.com/apache/incubator-seata/blob/develop/script/server/config/registry.conf), other [configuration references](https://github.com/apache/incubator-seata/tree/develop/script/server) are available.
 
-```
+```text
 config {
   type = "nacos"
 

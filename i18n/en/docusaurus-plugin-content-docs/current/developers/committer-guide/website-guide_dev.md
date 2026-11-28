@@ -28,6 +28,14 @@ Start with the purpose and expected outcome. Use one page title, descriptive sec
 
 Keep essential requirements visible. Put optional, lengthy email examples in clearly labelled expandable sections. Use language-labelled code fences, explain placeholders, and check every command before publishing it. Add alt text and license attribution for images where required.
 
+Choose a structure that matches the reader's task:
+
+- **Task guides:** overview, prerequisites, ordered steps, verification and next steps.
+- **Concepts:** context, mechanism, diagrams and limitations.
+- **References:** purpose, grouped parameters or APIs, examples and related guides.
+
+Use tabs for mutually exclusive platform instructions. Keep warnings outside collapsed content; reserve expandable sections for optional output or long examples. Preserve existing heading IDs when reorganizing a page, and keep command and configuration values intact during formatting changes.
+
 Developer guides use a `developer-guide` wrapper for scoped typography, tables and expandable templates. Keep a blank line between JSX elements and Markdown content.
 
 ## Build and preview

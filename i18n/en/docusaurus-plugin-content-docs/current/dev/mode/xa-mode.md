@@ -27,9 +27,9 @@ In the distributed transaction framework defined by Seata, XA mode is a transact
   - Branch Commit: Execute XA branch commit.
   - Branch Rollback: Execute XA branch rollback.
 
-# Working Mechanism
+## Working Mechanism
 
-#### 1. Overall Operation Mechanism
+### 1. Overall Operation Mechanism
 
 XA mode runs within the transaction framework defined by Seata:
 
@@ -43,7 +43,7 @@ XA mode runs within the transaction framework defined by Seata:
 
   - XA commit/XA rollback
 
-#### 2. Data Source Proxy
+### 2. Data Source Proxy
 
 XA mode requires XAConnection.
 
@@ -74,7 +74,7 @@ Compared to the data source proxy mechanism in the AT mode, it looks like this:
 
 <img src="/img/doc/TB1qJ57XZieb18jSZFvXXaI3FXa-1564-894.png" alt="ds2" style={{ zoom:'50%' }} />
 
-#### 3. Branch Registration
+### 3. Branch Registration
 
 XA start requires an Xid parameter.
 
@@ -88,7 +88,7 @@ Delay branch registration as much as possible. Similar to the AT mode, we regist
 
 This optimization direction requires changes to the BranchId generation mechanism. BranchId should not be generated through branch registration but should be generated separately and then used to register the branch.
 
-## How to use XA Mode
+### How to use XA Mode
 
 From a programming model perspective, XA mode is identical to AT mode.
 

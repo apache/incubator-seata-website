@@ -4,7 +4,9 @@ keywords: [Seata]
 description: Microservice Framework Guide.
 ---
 
-# Transaction Context
+# Microservice integration {#reading-guide}
+
+## Transaction Context
 
 Transaction context of Seata is managed by RootContext.
 
@@ -32,7 +34,7 @@ Whether application is running a global transaction, just check if an XID bound 
     }
 ```
 
-# Transaction propagation
+## Transaction propagation
 
 The mechanism of the global transaction of Seata is the propagation of transaction context,  primarily, it's the propagation way of XID in runtime.
 
@@ -91,7 +93,7 @@ It's easy to know by the basic idea preceding:
 
 As long as it can be done, Seata can support any microservice framework in theory.
 
-# Interpretation of supporting Dubbo
+## Interpretation of supporting Dubbo
 
 Let's interpret the inner support for Dubbo RPC to illustrate how Seata supports a specific microservice framework in follows:
 

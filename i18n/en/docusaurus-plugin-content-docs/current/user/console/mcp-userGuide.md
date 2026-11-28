@@ -5,22 +5,22 @@ description: Explain the usage of Seata MCP Server
 ---
 # Seata-MCP-Server Usage Documentation
 
-# 1. MCP Server Overview
+## 1. MCP Server Overview
 
 MCP (Model Context Protocol) is an open protocol for standardizing how applications provide context to LLMs. You can think of MCP as a USB interface for AI applications. Just as USB provides a standardized way for devices to connect various peripherals and accessories, MCP provides a standardized way for AI models to connect to different data sources and tools.
 
 This feature is based on the Apache Seata architecture, integrating the MCP (Model Context Protocol) service to enable the connection between LLMs and Seata Console, providing AI-enhanced transaction control capabilities. It realizes more efficient transaction management through natural language interaction and intelligent analysis.
 
-# 2. System Design
+## 2. System Design
 
-## 2.1 Overall Architecture
+### 2.1 Overall Architecture
 
 - Seata Console: Serves as the user authentication entry point, intercepts all MCP requests, and performs permission control.
 - Seata MCP Server: Serves as the protocol bridge and MCP transport implementation, handling requests from MCP Clients and LLMs, and calling backend resources such as Seata or databases.
 - Seata Server: Responsible for distributed transaction coordination and management.
 - Seata NamingServer: Responsible for TC node registration and discovery, providing available TC node selection for the MCP Server, and forwarding MCP/Console requests to TC nodes.
 
-## 2.2 How Seata MCP Server Requests Seata TC Node Interfaces and Obtains Related Data
+### 2.2 How Seata MCP Server Requests Seata TC Node Interfaces and Obtains Related Data
 
 - Through the TC node registration and discovery function of the Seata NamingServer, the MCP Server can request the namespace interface of the NamingServer to obtain available TC node information.
 - Subsequently, operations involving obtaining or modifying data from TC nodes (such as obtaining/modifying transaction/lock information, obtaining running logs, etc.) require passing **NameSpaceDetail** (containing the necessary information to specify a TC node: namespace, cluster, vGroup) to specify the corresponding TC node to be operated.
@@ -28,7 +28,7 @@ This feature is based on the Apache Seata architecture, integrating the MCP (Mod
 
 ![img](/img/console/mcp-architecture-en.png)
 
-## 2.3 Module Division
+### 2.3 Module Division
 
  **Transaction Management Module**
 
@@ -45,15 +45,15 @@ This feature is based on the Apache Seata architecture, integrating the MCP (Mod
 - Protocol support: SSE protocol, StreamableHttp protocol
 - StreamableHttp transport and SSE transport support
 
-# 3. Detailed Feature Description
+## 3. Detailed Feature Description
 
-## 3.1 MCP Tool Explanation
+### 3.1 MCP Tool Explanation
 
 MCP Tool is the **interface** exposed by the MCP Server to MCP Clients and LLMs. Based on the **MCP (Model Context Protocol)**, it provides users with the ability to interact with the Seata system using natural language. It can be understood as an "AI assistant" to help users more easily complete transaction control, data query, and log analysis.
 
 The functions described below **are all encapsulated as MCP Tools** for LLM invocation.
 
-## 3.2 Available TC Node Discovery and Selection
+### 3.2 Available TC Node Discovery and Selection
 
 - Through the **getTCNameSpaces** Tool, users can obtain **NamingSpaceDetail** **(see 2.2)** by instructing the LLM to query available TC nodes and calling this Tool.
 - ***All subsequent operations related to* TC** nodes require passing **NamingSpaceDetail** to specify the TC node to be operated.
@@ -61,14 +61,14 @@ The functions described below **are all encapsulated as MCP Tools** for LLM invo
 
 ![img](/img/console/mcp-TCNodes-en.png)
 
-## 3.3 Modification Token Acquisition
+### 3.3 Modification Token Acquisition
 
 - Requires passing the user's confirmation information; verification is performed by checking if the information contains the keywords '确认' or 'confirm'.
 - Requests related to modifying transactions **must** pass a modification token for verification.
 - The token **has a validity period of 120 seconds** and will be invalid upon expiration.
 - The LLM will **automatically determine** whether a modification token is needed and **confirm the modification content with the user** after obtaining it.
 
-## 3.4 **Transaction Control**
+### 3.4 **Transaction Control**
 
 - **Query Transaction**
 
@@ -107,7 +107,7 @@ The functions described below **are all encapsulated as MCP Tools** for LLM invo
   - **Usage Example:**
   - ![img](/img/console/mcp-modifyTransaction-en.png)
 
-## 3.5 Global Lock Control
+### 3.5 Global Lock Control
 
 - **Global Lock Query**
   - Parameters that can be passed
@@ -138,16 +138,16 @@ The functions described below **are all encapsulated as MCP Tools** for LLM invo
     - **Usage Example:**
     - ![img](/img/console/mcp-deleteLock-en.png)
 
-# 4. Usage Guide
+## 4. Usage Guide
 
-## 4.1 Environment Preparation
+### 4.1 Environment Preparation
 
 - Deploy Seata Server, NamingServer, and Console.
 - There are two deployment methods:
   - Independently deploy console and namingserver separately. In this case, you need to configure the namingserver address in the console configuration file.
   - Deploy namingserver and console together. In this case, you don't need to configure the namingserver address and can directly use the MCP function.
 
-## 4.2 Quick Start
+### 4.2 Quick Start
 
 - Provide the following SystemPrompt to the LLM for analysis:
 
@@ -614,7 +614,7 @@ The functions described below **are all encapsulated as MCP Tools** for LLM invo
 
 - Configure the request parameters in a **client that supports MCP**, and you can connect and invoke.
 
-## 4.3 Recommended MCP-Supporting Clients:
+### 4.3 Recommended MCP-Supporting Clients:
 
 1.  **ClaudeDesktop** is the most recommended; it supports all MCP functions and does not have issues where the LLM fails to answer according to the Tool's defined logic.
 2.  Next is **Cursor**, currently only supporting Tool invocation functions, but has relatively complete support for the MCP protocol and also doesn't have logic-answering issues. **However, if using an Auto-mode LLM, logic problems may occur.**

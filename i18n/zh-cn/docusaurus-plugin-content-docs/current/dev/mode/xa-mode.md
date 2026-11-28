@@ -27,9 +27,9 @@ description: Seata XA 模式。
 - - 分支提交：执行 XA 分支的 commit
   - 分支回滚：执行 XA 分支的 rollback
 
-# 工作机制
+## 工作机制
 
-#### 1. 整体运行机制
+### 1. 整体运行机制
 
 XA 模式 运行在 Seata 定义的事务框架内：
 
@@ -43,7 +43,7 @@ XA 模式 运行在 Seata 定义的事务框架内：
 
 - - XA commit/XA rollback
 
-#### 2. 数据源代理
+### 2. 数据源代理
 
 XA 模式需要 XAConnection。
 
@@ -74,7 +74,7 @@ XA 模式需要 XAConnection。
 
 <img src="/img/doc/TB1qJ57XZieb18jSZFvXXaI3FXa-1564-894.png" alt="ds2" style={{ zoom:'50%' }} />
 
-#### 3. 分支注册
+### 3. 分支注册
 
 XA start 需要 Xid 参数。
 
@@ -88,7 +88,7 @@ XA start 需要 Xid 参数。
 
 这个优化方向需要 BranchId 生成机制的变化来配合。BranchId 不通过分支注册过程生成，而是生成后再带着 BranchId 去注册分支。
 
-## XA 模式的使用
+### XA 模式的使用
 
 从编程模型上，XA 模式与 AT 模式保持完全一致。
 

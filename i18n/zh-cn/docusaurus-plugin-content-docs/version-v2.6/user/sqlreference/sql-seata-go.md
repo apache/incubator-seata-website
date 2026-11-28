@@ -6,16 +6,18 @@ description: Seata-go AT 模式 SQL 支持
 
 # Seata-go AT 模式 SQL 支持
 
+## 概述 {#reading-overview}
+
 本篇文档详细列出了 Seata-go 在 AT 模式下对 DML 语句、SQL 修饰及各类函数的支持现状。建议在本文限制的范围内编写业务 SQL，以确保分布式事务的稳定与数据一致性。
 
-### 使用限制
+## 使用限制
 
 - 不支持 SQL 嵌套
 - 不支持存储过程、触发器
 - 不支持多表复杂 SQL（目前仅 MySQL 数据库支持 UPDATE JOIN 语句，其余多表复杂联表暂不支持）
 - 部分数据库不支持批量更新，在使用 MySQL 作为数据库时支持批量更新
 
-### DML 语句支持
+## DML 语句支持
 
 AT 模式目前支持 INSERT、UPDATE、DELETE 三类 DML 语法的核心功能。
 
@@ -30,7 +32,7 @@ AT 模式目前支持 INSERT、UPDATE、DELETE 三类 DML 语法的核心功能�
 | REPLACE | `REPLACE INTO tb1 (...) VALUES (...);` | 否 |
 | TRUNCATE | `TRUNCATE TABLE tb1;` | 否 |
 
-### SQL 修饰
+## SQL 修饰
 
 Seata-go 的事务隔离级别默认为读未提交。该模式下本文表中的 select 语句的 SQL 修饰用法都是支持的；使用 for update 代理可以达到读已提交，该模式下 select 语句的用法只能部分支持。
 
@@ -57,7 +59,7 @@ Seata-go 的事务隔离级别默认为读未提交。该模式下本文表中�
 | 联表查询 | `INNER / LEFT / RIGHT / FULL JOIN` | 是 | 否 |
 | 联合结果 | `UNION` / `UNION ALL` | 是 | 否 |
 
-### 函数支持
+## 函数支持
 
 需要注意的是，在 DML 语句中使用函数时，**不能将其作为主键列或作用于主键字段**，否则会导致 Seata-go 在构建数据前后快照（Before/After Image）时无法精准定位数据行。
 
@@ -83,7 +85,7 @@ Seata-go 的事务隔离级别默认为读未提交。该模式下本文表中�
 | SUM() | 否 | 是 | 否 |
 | COUNT() | 否 | 是 | 否 |
 
-### 暂不支持的复杂场景与限制
+## 暂不支持的复杂场景与限制
 
 1. **多数据库生态支持**
    - **Java**：支持 MySQL、Oracle、PostgreSQL、TiDB、MariaDB、Dameng DB、SQLServer。

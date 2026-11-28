@@ -14,13 +14,13 @@ date: 2019-11-25
 
 ## 快速开始 
 
-#### 启动seata-server实例
+### 启动seata-server实例
 
 ```bash
 $ docker run --name seata-server -p 8091:8091 seataio/seata-server:1.4.2
 ```
 
-#### 指定seata-server IP和端口 启动
+### 指定seata-server IP和端口 启动
 
 ```bash
 $ docker run --name seata-server \
@@ -30,7 +30,7 @@ $ docker run --name seata-server \
         seataio/seata-server
 ```
 
-#### Docker compose 启动
+### Docker compose 启动
 
 `docker-compose.yaml` 示例
 
@@ -81,7 +81,7 @@ $ docker run --name seata-server \
 
 如果需要同时指定 `file.conf` 配置文件，则需要在 `registry.conf` 文件中将 `config` 配置改为以下内容，`name` 的值为容器中对应的路径
 
-```
+```text
 config {
   type = "file"
 

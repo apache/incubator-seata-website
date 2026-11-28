@@ -14,13 +14,13 @@ date: 2019-11-25
 
 ## Quick Start
 
-#### Start seata-server instance
+### Start seata-server instance
 
 ```bash
 $ docker run --name seata-server -p 8091:8091 seataio/seata-server:1.4.2
 ```
 
-#### Specify seata-server IP and port to start
+### Specify seata-server IP and port to start
 
 ```bash
 $ docker run --name seata-server \
@@ -30,7 +30,7 @@ $ docker run --name seata-server \
          seataio/seata-server
 ```
 
-#### Docker compose startup
+### Docker compose startup
 
 Take `docker-compose.yaml` for example
 
@@ -79,7 +79,7 @@ Among them `-e` is used to configure environment variables, `-v` is used to moun
 
 If you also need to specify the `file.conf` configuration file at the same time, you need to change the `config` configuration in the `registry.conf` file to the following content. The value of `name` is the corresponding path in the container.
 
-```
+```text
 config {
    type = "file"
 

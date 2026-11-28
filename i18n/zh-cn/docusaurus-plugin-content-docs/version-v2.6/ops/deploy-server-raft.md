@@ -6,6 +6,8 @@ description: 使用 Seata-Raft 存算一体模式部署高可用集群，支持�
 
 # 部署 Server-Raft
 
+## 概述 {#reading-overview}
+
 Seata-Raft 模式是一种存算一体的高可用事务存储模式，具备高性能、易扩展、无需额外数据库存储依赖、运维成本低等特点。架构设计与实现原理可参考 [Seata-Raft 详解](/blog/seata-raft-detailed-explanation)。
 
 Seata-Raft 在服务发现层面支持两种方式：

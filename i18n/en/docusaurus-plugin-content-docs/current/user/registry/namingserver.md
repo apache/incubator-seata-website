@@ -205,7 +205,7 @@ seata:
 
 If you're using IntelliJ IDEA's built-in HTTP client, you can get a token like this:
 
-```
+```text
 POST http://localhost:8081/api/v1/auth/login
 Content-Type: application/json
 
@@ -225,7 +225,7 @@ curl -X POST http://localhost:8081/api/v1/auth/login \
 
 You'll receive a response like this. Copy the data field for use in the `authorization` header in subsequent requests:
 
-```
+```text
 {
   "code": "200",
   "message": "success",

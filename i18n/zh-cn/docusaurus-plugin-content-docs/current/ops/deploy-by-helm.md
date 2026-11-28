@@ -9,6 +9,10 @@ date: 2019-12-01
 
 # 使用 Helm 部署 Seata Server
 
+## 概述 {#reading-overview}
+
+使用仓库中的 Helm Chart 安装 Seata Server。安装前检查 Chart 参数及挂载配置，再按自定义配置章节调整部署。
+
 :::tip 生产环境推荐
 在生产级 Kubernetes 集群中部署与运维 Seata（含 Raft 集群生命周期管理），推荐优先使用官方提供的 [Apache Seata K8s Operator (`incubator-seata-k8s`)](https://github.com/apache/incubator-seata-k8s)。
 :::

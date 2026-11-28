@@ -9,6 +9,10 @@ date: 2019-12-01
 
 # Deploy Seata Server By Helm
 
+## Overview {#reading-overview}
+
+Install Seata Server with the repository's Helm chart. Review the chart values and mounted configuration before installation, then use the configuration section to adapt the deployment.
+
 :::tip Production Recommendation
 For production Kubernetes deployments (including Raft cluster lifecycle management), consider using the official [Apache Seata K8s Operator (`incubator-seata-k8s`)](https://github.com/apache/incubator-seata-k8s).
 :::

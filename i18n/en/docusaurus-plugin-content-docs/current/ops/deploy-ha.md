@@ -9,6 +9,8 @@ date: 2020-04-10
 
 # High Available Usage Deployment
 
+## Overview {#reading-overview}
+
 Seata 2.x offers two primary High Availability (HA) deployment architectures:
 
 | Option | Mechanism | External Dependencies | Best For |

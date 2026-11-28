@@ -6,7 +6,7 @@ description: Release Notes
 
 # Downloads
 
-# Seata
+## Seata
 
 > GitHub: https://github.com/apache/incubator-seata
 >

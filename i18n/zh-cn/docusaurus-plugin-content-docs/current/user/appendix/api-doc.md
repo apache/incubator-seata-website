@@ -230,7 +230,6 @@ import Link from '@docusaurus/Link';
 | v2 NamespaceVO Field | Type |
 |---|---|
 | clusters | `Map<String, ClusterVO>` |
-
 | v2 ClusterVO Field | Type |
 |---|---|
 | vgroups | `List<String>` |

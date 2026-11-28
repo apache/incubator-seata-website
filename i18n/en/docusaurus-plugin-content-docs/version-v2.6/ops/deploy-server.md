@@ -4,7 +4,12 @@ keywords: [Seata, Server, Deployment]
 description: Seata Server can be deployed directly from a binary package or via NamingServer, Raft, Docker, Docker Compose, Kubernetes, or Helm.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Deploy Server
+
+## Overview {#reading-overview}
 
 Seata Server can be deployed directly from a binary distribution or via container platforms such as Docker, Docker Compose, Kubernetes, and Helm.
 
@@ -42,7 +47,8 @@ The extracted archive contains two independent component directories:
 
 ### 2. Start `seata-server`
 
-- Linux / macOS:
+<Tabs groupId="seata-server-os">
+<TabItem value="unix" label="Linux / macOS" default>
 
 ```bash
 cd seata-server
@@ -56,12 +62,20 @@ sh ./bin/seata-server.sh stop
 sh ./bin/seata-server.sh restart
 ```
 
-- Windows:
+</TabItem>
+<TabItem value="windows" label="Windows">
 
 ```cmd
 cd seata-server
 bin\seata-server.bat
 ```
+
+</TabItem>
+</Tabs>
+
+### 3. Verify the deployment {#verify-deployment}
+
+Check the startup log for errors, then confirm that clients can reach the configured service address and port. Complete the registry and client configuration before verifying a transaction; a running process alone does not demonstrate successful integration.
 
 ### Arguments
 

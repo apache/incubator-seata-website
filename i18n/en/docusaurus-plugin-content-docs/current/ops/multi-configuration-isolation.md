@@ -6,6 +6,8 @@ description: Seata supports Multi-configuration Isolation since 0.6.1,You can co
 
 # Multi-configuration Isolation
 
+## Overview {#reading-overview}
+
 Seata supports Multi-configuration Isolation since 0.6.1,You can configure it in the following steps.
 
 ## use case 
@@ -37,7 +39,7 @@ export SEATA_ENV=test
 #source /etc/profile
 ```
 - Use **seataEnv** as the key of jvm options,and it's value will be the name of the environment.(**This can be only used for client side**)[**recommended**]
-```
+```text
 -DseataEnv=test
 ```
 ### 2.Name the new configuration file

@@ -37,7 +37,7 @@ export SEATA_ENV=test
 #source /etc/profile
 ```
 - [ **推荐** ]使用**seataEnv**作为jvm选项的键，它的值将是环境的名称。（**仅适用于客户端**）
-```
+```text
 -DseataEnv=test
 ```
 

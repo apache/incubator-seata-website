@@ -9,6 +9,10 @@ date: 2022-09-06
 
 # Deploy Seata Server By Docker Compose
 
+## Overview {#reading-overview}
+
+Choose a registry and storage combination, prepare its configuration, and start the matching Docker Compose example below. Each example is an alternative deployment.
+
 [View 1.4.2 and earlier legacy guide](./deploy-by-docker-compose-142)
 
 ## Precautions

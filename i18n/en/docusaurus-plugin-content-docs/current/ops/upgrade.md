@@ -6,6 +6,11 @@ description: Seata upgrade.
 
 # Version Upgrade Guide
 
+Read the notes for each version between your current release and the target release before upgrading.
+
+<details>
+<summary>Browse versions</summary>
+
 <a href="#12" target="_self">12. What compatibility matters need to be paid attention to when upgrading to seata 2.7? </a>
 <br/>
 
@@ -42,7 +47,10 @@ description: Seata upgrade.
 <a href="#1" target="_self">1. How to upgrade versions 0.8 and 0.9 to version 1.0? </a>
 <br/>
 
-------
+</details>
+
+## Version-specific notes {#reading-notes}
+
 <h3 id='12'>12. What compatibility matters need to be paid attention to when upgrading to seata 2.7?</h3>
 <details>
    <summary><mark>Notes</mark></summary>

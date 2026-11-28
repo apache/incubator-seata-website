@@ -6,6 +6,8 @@ description: Consul 配置中心。
 
 # Consul 配置中心
 
+## 概述 {#reading-overview}
+
 在 [以 Consul 作为注册中心](/docs/user/registry/consul/) 的基础上，将 Seata 配置放到 Consul 中
 
 本文基于 Seata 1.4.2，Consul 版本建议 1.8+，下文以 Consul 1.11.2 为例
@@ -29,7 +31,7 @@ description: Consul 配置中心。
 在 Seata 目录下 /conf/registry.conf
 中加入对应配置中心,其余[配置参考](https://github.com/apache/incubator-seata/blob/1.4.2/script/server/config/registry.conf)
 
-```
+```text
 config {
   type = "consul"
 
@@ -42,7 +44,7 @@ config {
 
 **此时启动 Seata 服务，会提示如下字样信息，可先关闭服务**
 
-```
+```text
 config operation timeout,cost:5015 ms,op:GET,dataId:store.mode
 config operation timeout,cost:5006 ms,op:GET,dataId:metrics.enabled
 config operation timeout,cost:5001 ms,op:GET,dataId:transport.threadFactory.bossThreadPrefix

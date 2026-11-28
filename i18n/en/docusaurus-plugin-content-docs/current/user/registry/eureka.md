@@ -6,6 +6,8 @@ description: Eureka Registry Center.
 
 # Eureka Registry
 
+## Overview {#reading-overview}
+
 Eureka is an important registry implementation in the Seata component.
 
 ## Prerequisites

@@ -16,7 +16,7 @@ Among them, the transaction grouping tx-service-group of all microservices in pr
 
 So under normal circumstances, the client-side configuration is as follows:
 
-```
+```text
 seata.tx-service-group=projectA
 seata.service.vgroup-mapping.projectA=Guangzhou
 ```
@@ -25,7 +25,7 @@ seata.service.vgroup-mapping.projectA=Guangzhou
 
 If at this time the guangzhou cluster group is completely down or projectA is temporarily unable to communicate with the Guangzhou data center due to network issues, then we can change the Guangzhou cluster group in the configuration center to Shanghai, as follows:
 
-```
+```text
 seata.service.vgroup-mapping.projectA=Shanghai
 ```
 
@@ -41,7 +41,7 @@ And push it to each microservice, completing the dynamic switch of the TC cluste
 
 We group the six instances in the seata cluster in pairs to serve projectA, projectB, and projectC respectively. At this time, the configuration of the seata-server side is as follows (taking nacos registry as an example):
 
-```
+```text
 registry {
   type = "nacos"
   loadBalance = "RandomLoadBalance"
@@ -62,7 +62,7 @@ registry {
 
 The client-side configuration is as follows:
 
-```
+```text
 seata.tx-service-group=projectA
 # Similarly, configure projectB and projectC: project-b-group / project-c-group
 seata.service.vgroup-mapping.projectA=project-a-group
@@ -92,7 +92,7 @@ So at this point, we can divert the ServiceD microservice to the Shanghai cluste
 
 At this point, the file.conf configuration of the seata-server is as follows:
 
-```
+```text
 store {
   mode = "db"
 
@@ -116,7 +116,7 @@ store {
 
 The registry.conf configuration of the seata-server is as follows (using nacos as an example):
 
-```
+```text
 registry {
   type = "nacos"
   loadBalance = "RandomLoadBalance"

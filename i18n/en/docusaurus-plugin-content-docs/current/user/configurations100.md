@@ -1,18 +1,20 @@
 ---
-Title: Seata parameter configuration
+title: Seata parameter configuration
 
 keywords: [Seata]
 
-Description: Seata parameter configuration.
+description: Seata parameter configuration.
 ---
 
 # The seata parameter configuration version 1.0.0
 
+## Overview {#reading-overview}
+
 <a href="./configurations090">View versions before 0.9.0.1</a>
 
-### Change record
+## Change record
 
-```
+```text
 
 20191221: Added seata. enabled, client. report. success. enable
 
@@ -203,7 +205,9 @@ Transaction grouping is the resource logic of seata, similar to service instance
 
 2. How to find the back-end cluster through transaction grouping?
 
-First, the program configures transaction grouping (txServiceGroup parameter of GlobalTransactionScanner construction method), and the program will search for service.vgroup through the user configured configuration center\_ mapping. Transaction grouping configuration item. The value of the configuration item obtained is the name of the TC cluster. The program that obtains the cluster name constructs the service name through a certain prefix+cluster name. The service name of each configuration center is different. Get the service name, go to the corresponding registry, pull the service list of the corresponding service name, and get the real TC service list of the back-end.
+First, the program configures transaction grouping (txServiceGroup parameter of GlobalTransactionScanner construction method), and the program will search for service.vgroup through the user configured configuration center\_ mapping. Transaction grouping configuration item.
+
+The value of the configuration item obtained is the name of the TC cluster. The program that obtains the cluster name constructs the service name through a certain prefix+cluster name. The service name of each configuration center is different. Get the service name, go to the corresponding registry, pull the service list of the corresponding service name, and get the real TC service list of the back-end.
 
 3. Why is the design so that the service name is not directly taken?
 

@@ -6,6 +6,8 @@ description: Consul Configuration Center.
 
 # Consul Configuration Center
 
+## Overview {#reading-overview}
+
 Based on [Using Consul as a Registry](/docs/user/registry/consul), put Seata configuration into Consul.
 
 This article is based on Seata 1.4.2, and Consul version 1.8+ is recommended. Consul 1.11.2 is used as an example in the following text.
@@ -28,7 +30,7 @@ First, make sure that your Consul service has been started.
 
 In the Seata directory /conf/registry.conf, add the corresponding configuration center. For other configuration references, please refer to [here](https://github.com/apache/incubator-seata/blob/1.4.2/script/server/config/registry.conf).
 
-```
+```text
 config {
   type = "consul"
 
@@ -41,7 +43,7 @@ config {
 
 **At this time, when starting the Seata service, the following information will be prompted. You can close the service first.**
 
-```
+```text
 config operation timeout,cost:5015 ms,op:GET,dataId:store.mode
 config operation timeout,cost:5006 ms,op:GET,dataId:metrics.enabled
 config operation timeout,cost:5001 ms,op:GET,dataId:transport.threadFactory.bossThreadPrefix

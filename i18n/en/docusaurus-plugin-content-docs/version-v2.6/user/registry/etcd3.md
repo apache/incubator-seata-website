@@ -6,6 +6,8 @@ description: Etcd3 Registry Center.
 
 # Etcd3 Registry Center
 
+## Overview {#reading-overview}
+
 Etcd3 is an important implementation of the registry center in the Seata component.
 
 ## Prerequisites
@@ -55,7 +57,7 @@ seata:
 
 Add the corresponding configuration to [registry.conf](https://github.com/apache/incubator-seata/blob/develop/script/server/config/registry.conf), and refer to the [Configuration Reference](https://github.com/apache/incubator-seata/tree/develop/script/server) for other configurations.
 
-```
+```text
 registry {
   type = "etcd3"
  
