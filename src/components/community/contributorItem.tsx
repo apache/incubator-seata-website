@@ -32,8 +32,8 @@ const ContributorItem = (props: Props) => {
   const { img, title, content } = contributor || {};
   return (
     <div className='contributor-item'>
-      <img src={img} />
-      <div>{title}</div>
+      <img src={img} alt='' loading='lazy' />
+      <h3>{title}</h3>
       <p>{content}</p>
     </div>
   );
