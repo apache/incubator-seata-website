@@ -215,27 +215,31 @@ mvn clean deploy -Prelease -DskipTests -e -B -Dorg.slf4j.simpleLogger.log.org.ap
 
  `mvn -Prelease-seata -Dmaven.test.skip=true -T4C -Dpmd.skip=true clean install -U`
 
-##### c. 将Source及Binary进行签名
+##### c. 为源码包和二进制包签名
 
-Source 建议直接通过github 对应版本分支如2.2.0 进行下载zip包，避免本地环境污染Source包内容，然后重命名为apache-seata-x.x.x-incubating-src.zip
+将源码发行包和对应的便利二进制包放在同一目录，二者必须来自同一个候选版本提交。使用将要提交投票的确切文件，不要用可继续变化的 Git 分支下载包替代。
 
-`shasum -b -a 512 apache-seata-x.x.x-incubating-src.zip >> apache-seata-x.x.x-incubating-src.zip.sha512 `
+为每个包生成 SHA-512 校验和与 ASCII 装甲格式的**分离签名**，上传之前分别验证：
 
-`gpg --armor --output apache-seata-x.x.x-incubating-bin.zip.asc apache-seata-x.x.x-incubating-bin.zip`
+```bash
+# 将以下值替换为候选版本号和你的签名密钥指纹。
+release_version=x.x.x
+signing_key=YOUR_SIGNING_KEY_FINGERPRINT
 
-Binary进行签名
+for artifact in "apache-seata-${release_version}-incubating-src.tar.gz" \
+                "apache-seata-${release_version}-incubating-bin.tar.gz"; do
+  test -s "$artifact" || exit 1
+  shasum -b -a 512 "$artifact" > "$artifact.sha512" || exit 1
+  gpg --armor --local-user "$signing_key" --detach-sign \
+      --output "$artifact.asc" "$artifact" || exit 1
+  shasum -a 512 -c "$artifact.sha512" || exit 1
+  gpg --verify "$artifact.asc" "$artifact" || exit 1
+done
+```
 
-`shasum -b -a 512 apache-seata-x.x.x-incubating-bin.tar.gz >> apache-seata-x.x.x-incubating-bin.tar.gz.sha512`
+`.asc` 文件应以 `-----BEGIN PGP SIGNATURE-----` 开头。校验和文件使用 `>` 写入，避免重复执行时追加重复记录。若签名文件已存在，应先检查再决定是否替换；不要修改正在投票的文件。候选包发生变化时，需要重新生成校验和与签名并开始新一轮投票。
 
-`gpg --armor --output apache-seata-x.x.x-incubating-bin.tar.gz.asc apache-seata-x.x.x-incubating-bin.tar.gz`
-
-sha512验证
-
-`shasum -c apache-seata-x.x.x-incubating-bin.tar.gz.sha512`
-
-asc验证
-
-`gpg --verify  apache-seata-x.x.x-incubating-src.zip.asc apache-seata-x.x.x-incubating-src.zip`
+示例使用 `.tar.gz` 格式的源码包和二进制包。若候选包使用其他归档格式，请一致地调整各处文件名。详见 [ASF 发布签名要求](https://www.apache.org/legal/release-policy.html#release-signing)。
 
 ##### d. 拉取svn至本地，并构建发布版本路径，并将签名文件及Source和Binary移入其中
 
@@ -257,9 +261,9 @@ asc验证
 -rw-r--r--@ 1 fe-work  staff   180M  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz
 -rw-r--r--@ 1 fe-work  staff   180M  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz.asc
 -rw-r--r--@ 1 fe-work  staff   187B  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz.sha512
--rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.zip
--rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.zip.asc
--rw-r--r--  1 fe-work  staff   300B  9 20 10:16 apache-seata-2.2.0-incubating-src.zip.sha512
+-rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz
+-rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz.asc
+-rw-r--r--  1 fe-work  staff   300B  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz.sha512
 ```
 
 而其上级seata目录中的KEYS需要保证追加了第一步所说的，将构建的公钥放入其中
@@ -280,9 +284,9 @@ asc验证
 正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz
 正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz.asc
 正在增加       2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz.sha512
-正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-src.zip
-正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-src.zip.asc
-正在增加       2.2.0/apache-seata-2.2.0-incubating-src.zip.sha512
+正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-src.tar.gz
+正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-src.tar.gz.asc
+正在增加       2.2.0/apache-seata-2.2.0-incubating-src.tar.gz.sha512
 传输文件数据......done
 正在读取事务
 提交后的版本为 71769。

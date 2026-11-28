@@ -215,27 +215,31 @@ Or install via `brew install subversion`
 
  `mvn -Prelease-seata -Dmaven.test.skip=true -T4C -Dpmd.skip=true clean install -U`
 
-##### c. Sign Source and Binary packages
+##### c. Sign the source and binary archives
 
-For the Source package, it's recommended to download the zip directly from the corresponding version branch on GitHub (e.g., 2.2.0) to avoid local environment contamination, then rename it to apache-seata-x.x.x-incubating-src.zip
+Place the source release archive and the corresponding convenience binary archive in the same directory. Both must come from the same release candidate revision. Use the exact archives that will be submitted for the vote; do not substitute a download of a moving Git branch.
 
-`shasum -b -a 512 apache-seata-x.x.x-incubating-src.zip >> apache-seata-x.x.x-incubating-src.zip.sha512 `
+Create a SHA-512 checksum and an ASCII-armored **detached signature** for each archive, then verify both before uploading:
 
-`gpg --armor --output apache-seata-x.x.x-incubating-bin.zip.asc apache-seata-x.x.x-incubating-bin.zip`
+```bash
+# Replace these values with the candidate version and your signing-key fingerprint.
+release_version=x.x.x
+signing_key=YOUR_SIGNING_KEY_FINGERPRINT
 
-For the Binary package:
+for artifact in "apache-seata-${release_version}-incubating-src.tar.gz" \
+                "apache-seata-${release_version}-incubating-bin.tar.gz"; do
+  test -s "$artifact" || exit 1
+  shasum -b -a 512 "$artifact" > "$artifact.sha512" || exit 1
+  gpg --armor --local-user "$signing_key" --detach-sign \
+      --output "$artifact.asc" "$artifact" || exit 1
+  shasum -a 512 -c "$artifact.sha512" || exit 1
+  gpg --verify "$artifact.asc" "$artifact" || exit 1
+done
+```
 
-`shasum -b -a 512 apache-seata-x.x.x-incubating-bin.tar.gz >> apache-seata-x.x.x-incubating-bin.tar.gz.sha512`
+The `.asc` files must begin with `-----BEGIN PGP SIGNATURE-----`. Use `>` for the checksum file so rerunning the checksum command does not append duplicate entries. If a signature file already exists, inspect it before deciding whether to replace it; do not change artifacts under an active vote. A changed candidate requires regenerated checksums/signatures and a new voting round.
 
-`gpg --armor --output apache-seata-x.x.x-incubating-bin.tar.gz.asc apache-seata-x.x.x-incubating-bin.tar.gz`
-
-Verify SHA512:
-
-`shasum -c apache-seata-x.x.x-incubating-bin.tar.gz.sha512`
-
-Verify ASC:
-
-`gpg --verify  apache-seata-x.x.x-incubating-src.zip.asc apache-seata-x.x.x-incubating-src.zip`
+The example uses `.tar.gz` source and binary archives. If the candidate uses another archive format, update each filename consistently. Follow the [ASF release-signing requirements](https://www.apache.org/legal/release-policy.html#release-signing).
 
 ##### d. Pull SVN locally, create release version path, and move the signed files and Source/Binary packages into it
 
@@ -257,9 +261,9 @@ After moving files in, it should look like this:
 -rw-r--r--@ 1 fe-work  staff   180M  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz
 -rw-r--r--@ 1 fe-work  staff   180M  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz.asc
 -rw-r--r--@ 1 fe-work  staff   187B  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz.sha512
--rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.zip
--rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.zip.asc
--rw-r--r--  1 fe-work  staff   300B  9 20 10:16 apache-seata-2.2.0-incubating-src.zip.sha512
+-rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz
+-rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz.asc
+-rw-r--r--  1 fe-work  staff   300B  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz.sha512
 ```
 
 Ensure the KEYS file in the parent seata directory has been updated with your public key as mentioned in step 1.
@@ -280,9 +284,9 @@ Adding       2.2.0
 Adding (bin) 2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz
 Adding (bin) 2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz.asc
 Adding       2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz.sha512
-Adding (bin) 2.2.0/apache-seata-2.2.0-incubating-src.zip
-Adding (bin) 2.2.0/apache-seata-2.2.0-incubating-src.zip.asc
-Adding       2.2.0/apache-seata-2.2.0-incubating-src.zip.sha512
+Adding (bin) 2.2.0/apache-seata-2.2.0-incubating-src.tar.gz
+Adding (bin) 2.2.0/apache-seata-2.2.0-incubating-src.tar.gz.asc
+Adding       2.2.0/apache-seata-2.2.0-incubating-src.tar.gz.sha512
 Transmitting file data......done
 Reading transaction
 Committed revision 71769.
