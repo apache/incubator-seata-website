@@ -1,8 +1,8 @@
-# Seata官方网站
+# Apache Seata（孵化中）官方网站
 
-[![CI 状态](https://github.com/apache/incubator-seata-website/workflows/CI/badge.svg)](https://github.com/apache/incubator-seata-website/actions ）
+[![官网部署状态](https://github.com/apache/incubator-seata-website/actions/workflows/deploy.yml/badge.svg?branch=docusaurus)](https://github.com/apache/incubator-seata-website/actions/workflows/deploy.yml)
 
-此仓库包含 https://seata.apache.org 的所有网站材料，使用的开源框架是 Docusaurus。
+本仓库包含 [Apache Seata 官网](https://seata.apache.org/) 的 Docusaurus 源码。详见[孵化声明](../DISCLAIMER)。
 
 # README.md同时有以下语言的版本
 - en [English](../README.md)
