@@ -82,7 +82,21 @@ the [Apache Maturity Model](https://community.apache.org/apache-way/apache-proje
 
 | **ID**   | **Description**                                                                                                                                                                   | **Status**                                                                                                                                  |
 |----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| **TB10** | The project uses "Apache Foo™" as the project and software product name consistently, with appropriate <br/><br/><br/>trademark attributions.                                     | **YES**  We consistently use the name "Apache Seata™" across all official materials, including the logo, with proper trademark attribution. |
-| **TB20** | The project's primary homepage is at projectname.apache.org. When exceptions exist to use alternate domains for any purpose, any non-apache.org domain names are owned by the ASF | **YES**  The official homepage is located at https://seata.apache.org, fully complying with ASF domain usage policies.                      |
-| **TB30** | The ASF has trademark rights, including any registrations, to the project name, logo, and any other major branding elements.	                                                     | **YES**  The Apache Software Foundation owns the rights to the "Apache Seata™" name and branding under the standard ASF trademark policies. |
-| **TB40** | The project monitors for any major misuses of their project's brand by others, and reports any potential misuses to Brand Management.		                                           | **YES**  The PMC takes trademark issues very seriously, and we have reported cases of trademark misuse in our incubation reports.           |
+| **TB10** | The project uses "Apache Foo™" as the project and software product name consistently, with appropriate <br/><br/><br/>trademark attributions.                                     | **待核查证据。** [官网](https://seata.apache.org/)标识 Apache Seata 处于孵化阶段。更新项目管理的页面、发行公告和标识时，应依据 [ASF 品牌政策](https://www.apache.org/foundation/marks/pmcs.html)和[孵化器品牌指南](https://incubator.apache.org/guides/branding.html)检查。 |
+| **TB20** | The project's primary homepage is at projectname.apache.org. When exceptions exist to use alternate domains for any purpose, any non-apache.org domain names are owned by the ASF | **主站可核实，其他域名需要独立记录。** 主站是 [seata.apache.org](https://seata.apache.org/)。这不能证明历史域名或其他非 ASF 域名的归属，应单独保留 ASF 所有权或转移确认记录。 |
+| **TB30** | The ASF has trademark rights, including any registrations, to the project name, logo, and any other major branding elements.	                                                     | **有日期的证据。** [PODLINGNAMESEARCH-242](https://issues.apache.org/jira/browse/PODLINGNAMESEARCH-242)记录了已解决的名称检索。[2026-10-21 董事会纪要](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_10_21.html#attachment-1)报告 SEATA 商标已转让给 ASF。两项记录的证明范围不同，详见下文。 |
+| **TB40** | The project monitors for any major misuses of their project's brand by others, and reports any potential misuses to Brand Management.		                                           | **流程与待核实事项。** 遵循 [ASF 商标报告指引](https://www.apache.org/foundation/marks/reporting.html)，在可公开的范围内保留带日期的报告和跟进记录。仅提供政策链接不能证明实际开展了监测。 |
+
+#### 品牌证据及其范围
+
+证据核查日期：2026-11-29。
+
+- **名称检索：** [PODLINGNAMESEARCH-242](https://issues.apache.org/jira/browse/PODLINGNAMESEARCH-242)状态为已解决，解决结果为 Fixed。这是名称适用性记录，不是商标转让文件。
+- **SEATA 商标转让：** [2026-10-21 董事会纪要中的品牌管理报告](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_10_21.html#attachment-1)记录了转让已完成。这更新了 [2026-08-19 Seata 报告](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_08_19.html)中尚未完成的转让状态，也可查阅[十月纪要的公开文本](https://www.apache.org/foundation/records/minutes/2026/board_minutes_2026_10_21.txt)。
+- **仍需说明的范围：** 董事会记录未逐项列出注册号、司法辖区、标识版权或其他品牌资产。如果评估涵盖这些资产，应关联对应的 ASF 确认，不应将 SEATA 商标的记录扩大解释为涵盖全部资产。
+- **其他域名：** 记录域名、用途和 ASF 所有权或转移确认。跳转到 Apache 官网的 HTTP 重定向不能证明域名归属。
+
+这些证据应与商标使用政策、软件 LICENSE/NOTICE 文件分别保留。
+记录变化时更新带日期的来源，并与 PPMC、导师及 ASF 品牌管理团队协调。
+只公开获准披露的信息，不公开签署文件或保密通信。
+发现疑似误用时，保留网址、观察日期和上下文，并遵循 [ASF 报告流程](https://www.apache.org/foundation/marks/reporting.html)。
