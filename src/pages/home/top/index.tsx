@@ -31,12 +31,12 @@ const topData = {
     {
       text: translate({ id: 'homepage.quickstartButton', message: '快速入门' }),
       link: 'docs/user/quickstart',
-      type: 'normal',
+      type: 'primary',
     },
     {
       text: 'GitHub',
       link: 'https://github.com/apache/incubator-seata',
-      type: 'primary',
+      type: 'normal',
       target: '_blank',
     },
   ],
@@ -101,7 +101,7 @@ const Top = () => {
       <div className='top-body'>
         <div className='vertical-middle'>
           <div className='product-name'>
-            <h2>{topData.brandName}</h2>
+            <h1>{topData.brandName}</h1>
           </div>
           <p className='product-desc'>{topData.briefIntroduction}</p>
           <div className='button-area'>
@@ -124,6 +124,7 @@ const Top = () => {
             >
               <div className='star'>
                 <img
+                  alt=''
                   src={useBaseUrl(
                     '/img/index/TB1FlB1JwHqK1RjSZFPXXcwapXa-32-32.png'
                   )}
@@ -140,6 +141,7 @@ const Top = () => {
             >
               <div className='fork'>
                 <img
+                  alt=''
                   src={useBaseUrl(
                     '/img/index/TB1zbxSJwDqK1RjSZSyXXaxEVXa-32-32.png'
                   )}
@@ -157,14 +159,16 @@ const Top = () => {
           </div>
           <div className='release-date'>Released on {releaseNote.date}</div>
         </div>
-        <div className='animation'>
+        <div className='animation' aria-hidden='true'>
           <img
+            alt=''
             className='img1'
             src={useBaseUrl(
               '/img/index/TB1evnpJhnaK1RjSZFBXXcW7VXa-702-312.png'
             )}
           />
           <img
+            alt=''
             className='img2'
             src={useBaseUrl(
               '/img/index/TB1iau9JcbpK1RjSZFyXXX_qFXa-914-1156.png'
@@ -192,18 +196,21 @@ const Top = () => {
             </svg>
           </div>
           <img
+            alt=''
             className='img3'
             src={useBaseUrl(
               '/img/index/TB1EBu.JgHqK1RjSZJnXXbNLpXa-914-1156.png'
             )}
           />
           <img
+            alt=''
             className='img4'
             src={useBaseUrl(
               '/img/index/TB115i2JmzqK1RjSZPxXXc4tVXa-186-78.png'
             )}
           />
           <img
+            alt=''
             className='img5'
             src={useBaseUrl(
               '/img/index/TB115i2JmzqK1RjSZPxXXc4tVXa-186-78.png'

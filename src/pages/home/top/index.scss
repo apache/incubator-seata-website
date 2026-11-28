@@ -18,58 +18,49 @@
 @import '../../../css/variables.scss';
 @import '../../../css/reset.scss';
 .top-section {
-  height: 720px;
+  color: #fff;
   background-color: $brandColor;
   .top-body {
     position: relative;
     overflow: hidden;
-    height: 100%;
+    display: grid;
+    align-items: center;
+    min-height: clamp(32rem, 54vw, 42rem);
     max-width: $contentWidth;
     margin: 0 auto;
   }
   .vertical-middle {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    box-sizing: border-box;
-    width: 50%;
-    z-index: 5;
-    padding: 40px;
-  }
-  .product-name {
     position: relative;
-    display: inline-block;
-    h2 {
-      font-family: Avenir-Medium;
-      font-weight: 700;
-      font-size: 46px;
-      color: #FFF;
-      word-break: break-word;
-      margin: 0;
-    }
+    z-index: 1;
+    width: 57%;
+    padding: clamp(2rem, 5vw, 4rem);
+  }
+  .product-name h1 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    line-height: 1.12;
+    text-wrap: balance;
   }
   .product-desc {
-    font-family: Avenir-Medium;
-    font-size: 24px;
-    color: #FFF;
-    margin: 12px auto 0;
-    max-width: 730px;
+    max-width: 44ch;
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+    line-height: 1.6;
   }
   .button-area {
-    margin-top: 40px;
-    .button {
-      margin-right: 20px;
-      margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+
+    .button-normal {
+      opacity: 1;
     }
-    .button:last-child {
-      margin-right: 0;
-    }
-    @media screen and (max-width: 320px) {
-      .button {
-        margin-right: 1px;
-      }
-    }
+  }
+  a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
   }
   .github-buttons {
     margin-top: 10px;
@@ -140,7 +131,8 @@
     width: 50%;
     height: 578px;
     position: absolute;
-    top: 146px;
+    top: 50%;
+    transform: translateY(-50%);
     right: 0;
     img {
       position: absolute;
@@ -212,8 +204,8 @@
     0% {
       transform: translateY(10px);
   }
-    0% {
-        transform: translateY(-10px);
+    100% {
+      transform: translateY(-10px);
     }
   }
   @keyframes rotate-circle {
@@ -222,9 +214,16 @@
   }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .animation img, .animation svg {
+      animation: none;
+    }
+  }
+
   @media screen and (max-width: 768px) {
+    .top-body { min-height: auto; }
     .vertical-middle {
-      text-align: center;
+      padding: 3rem 1.25rem;
       width: 100%;
     }
     .animation {
