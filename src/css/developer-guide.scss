@@ -1,0 +1,105 @@
+/*!
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Community documentation only; versioned product guides retain their styles.
+.theme-doc-markdown .developer-guide {
+  max-inline-size: 76ch;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+
+  > p:first-of-type {
+    font-size: 1.0625rem;
+    color: var(--ifm-font-color-base);
+  }
+
+  > h2 {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  h3 {
+    margin-block-start: 1.75rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  :is(ul, ol) {
+    padding-inline-start: 1.5rem;
+  }
+
+  li + li {
+    margin-block-start: 0.5rem;
+  }
+
+  table {
+    display: table;
+    inline-size: 100%;
+    table-layout: fixed;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  :is(th, td) {
+    padding: 0.75rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  th {
+    text-align: start;
+    background: var(--ifm-color-emphasis-100);
+  }
+
+  details {
+    margin-block: 1.25rem;
+    background: var(--ifm-background-surface-color);
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 0.5rem;
+    box-shadow: none;
+  }
+
+  summary {
+    color: var(--ifm-color-primary);
+    font-weight: 600;
+    line-height: 1.6;
+    cursor: pointer;
+  }
+
+  :is(summary, a):focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 4px;
+  }
+
+  // Email templates remain readable without horizontal panning on a phone.
+  details pre,
+  details pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 576px) {
+    :is(th, td) {
+      padding: 0.5rem;
+    }
+
+    > h2 {
+      margin-block-start: 2rem;
+    }
+  }
+}

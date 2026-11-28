@@ -1,93 +1,191 @@
 ---
-title: Maturity
-keywords: [ Maturity ]
-description: Maturity model assessment.
+title: Maturity assessment
+keywords: [Seata, developers]
+description: Review evidence and open questions for the 38 Apache project maturity criteria.
+toc_max_heading_level: 2
 ---
 
-# Apache Seata™ (incubating) Maturity model assessment
+# Maturity assessment
 
-The following table is filled according to
-the [Apache Maturity Model](https://community.apache.org/apache-way/apache-project-maturity-model.html). Everyone is welcome to comment it.
+<div className="developer-guide">
+
+This is a working evidence map for Apache Seata™ (incubating), based on the [Apache Project Maturity Model](https://community.apache.org/apache-way/apache-project-maturity-model.html). It is a community self-assessment, not a graduation decision or certification.
+
+:::note How to read this assessment
+Each item identifies evidence to inspect and limits to check. A process document is not proof that every release or decision followed it. Add dated records and unresolved actions when conducting an assessment; do not treat the entries below as blanket “passed” results.
+:::
+
+The criterion labels below summarize the model; consult the official model for the full requirements. Discuss updates on [dev@seata.apache.org](mailto:dev@seata.apache.org), using only information suitable for public disclosure.
 
 ## Code
 
-| **ID**   | **Description**                                                                                                                                                                                                                                                | **Status**                                                                                                                                                                                                          |
-|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **CD10** | The project produces Open Source software for distribution to the public, at no charge.                                                                                                                                                                        | **YES** The source code for all seven projects associated with Apache Seata is licensed under the Apache License 2.0.                                                                                               |
-| **CD20** | Anyone can easily discover and access the project's code.                                                                                                                                                                                                      | **YES** All code repositories, including the official website, are hosted on GitHub.                                                                                                                                |
-| **CD30** | Anyone using standard, widely-available tools, can build the code in a reproducible way.                                                                                                                                                                       | **YES**  Apache Seata provides guidelines on how to compile and contribute in the [documentation](https://seata.apache.org/docs/developers/guide_dev).                                                              |
-| **CD40** | The full history of the project's code is available via a source code control system, in a way that allows anyone to recreate any released version.                                                                                                            | **YES** The code is managed using Git, allowing you to view the complete change history based on Git.                                                                                                               |
-| **CD50** | The source code control system establishes the provenance of each line of code in a reliable way, based on strong authentication of the committer. When third parties contribute code, commit messages provide reliable information about the code provenance. | **YES** The project uses GitHub and is managed by Apache Infra, ensuring the provenance of each line of code to a committer. Third-party contributions are accepted in accordance with the contributing guidelines. |
+### CD10 · Open-source distribution
 
-### Licenses and Copyright
+The [main repository](https://github.com/apache/incubator-seata) publishes its license and source. Review each distributed component rather than assuming every related repository has identical contents.
 
-| **ID**   | **Description**                                                                                                                                                                   | **Status**                                                                                                   |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| **LC10** | The Apache License, version 2.0, covers the released code.                                                                                                                        | **YES** The project is licensed under the Apache License 2.0, and all source files include the APLv2 header. |
-| **LC20** | Libraries that are mandatory dependencies of the project's code do not create more restrictions than the Apache License does.                                                     | **YES** All dependencies are listed.                                                                         |
-| **LC30** | The libraries mentioned in LC20 are available as Open Source software.                                                                                                            | **YES** All dependencies are listed are available as Open Source software.                                   |
-| **LC40** | Committers are bound by an Individual Contributor Agreement (the "Apache iCLA") that defines which code they may commit and how they need to identify code that is not their own. | **YES** All the committers and PPMC members have iCLAs.                                                      |
-| **LC50** | The project clearly defines and documents the copyright ownership of everything that the project produces.                                                                        | **YES** And all source files are with APLv2 header.                                                          |
+### CD20 · Discoverable source
 
-### Releases
+The [contribution guide](guide_dev.md) links the Java repository; the [website guide](committer-guide/website-guide_dev.md) identifies the documentation source.
 
-| **ID**   | **Description**                                                                                                                                                        | **Status**                                                                                                                                                                                                                                  |
-|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **RE10** | Releases consist of source code, distributed using standard and open archive formats that are expected to stay readable in the long term.                              | **YES** Source release is distributed via [dist.apache.org](https://dist.apache.org/repos/dist/release/incubator/seata/) and linked from [download page](https://seata.apache.org/download/seata-server).                                   |
-| **RE20** | The project's PPMC (Project Management Committee, see CS10) approves each software release in order to make the release an act of the Foundation.                      | **YES** All releases have been voted on and approved via [dev@seata.apache.org](mailto:dev@seata.apache.org) and [general@incubator.apache.org](mailto:general@incubator.apache.org), with each release receiving at least 3 binding votes. |
-| **RE30** | Releases are signed and/or distributed along with digests that anyone can reliably use to validate the downloaded archives.                                            | **YES** All Apache Seata releases are PGP-signed, and the corresponding [KEYS](https://downloads.apache.org/incubator/seata/KEYS) file is publicly available to verify release.                                                             |
-| **RE40** | The project can distribute convenience binaries alongside source code, but they are not Apache Releases, they are provided with no guarantee.                          | **YES** User can easily build binaries from source code.                                                                                                                                                                                    |
-| **RE50** | The project documents a repeatable release process so that someone new to the project can independently generate the complete set of artifacts required for a release. | **YES** The Apache Seata official website provides [documentation](https://seata.apache.org/docs/developers/ppmc-guide/release-guide_dev) on how to release Seata.                                                                          |
+### CD30 · Reproducible builds
 
-### Quality
+[Build instructions](https://github.com/apache/incubator-seata/blob/2.x/BUILDING.md) describe prerequisites. Record clean-build results, the exact revision and tool versions for the release being assessed.
 
-| **ID**   | **Description**                                                                                                                                                                               | **Status**                                                                                                                                                                                                            |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **QU10** | The project is open and honest about the quality of its code. Various levels of quality and maturity for various modules are natural and acceptable as long as they are clearly communicated. | **YES** We report issues through open GitHub issues and enforce strict unit test coverage requirements in CICD pipelines.                                                                                             |
-| **QU20** | The project puts a very high priority on producing secure software.                                                                                                                           | **YES** Security issues reported in previous releases are typically addressed in next version. To date, more than four CVE entries have been acknowledged and resolved.                                               |
-| **QU30** | The project provides a well-documented, secure and private channel to report security issues, along with a documented way of responding to them.                                              | **Yes** The Apache Seata GitHub issue templates and official [documentation](https://seata.apache.org/docs/developers/contributor-guide/reporting-security-issues_dev) provide guidance on reporting security issues. |
-| **QU40** | The project puts a high priority on backwards compatibility and aims to document any incompatible changes and provide tools and documentation to help users transition to new features.       | **Yes** Apache Seata ensures protocol, data, and API compatibility across all versions and provides [upgrade documentation](https://seata.apache.org/docs/ops/upgrade) for each release.                              |
-| **QU50** | The project strives to respond to documented bug reports in a timely manner.                                                                                                                  | **YES** We handle issues and pull requests (PRs) daily. To date, we have resolved over 4,000 issues and merged more than 3,000 PRs.                                                                                   |
+### CD40 · Release history
 
-### Community
+Use [Git tags and history](https://github.com/apache/incubator-seata/tags) to identify releases. Verify that each assessed source archive corresponds to its recorded commit.
 
-| **ID**   | **Description**                                                                                                                                                        | **Status**                                                                                                                                                                                                                                                                                                               |
-|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **CO10** | The project has a well-known homepage that points to all the information required to operate according to this maturity model.                                         | **YES** The [official website](https://seata.apache.org/) contains all necessary information that users/developers required.                                                                                                                                                                                             |
-| **CO20** | The community welcomes contributions from anyone who acts in good faith and in a respectful manner, and who adds value to the project.                                 | **Yes** Apache Seata welcomes all contributors and provides [contributing guidelines](https://seata.apache.org/docs/next/developers/guide_dev) to assist with onboarding and collaboration.                                                                                                                              |
-| **CO30** | Contributions include source code, documentation, constructive bug reports, constructive discussions, marketing and generally anything that adds value to the project. | **YES** Apache Seata welcomes all valuable contributions to the project, including documentation improvements. Contributors even in non-code areas like documentation—have been nominated as committers in the past.                                                                                                     |
-| **CO40** | The community strives to be meritocratic and gives more rights and responsibilities to contributors who, over time, add value to the project.                          | **YES** In addition to the initial committers, 4 PPMC members and 18 committers(it includes 4 members who have become PPMC members from Committers) were elected during the incubation period.                                                                                                                           |
-| **CO50** | The project documents how contributors can earn more rights such as commit access or decision power, and applies these principles consistently.                        | **YES** The community has clear docs on nominating committers and PPMC members                                                                                                                                                                                                                                           |
-| **CO60** | The community operates based on consensus of its members (see CS10) who have decision power. Dictators, benevolent or not, are not welcome in Apache projects.         | **YES** The community conducts initial discussions via the mailing list. If diverging opinions arise, a formal vote will be initiated through the same channel, following the ASF's [Consensus Voting Guidelines](https://www.apache.org/foundation/voting.html).All decisions are made after vote by community members. |
-| **CO70** | The project strives to answer user questions in a timely manner.                                                                                                       | **YES** We use dev@seata.apache.org, [GitHub issue](https://github.com/apache/incubator-seata/issues) and [GitHub discussion](https://github.com/apache/incubator-seata/discussions) to do this in a timely manner.                                                                                                      |
+### CD50 · Contribution provenance
 
-### Consensus
+Review commit and PR history together with the [committer onboarding process](committer-guide/new-committer_dev.md). Repository hosting alone does not prove the provenance of every imported file.
 
-| **ID**   | **Description**                                                                                                                                                                                                           | **Status**                                                                                                                                                     |
-|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **CS10** | The project maintains a public list of its contributors who have decision power. The project's PPMC (Project Management Committee) consists of those contributors.                                                        | **Yes** On the Seata official website's [Team page](https://seata.apache.org/docs/next/developers/team/), we maintain the list of PPMC members and committers. |
-| **CS20** | Decisions require a consensus among PPMC members and are documented on the project's main communications channel. The PPMC takes community opinions into account, but the PPMC has the final word.                        | **YES** All decisions are based on discussions and voting in the dev/private mailing group, and with at least 3 +1 votes from PPMC.                            |
-| **CS30** | The project uses documented voting rules to build consensus when discussion is not sufficient.                                                                                                                            | **YES** The project uses the standard ASF voting rules.                                                                                                        |
-| **CS40** | In Apache projects, vetoes are only valid for code commits. The person exercising the veto must justify it with a technical explanation, as per the Apache voting rules defined in CS30.                                  | **YES** Apache Seata community has not used the veto power yet except for code commits.                                                                        |
-| **CS50** | All "important" discussions happen asynchronously in written form on the project's main communications channel. Offline, face-to-face or private discussions that affect the project are also documented on that channel. | **YES** All important discussions are recorded in written form.                                                                                                |
+## Licenses and copyright
 
-### Independence
+### LC10 · Release license
 
-| **ID**   | **Description**                                                                          | **Status**                                                                                                                                                                         |
-|----------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **IN10** | The project is independent from any corporate or organizational influence.               | **YES**  All PPMC members and committers nominated during the incubation period come from different companies, and more than 90% of their members are not from donation companies. |
-| **IN20** | Contributors act as themselves, not as representatives of a corporation or organization. | **YES** All contributions are made by individuals acting independently, not on behalf of companies or organizations.                                                               |
+Check the actual source archive's LICENSE and applicable headers against the [ASF release policy](https://www.apache.org/legal/release-policy.html). A repository license alone does not verify the packaged release.
 
-### Trademark and Branding
+### LC20 · Dependency restrictions
 
-| **ID**   | **Description**                                                                                                                                                                   | **Status**                                                                                                                                  |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| **TB10** | The project uses "Apache Foo™" as the project and software product name consistently, with appropriate <br/><br/><br/>trademark attributions.                                     | **Evidence to review.** The [homepage](https://seata.apache.org/) identifies Apache Seata as incubating. Check project-controlled pages, release announcements and logos against the [ASF branding policy](https://www.apache.org/foundation/marks/pmcs.html) and [Incubator branding guide](https://incubator.apache.org/guides/branding.html) when updating them. |
-| **TB20** | The project's primary homepage is at projectname.apache.org. When exceptions exist to use alternate domains for any purpose, any non-apache.org domain names are owned by the ASF | **Homepage evidenced; other domains require separate records.** The primary site is [seata.apache.org](https://seata.apache.org/). This does not establish ownership of legacy or other non-ASF domains; retain their ASF ownership or transfer confirmation separately. |
-| **TB30** | The ASF has trademark rights, including any registrations, to the project name, logo, and any other major branding elements.	                                                     | **Dated evidence.** [PODLINGNAMESEARCH-242](https://issues.apache.org/jira/browse/PODLINGNAMESEARCH-242) records the resolved name search. The [2026-10-21 Board minutes](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_10_21.html#attachment-1) report completion of the SEATA mark transfer to the ASF. These records have different scopes; see the evidence notes below. |
-| **TB40** | The project monitors for any major misuses of their project's brand by others, and reports any potential misuses to Brand Management.		                                           | **Process and review needed.** Follow the [ASF trademark reporting guidance](https://www.apache.org/foundation/marks/reporting.html). Keep dated references to reports and follow-up where they can be shared; do not infer monitoring activity from this policy link alone. |
+Review mandatory and bundled dependencies against the [ASF third-party licensing guidance](https://www.apache.org/legal/resolved.html). An inventory is the starting point, not a compatibility determination.
 
-#### Branding evidence and its scope
+### LC30 · Open-source dependencies
+
+For each assessed dependency, record its version, upstream source and selected license. Verify bundled transitive dependencies too.
+
+### LC40 · Contributor agreements
+
+The [ICLA process](committer-guide/new-committer_dev.md#2-submit-your-icla) requires an agreement before commit rights. Authorized maintainers should verify records without publishing signed forms or personal data.
+
+### LC50 · Ownership and notices
+
+Review LICENSE, NOTICE and third-party attribution in each archive. Retain appropriate upstream notices; do not replace third-party headers with ASF headers indiscriminately.
+
+## Releases
+
+### RE10 · Source releases
+
+The [download page](https://seata.apache.org/download/seata-server/) links release artifacts. Inspect the source archive format and contents for the version under review.
+
+### RE20 · Release authorization
+
+For a podling, both the community vote and IPMC approval are required. Link the actual vote and result threads for each release; the [release guide](release-guide/release-guide_dev.md) explains the separate thresholds.
+
+### RE30 · Integrity and signatures
+
+Verify SHA-512 checksums and detached signatures on the downloaded artifacts, and independently check the signing-key fingerprint. Record the results rather than inferring them from file names.
+
+### RE40 · Convenience binaries
+
+The source archive is the Apache release; convenience binaries may accompany it without a separate guarantee. Use the [release checklist](release-guide/release-guide_dev.md#3-verify-the-candidate) to verify binary provenance and bundled licensing, and clearly distinguish the downloads.
+
+### RE50 · Documented release process
+
+The [release guide](release-guide/release-guide_dev.md) documents candidate preparation, verification, votes and publication. Review its commands against the selected release branch.
+
+## Quality
+
+### QU10 · Honest quality information
+
+Describe module maturity, known limitations and validation scope openly. The [test guide](contributor-guide/test-coverage-guide_dev.md) helps record reproducible evidence; check actual CI requirements rather than inferring overall quality from coverage alone.
+
+### QU20 · Security handling
+
+The [security reporting guide](contributor-guide/reporting-security-issues_dev.md) defines private reporting. Evaluate public advisories and remediation records without exposing confidential reports.
+
+### QU30 · Private security channel
+
+The [security reporting guide](contributor-guide/reporting-security-issues_dev.md) identifies a private contact and the response/disclosure process. Check that the contact is discoverable and maintained, keeping confidential reports private.
+
+### QU40 · Compatibility management
+
+Review upgrade notes and tests for the specific client/server versions and modes involved. Do not claim protocol, data or API compatibility across all releases without supporting evidence.
+
+### QU50 · Responsiveness
+
+Assess a dated sample of [issues and PRs](https://github.com/apache/incubator-seata/issues), including unresolved work. Activity totals alone do not show response quality or timeliness.
+
+## Community
+
+### CO10 · Public information
+
+The [project homepage](https://seata.apache.org/) links documentation and community resources. Check the paths needed by a new participant.
+
+### CO20 · Open participation
+
+The [new contributor guide](contributor-guide/new-contributor-guide_dev.md) welcomes participation. Review actual onboarding and interactions as well as the written guide.
+
+### CO30 · Varied contributions
+
+Documentation, translations, tests, support and constructive reviews are recognized in the contribution guides. Include examples beyond code when evaluating community health.
+
+### CO40 · Recognition of merit
+
+Use dated public appointment announcements and the [roster](https://whimsy.apache.org/roster/ppmc/seata) to evaluate growth. Avoid undated member counts or promotion targets.
+
+### CO50 · Path to responsibility
+
+The [committer](ppmc-guide/nominate-committer_dev.md) and [PPMC](ppmc-guide/nominate-ppmc_dev.md) nomination guides describe distinct roles. Personnel deliberations remain private.
+
+### CO60 · Consensus
+
+Apply the [ASF voting guidance](https://www.apache.org/foundation/voting.html) to the decision type. Consensus can be reached through discussion; not every decision requires a formal vote.
+
+### CO70 · User support
+
+Review the public dev list and [Q&A discussions](https://github.com/apache/incubator-seata/discussions/categories/q-a) for dated examples of helpful responses and unresolved questions.
+
+## Consensus
+
+### CS10 · Identifiable decision makers
+
+The [team page](team/team.md) links the podling roster and explains committers, PPMC members and IPMC oversight.
+
+### CS20 · Documented decisions
+
+Keep technical decisions on public channels, with confidential personnel and security matters handled privately. Review decision records; a single voting threshold does not cover every decision.
+
+### CS30 · Voting rules
+
+The [ASF voting rules](https://www.apache.org/foundation/voting.html), [release guide](release-guide/release-guide_dev.md) and personnel guides identify different decision processes.
+
+### CS40 · Proper use of vetoes
+
+Code vetoes require technical justification under ASF rules. Release votes are not veto-based. Evaluate the actual decision record instead of asserting that vetoes have never occurred.
+
+### CS50 · Asynchronous participation
+
+Summarize material decisions from meetings or chats on the public dev list so people in other time zones can participate. Respect personnel and security confidentiality.
+
+## Independence
+
+### IN10 · Organizational independence
+
+Assess the diversity of active decision makers and concrete decisions using dated, shareable evidence. Unverified employer percentages do not establish independence.
+
+### IN20 · Individual participation
+
+Contributors act as individuals in the community. Review public decision-making behavior; affiliation alone neither proves nor disproves independent judgment.
+
+## Trademark and branding
+
+### TB10 · Consistent branding
+
+Review project-controlled pages and announcements against the [ASF branding policy](https://www.apache.org/foundation/marks/pmcs.html) and [Incubator branding guide](https://incubator.apache.org/guides/branding.html).
+
+### TB20 · Project domains
+
+The primary site is [seata.apache.org](https://seata.apache.org/). Other domains require their own ASF ownership or transfer records; a redirect is not ownership evidence.
+
+### TB30 · Trademark rights
+
+Keep name-search and trademark-transfer evidence distinct. The dated notes below record the SEATA mark transfer without extending it to unlisted assets or jurisdictions.
+
+### TB40 · Brand monitoring
+
+Follow the [ASF trademark reporting process](https://www.apache.org/foundation/marks/reporting.html) and retain dated, shareable observations and follow-up. A policy link alone does not show monitoring activity.
+
+## Branding evidence and its scope
 
 Evidence checked on 2026-11-29:
 
@@ -100,3 +198,5 @@ Keep this evidence separate from trademark usage policy and from the software LI
 When records change, update the dated references and coordinate with the PPMC, mentors and ASF Brand Management.
 Publish only information approved for public disclosure, not signed agreements or confidential correspondence.
 For suspected misuse, retain the URL, observation date and context and follow the [ASF reporting process](https://www.apache.org/foundation/marks/reporting.html).
+
+</div>

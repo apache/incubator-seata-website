@@ -1,40 +1,53 @@
 ---
-title: 测试覆盖率向导
-keywords: [Seata]
-description: 测试覆盖率向导。
+title: 测试覆盖率指南
+keywords: [Seata, developers]
+description: 选择有效的测试边界，保证测试可复现并说明覆盖率与验证范围。
+toc_max_heading_level: 2
 ---
 
-# 测试覆盖率向导
+# 测试覆盖率指南
 
-## 测试粒度如何划分
-  <img src="https://microservices.io/i/test-pyramid.jpeg" />
-        测试粒度如何划分是个大问题。Chris Richardson 在" [降低测试金字塔：微服务的有效测试策略](https://microservices.io/microservices/testing/2019/09/20/oracle-code-one-testing.html)" 一文中将服务测试划分为：单元测试、集成测试、组件测试、端到端的测试。我们可以在设计测试用例的过程中,拿来借鉴。
+<div className="developer-guide">
 
-## 单元测试
+选择能够验证行为变化并捕获回归的测试。覆盖率有助于发现未测试的代码，但高百分比本身不能证明正确性。
 
-### 1.写单元测试的收益 
-  * 单元测试能帮助每个人深入代码细节，了解代码的功能。
-  * 通过测试用例我们能发现bug，并提交代码的健壮性。
-  * 测试用例同时也是代码的demo用法。
-### 2.单元测试用例的一些设计原则 
-  * 应该精心设计好步骤，颗粒度和组合条件。
-  * 注意边界条件。
-  * 单元测试也应该好好设计，不要写无用的代码。
-  * 当你发现一个`方法`很难写单元测试时，如果可以确认这个`方法`是`臭代码`，那么就和开发者一起重构它。
-  * Seata中用的mock框架是: [mockito](http://site.mockito.org/). 下面是一些开发向导:[mockito tutorial](http://www.baeldung.com/bdd-mockito),[mockito refcard](https://dzone.com/refcardz/mockito)
-  * TDD（可选）：当你开始写一个新的功能时，你可以试着先写测试用例。 
-### 3.测试覆盖率设定值
-  * 在现阶段，Delta更改代码的测试覆盖设定值为：>＝80%，越高越好。
-  * 我们可以在这个页面中看到测试报告: https://codecov.io/gh/apache/incubator-seata
-### 4.项目约定
-  * Seata 项目的单元测试用例分布在项目每个子模块中，测试断言类以Test结尾。
+## 选择测试边界
 
-## 集成测试
+### 单元测试
 
-### 项目约定  
-  * 集成测试在本项目泛指单元测试以上级别的测试。
-  * 项目使用[github actions](https://help.github.com/cn/actions/automating-your-workflow-with-github-actions)、[jiblib maven 插件](https://github.com/GoogleContainerTools/jib)、[fabric maven 插件](https://github.com/fabric8io/fabric8-maven-plugin)、[testContainers](https://github.com/testcontainers/testcontainers-java)等用来构建[Docker](https://www.docker.com/)镜像，搭建集成测试环境 
-  * 区别于单元测试，某个测试用例，需要依赖第三方中间件的，可以不用Mock, 使用上面介绍的工具搭建docker环境,进行测试。但是也要注意搭建组件的粒度。过于复杂的环境，可以：核心测试依赖的中间件可以docker搭建，非强依赖的可以Mock
-  * Seata 项目的集成测试用例分布统一放在integration-test子模块中，测试断言类以IT结尾。
-  * 这里还用 [Junit5](https://junit.org/junit5/) 
-  * 测试用例并行跑的过程中，注意公共中间件的隔离状态，规划好所造数据，防止冲突。
+使用小而确定的数据集验证一个行为，覆盖正常结果、无效输入、边界条件和失败处理。对测试边界之外的依赖使用 Mock，避免断言无关的实现细节。遵循所在模块已有的 [JUnit](https://junit.org/) 与 [Mockito](https://site.mockito.org/) 使用约定。
+
+### 集成测试
+
+当 Mock 无法验证实际行为时，测试与数据库、注册中心等中间件的真实交互。服务、版本和启用参数以所在模块及 [CI 配置](https://github.com/apache/incubator-seata/blob/2.x/.github/workflows/build.yml)为准。在 PR 中注明前置条件，方便其他贡献者复现。
+
+### 兼容性与系统测试
+
+涉及协议、序列化或事务行为的修改，应明确支持的客户端与服务端组合，验证受影响的路径，包括失败和恢复场景。说明已验证的组合及尚未验证的范围。
+
+## 保证测试可重复
+
+- 将测试类放在相应模块的测试源码目录，遵循模块的命名约定。
+- 隔离并行测试使用的端口、数据库记录和容器资源。
+- 即使断言失败，也要清理资源。
+- 优先使用有时间上限的条件检查，避免任意等待；必要时固定时间与随机输入。
+- 修复缺陷时，确认回归测试在修复前失败、修复后通过。
+
+## 执行与记录
+
+遵循检出版本的构建说明和 JDK 要求。当前开发分支的说明见 [BUILDING.md](https://github.com/apache/incubator-seata/blob/2.x/BUILDING.md)。
+
+```sh
+./mvnw -version
+./mvnw clean test
+```
+
+JDK 版本会影响参与构建的模块，依赖外部服务的测试可能需要额外配置。默认构建通过，并不代表所有集成测试或兼容性测试都已运行。
+
+## 理解覆盖率
+
+查看 PR 当前提交对应的[覆盖率报告](https://codecov.io/gh/apache/incubator-seata)。解释未覆盖的变更分支，并补充有意义的断言。实际执行的阈值由目标分支配置和必需检查决定，本指南不额外规定固定百分比。
+
+在 PR 中记录提交号、JDK、命令、相关服务、结果及跳过的检查。如何说明验证边界，参见 [PR 评审指南](new-contributor-guide_dev.md#参与-pr-评审)。
+
+</div>

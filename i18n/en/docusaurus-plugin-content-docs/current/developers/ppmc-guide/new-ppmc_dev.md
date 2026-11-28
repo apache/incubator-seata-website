@@ -1,24 +1,39 @@
 ---
-title: New PPMC Member Guide
-keywords: [Seata, PPMC, guide]
-description: New PPMC Member Guide
+title: New PPMC member guide
+keywords: [Seata, developers]
+description: Join the Seata PPMC and understand public, private and Incubator responsibilities.
+toc_max_heading_level: 2
 ---
 
-# New PPMC Member Guide
-This document primarily serves as a guide for new PPMC members to Apache Seata™ (incubating).
+# New PPMC member guide
 
-Upon receiving an invitation email from Seata PPMC, a new PPMC member should consider whether accepting. If they decide in favor, they should select "Reply All" and express their decision.
+<div className="developer-guide">
 
-## Subscribe to Private Mailing List
+The Podling Project Management Committee (PPMC) oversees Apache Seata™ (incubating) under the Incubator PMC (IPMC). PPMC membership is distinct from committer access, IPMC membership and ASF membership.
 
-1. Send email to [private-subscribe@seata.apache.org](mailto:private-subscribe@seata.apache.org)
-2. You will receive an email with the subject "confirm subscribe to private@seata.apache.org"
-3. Reply to the email with "Confirm" in the body
+## Complete onboarding
 
-If you receive an email with the subject "WELCOME to private@seata.apache.org", you have successfully subscribed to the private mailing list.
+1. Reply to the private invitation and confirm whether you accept.
+2. Coordinate the [podling roster](https://whimsy.apache.org/roster/ppmc/seata) update with your proposer and an authorized mentor or IPMC member.
+3. Subscribe to [private@seata.apache.org](mailto:private-subscribe@seata.apache.org), follow confirmation instructions and coordinate with the list moderator if approval is needed.
+4. Verify that you receive both private-list and [dev-list](mailto:dev-subscribe@seata.apache.org) messages.
 
-PPMC members are required to subscribe to the private@seata.apache.org mailing list, which is restricted to confidential discussions involving embargoed security vulnerability, or other sensitive matters that must not be publicly disclosed. This aligns with ASF’s Security Handling [Guidelines](https://www.apache.org/security/).
+## Use the right channel
 
-## Read PMC Member Guide
+**Public development list:** project direction, technical decisions, community work and preparation of Incubator reports.
 
-Please read [PMC GUIDE](https://www.apache.org/dev/pmc.html) to know about the general responsibilities of Project Management Committee (PMC) members in managing our project and common how-to procedures for day to day maintenance.
+**Private PPMC list:** confidential personnel matters and undisclosed security issues. Do not copy public and private lists on the same message, or publish private deliberations.
+
+The [Incubator PPMC guide](https://incubator.apache.org/guides/ppmc.html) explains confidentiality, membership and binding votes. General [PMC guidance](https://www.apache.org/dev/pmc.html) is useful background, but a podling reports to the IPMC, not directly to the ASF Board.
+
+## Share the ongoing work
+
+- Welcome contributors, help reviews progress and recognize sustained contributions beyond code.
+- Help prepare Incubator reports on the public dev list using the current template and reporting schedule; coordinate mentor review and sign-off.
+- Maintain accurate roster and project status information with authorized maintainers.
+- Review releases and legal notices. Both the podling vote and IPMC approval are required; PPMC membership alone does not make an IPMC release vote binding.
+- Keep the [maturity assessment](../maturity.md) tied to dated evidence and outstanding work.
+
+For personnel changes, use the [committer nomination guide](nominate-committer_dev.md) or [PPMC nomination guide](nominate-ppmc_dev.md). For releases, use the separate [release guide](../release-guide/release-guide_dev.md).
+
+</div>

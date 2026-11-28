@@ -1,81 +1,52 @@
-# New Committer Guide
+---
+title: New committer guide
+keywords: [Seata, developers]
+description: Complete ICLA, account and repository setup after a Seata committer invitation.
+toc_max_heading_level: 2
+---
 
-This document primarily serves as a guide for new committers to Apache Seata™ (incubating).
+# New committer guide
 
-Upon receiving an invitation email from Seata PMC, a new committer should consider whether accepting.
-If they decide in favor, they should select "Reply All" and express their decision.
+<div className="developer-guide">
 
-## Submit CLA
+After accepting a committer invitation from the Apache Seata™ (incubating) PPMC, complete the following steps with your proposer. Committer access does not automatically grant PPMC membership.
 
-1. Download the ICLA from https://www.apache.org/licenses/contributor-agreements.html#clas. If a corporation assigns employees to work on an Apache project, please download the CCLA.
-2. Complete the ICLA based on your particulars. Please note:
-  - The address field should be filled out accurately and in detail.
-  - You need to choose a unique ApacheID that hasn't been taken. Check https://people.apache.org/committer-index.html to see which IDs are still available.
-3. Sign the document by hand or by electronic signature
-  - Manually sign a printed copy, then scan it to produce a pdf.
-  - Digitally draw a signature on the document: [Detail Instruction](https://www.apache.org/licenses/cla-faq.html#printer).
-  - Sign the document using PGP: [Detail Instruction](https://www.apache.org/licenses/contributor-agreements.html#submitting).
-4. Send your icla.pdf (and icla.pdf.asc if PGP-signed) to [secretary@apache.org](mailto:secretary@apache.org).
+## 1. Confirm your acceptance
 
-After waiting for some time, you will receive an email notifying you that your CLA has been successfully recorded.
+Reply to the private invitation, keeping the PPMC in the recipient list. You may decline privately and continue contributing as before. Do not forward the personnel discussion to public channels.
 
-## Setup ASF Account
+## 2. Submit your ICLA
 
-When receiving an email with the subject "Welcome to the Apache Software Foundation" from root@apache.org, we can begin setting up an ASF account.
+An Individual Contributor License Agreement (ICLA) must be on file before commit rights can be granted. If you already have an ASF account or a recorded ICLA, tell your proposer so the existing record can be used.
 
-### Setup LDAP Password
+Follow the current [ASF contributor agreement instructions](https://www.apache.org/licenses/contributor-agreements.html). Fill in the project notification field and your preferred available Apache ID. Complete and electronically sign the PDF using an accepted method; ASF no longer accepts printing and scanning the form.
 
-1. Go to https://id.apache.org/reset/enter and enter your ApacheID.
-2. Check your email and click the provided link to reset your password.
+:::warning Keep the signed form private
+Send the form only to [secretary@apache.org](mailto:secretary@apache.org), from the email address listed in it. Do not copy the project, your proposer or any other recipient. Do not attach the agreement to an issue or PR.
+:::
 
-### Link ASF Account to GitHub
+If your employer's intellectual property is involved, review whether a Corporate CLA (CCLA) is needed. A CCLA does **not** replace your individual ICLA.
 
-1. Navigate to https://gitbox.apache.org/boxer/ and enter your ApacheID and password.
-2. Click "Authenticate with GitHub" and follow the given instructions to link your ASF account to GitHub.
-3. Check your email titled "[GitHub] @asfgit has invited you to join the @apache organization" and accept the invitation.
-4. Wait momentarily, and the website will refresh on its own.
-5. (If you do not enable 2FA on GitHub) Please follow the [instruction](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+## 3. Activate your account and repository access
 
-Your ApacheID and GitHub ID will now both appear on https://gitbox.apache.org/boxer/. Congrats on successfully linking your ASF account to GitHub!
+Wait for the account instructions. Your proposer coordinates account creation and roster updates with an authorized IPMC member, normally a mentor.
 
-## Email Settings
+1. Follow the welcome instructions to configure your [ASF account](https://id.apache.org/).
+2. Enable GitHub two-factor authentication and link your accounts through [GitBox](https://gitbox.apache.org/boxer/).
+3. Accept the GitHub organization invitation and verify access to the intended project repositories.
 
-Note: Apache does not provide a mailbox directly.
+Use the [Infra new committer guide](https://infra.apache.org/new-committers-guide.html) for current setup and troubleshooting. Do not share account passwords or private keys.
 
-### Receive Email
+## 4. Configure email and join discussions
 
-You can change your forwarding email address at [Apache Account Utility Platform](https://id.apache.org/)
+Set your forwarding address in the ASF account service. For sending mail as your Apache address, follow the current [Infra email instructions](https://infra.apache.org/committer-email.html).
 
-### Send Email
-
-To send emails using your apache.org address, configure your email client to leverage the `mail-relay` service. For specifics, refer to [this guide](https://infra.apache.org/committer-email.html).
-
-Here's an illustration for Gmail users:
-
-1. Open Gmail settings and select "See all settings".
-2. Navigate to "Accounts and Import", then locate "Send mail as".
-3. Click "Add another email address" and enter your name and apache.org email address.
-4. Input the SMTP server information:
-  - SMTP Server: mail-relay.apache.org
-  - Port: 587
-  - Username: your apacheID
-  - Password: your apacheID password
-  - Secured connection using TLS
-5. Click "Add account" and you will receive an email from Gmail that need to confirm.
-
-### Subscribe to Mailing List
-
-1. Send email to [dev-subscribe@seata.apache.org](mailto:dev-subscribe@seata.apache.org)
-2. You will receive an email with the subject "confirm subscribe to dev@seata.apache.org"
-3. Reply to the email with "Confirm" in the body
-
-If you receive an email with the subject "WELCOME to dev@seata.apache.org", you have successfully subscribed to the mailing list.
+Subscribe to [dev@seata.apache.org](mailto:dev-subscribe@seata.apache.org) and follow the confirmation message. Keep technical discussions public. Committer status alone does not entitle you to subscribe to the PPMC private list.
 
 ## Participate in reviews
 
-Start with the [PR review guidance](../contributor-guide/new-contributor-guide_dev.md#help-review-a-pull-request).
-When reviewing an unfamiliar component, ask another contributor with relevant experience to join the review.
-Record the reviewed commit, tests and remaining concerns on the PR so another reviewer can continue the work.
-Before merging, check the current head, unresolved review feedback and required repository checks/approvals.
-Account access alone does not establish agreement on a change. Keep technical discussion visible on the PR;
-bring significant design or unresolved community questions to `dev@seata.apache.org`.
+Start with the [PR review guide](../contributor-guide/new-contributor-guide_dev.md#help-review-a-pull-request). Record the reviewed commit, tests and outstanding concerns. Ask contributors familiar with the module for help where needed.
+
+Before merging, verify the current head, unresolved feedback and required checks and approvals. Repository access does not replace community consensus. Discuss substantial designs or unresolved community issues on `dev@seata.apache.org`.
+
+</div>
