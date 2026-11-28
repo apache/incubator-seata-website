@@ -1,230 +1,167 @@
 ---
-title: Nominate Committer Guide
-keywords: [Nominate, Committer, guide]
-description: Nominate Committer Guide
+title: Nominate a committer
+keywords: [Seata, developers]
+description: Discuss, vote, invite and onboard a new Seata committer.
+toc_max_heading_level: 2
 ---
 
-# Nominate Committer Guide
+# Nominate a committer
 
-This document mainly introduces how the Apache Seata™ (incubating) PPMC member nominates a new committer.
+<div className="developer-guide">
 
-## Discuss the candidate
+This guide is for PPMC members proposing a new committer for Apache Seata™ (incubating). Follow the [Incubator PPMC guide](https://incubator.apache.org/guides/ppmc.html) and the project's agreed personnel process.
 
-Start a discuss the candidate via sending email to `private@seata.apache.org`:
+:::note Keep personnel deliberations private
+Discuss, vote, record the result and invite the candidate privately. Only the welcome announcement belongs on the public dev list. Never copy private deliberations into a public issue or PR.
+:::
 
-- candidate_name: The full name of the candidate.
-- candidate_github_id: The GitHub id of the candidate.
+## 1. Discuss the nomination
 
-Title:
+Send a proposal to `private@seata.apache.org`. Link sustained contributions and describe constructive collaboration, including documentation, testing, support and reviews. Allow the PPMC to discuss concerns before starting a vote.
 
-```
-[Discuss] Nomination of ${candidate_name} as a Committer for Apache Seata (Incubating)
+The templates below use placeholders such as `${candidate_name}`. Replace every placeholder and use complete thread URLs; do not append a URL to another URL.
 
-```
+<details>
+<summary>Discussion email</summary>
 
-Content:
+```text
+To: private@seata.apache.org
+Subject: [DISCUSS] Nominate ${candidate_name} as a committer
 
-```
-Hi All,
+Hi all,
 
-I'm reaching out to officially nominate ${candidate_name} [1] as a new
-committer for Apache Seata (incubating).
+I propose inviting ${candidate_name} to become a committer
+of Apache Seata (incubating).
 
-${candidate_contributions}
+Public contribution examples: ${contribution_links}
+Reasons for the nomination: ${nomination_summary}
 
+Please share your views on this private thread.
 
-Feel free to share any thoughts or suggestions you might have!
-
-[1]. https://github.com/${candidate_github_id}
-
-Warm regards,
-
-${your_name}
-```
-
-## Start vote about the candidate
-
-Start a vote about the candidate via sending email to `private@seata.apache.org`:
-
-- candidate_name: The full name of the candidate.
-- candidate_github_id: The GitHub id of the candidate.
-- discussion_thread: The discussion thread URL.
-- vote_thread: The vote thread URL.
-
-Title:
-
-```
-[VOTE] New committer: ${candidate_name}
+Regards,
+${proposer_name}
 ```
 
-Content:
+</details>
 
-```
-Hi All,
+## 2. Vote and record the outcome
 
-We've been discussing ${candidate_name} [1] becoming a new committer for our community, as you might have seen in the discussion thread [2]. Now it's time to kick off the official voting process. We'd love for you to cast your vote and let us know if you support bringing ${candidate_name} on board as a new committer. Your input is super important in helping us make this decision.
+Use the existing Seata personnel process: leave the vote open for **one week**, and require **at least three binding +1 votes and no -1 votes**. Binding votes here are from Seata PPMC members. This local membership process is distinct from [release voting](../release-guide/release-guide_dev.md), where a negative vote is not a veto.
 
-Voting ends one week from today.
+State an explicit closing date and UTC time. Do not close early just because three approvals have arrived. If objections remain or the threshold is not met, continue private discussion rather than sending an invitation.
 
-Please vote accordingly:
+<details>
+<summary>Vote email</summary>
+
+```text
+To: private@seata.apache.org
+Subject: [VOTE] New committer: ${candidate_name}
+
+Hi all,
+
+Following the discussion at ${discussion_url}, please vote on
+inviting ${candidate_name} to become a committer.
+
+The vote closes at ${closing_datetime_utc}, one week after opening.
+The local process requires at least three binding +1 votes and no -1.
+Please identify whether your vote is binding as a Seata PPMC member.
 
 [ ] +1 approve
-
 [ ] +0 no opinion
+[ ] -1 disapprove (please explain)
 
-[ ] -1 disapprove (and the reason)
-
-[1]. https://github.com/${candidate_github_id}
-[2]. https://lists.apache.org/thread/${discussion_thread}
-
-Warm regards,
-${your_name}
+Regards,
+${proposer_name}
 ```
 
+</details>
 
-After at least 3 `+1` binding vote and no veto, claim the vote result:
+After the deadline, post the actual tally and result to the private list. Include positive, neutral and negative votes, distinguishing binding and non-binding votes. Do not copy a success template without checking the count.
 
-Title:
+<details>
+<summary>Result email</summary>
 
-```
-[RESULT] [VOTE] New committer:${candidate_name}
-```
+```text
+To: private@seata.apache.org
+Subject: [RESULT] [VOTE] New committer: ${candidate_name}
 
-Content:
+Hi all,
 
-```
-Hi All,
+The vote has closed. Result: ${passed_or_not_passed}.
+Binding votes: ${plus_one_count} +1, ${zero_count} +0,
+${minus_one_count} -1.
+Binding voters and their votes: ${binding_vote_list}
+Non-binding votes: ${non_binding_vote_summary}
+Vote thread: ${vote_url}
 
-The vote for ${candidate_name} to become a new committer has passed, with ${N}  +1 binding votes, no +0 or -1 votes.
+Next action: ${next_action}
 
-${N} (+1 binding)
-
-- XXX
-- YYY
-- ZZZ
-
-Vote thread: https://lists.apache.org/thread/${vote_thread}
-
-Warm regards,
-${your_name}
+Regards,
+${proposer_name}
 ```
 
-## Send invitation to the candidate
+</details>
 
-Send an invitation to the candidate and cc `private@seata.apache.org`:
+## 3. Invite the candidate privately
 
-Title:
+After a successful vote, email the candidate and copy `private@seata.apache.org`. Allow them to accept or decline. Offer committer responsibilities only. PPMC membership requires its own nomination and decision; repository access does not bypass required review or checks.
 
-```
-Invitation to become Apache Seata(incubating) committer: ${candidate_name}
-```
+<details>
+<summary>Invitation email</summary>
 
-Content:
+```text
+To: ${candidate_email}
+Cc: private@seata.apache.org
+Subject: Invitation to become an Apache Seata (incubating) committer
 
-```
 Hi ${candidate_name},
 
-The Apache Seata Podling Project Management Committee (PPMC) hereby offers
-you committer privileges to the project
-[as well as membership in the PMC]. These privileges are offered on
-the understanding that you'll use them
-reasonably and with common sense. We like to work on trust rather than
-unnecessary constraints.
+The Apache Seata PPMC invites you to become a committer.
+This invitation grants committer responsibilities, not PPMC membership.
+Please continue to follow project review and consensus practices.
+You may accept or decline privately and continue contributing either way.
+Please reply to all with your decision.
 
-Being a committer enables you to more easily make changes without
-needing to go through the patch
-submission process. [Being a PMC member enables you to guide the
-direction of the project.]
+If you accept, please tell us whether you already have an ASF account
+or an ICLA on file. If an ICLA is needed, follow:
+https://www.apache.org/licenses/contributor-agreements.html
+Send the signed form only to secretary@apache.org; do not copy us.
 
-Being a committer does not require you to participate any more than
-you already do. It does
-tend to make one even more committed.  You will probably find that you
-spend more time here.
-
-Of course, you can decline and instead remain as a contributor,
-participating as you do now.
-
-This personal invitation is a chance for you to accept or decline in private.
-Please let us know in reply to this message whether you accept or decline.
-
-If you accept, you will need an Apache account (id) with privileges.
-Please follow these instructions.
-
-A. If you already have an ICLA on file:
-
-    1. If you already have an Apache account, let us know your id and
-we will grant you privileges on the project repositories.
-
-    2. If you have previously sent an ICLA, let us know the email
-address and public name used on the ICLA and your preferred Apache id,
-and
-we will request your account.
-
-    3. If the email address on the previously submitted ICLA is no
-longer valid, let us know the email address and public name used on
-the new ICLA,
-and your preferred Apache id. Continue to step B below and file your new ICLA.
-
-Look to see if your preferred ID is already taken at
-https://people.apache.org/committer-index.html
-
-B. If there is not already an ICLA on file, you need to submit an ICLA:
-
-    1. Details of the ICLA and the forms are found through this link:
-https://www.apache.org/licenses/#clas
-
-    2. Instructions for its completion and return to the Secretary of
-the ASF are found at
-    https://www.apache.org/licenses/contributor-agreements.html#submitting
-
-    Do not copy the project or any other individual on your message to
-Secretary, as the form contains Personally Identifiable Information
-    that should be kept private.
-
-    3. When you complete the ICLA form, be sure to include in the form
-the Apache Seata project and choose a
-    unique Apache ID. Look to see if your preferred ID is already
-taken at https://people.apache.org/committer-index.html
-    This will allow the Secretary to notify the PMC when your ICLA has
-been recorded.
-
-When recording of your ICLA is noted, you will receive a follow-up
-message with the next steps for  establishing you as a committer.
-
-Warm regards,
-${your_name}
+Regards,
+${proposer_name}
 ```
 
-## Add the candidate to the committer list
+</details>
 
-After the candidate accepts the invitation and the iCLA is recorded, add the candidate to the committer list by
-[whimsy roster tools](https://whimsy.apache.org/roster/ppmc/seata#committers)
+## 4. Complete access and roster updates
 
+After acceptance and confirmation that an ICLA is on file, ask an authorized IPMC member, normally a mentor, to coordinate account creation or existing-account access and update the [podling roster](https://whimsy.apache.org/roster/ppmc/seata). A PPMC vote alone does not create infrastructure permissions.
 
-## Announcement
+Send the [new committer guide](../committer-guide/new-committer_dev.md). Keep signed ICLAs and personal information out of project correspondence; the Secretary handles those documents.
 
-Once the nominee accepts the invitation and the commit bit is granted, it's encouraged to send an announcement email to `dev@seata.apache.org` to welcome the new committers. Here is an email template:
+## 5. Welcome the new member
 
-Title:
+Once acceptance and the required roster/access steps are complete, send a welcome to `dev@seata.apache.org`. Include only public information; omit private discussion and vote links.
 
+<details>
+<summary>Public welcome email</summary>
+
+```text
+To: dev@seata.apache.org
+Subject: Welcome new committer: ${candidate_name}
+
+Hi community,
+
+Please welcome ${candidate_name} as a new Apache Seata (incubating)
+committer. Thank you for your contributions and collaboration.
+
+Public profile: https://github.com/${candidate_github_id}
+${candidate_name}, you are welcome to introduce yourself.
+
+Regards,
+${proposer_name}
 ```
-Welcome new committer: ${candidate_name}
-```
 
-Content:
+</details>
 
-```
-Hi Community,
-
-On behalf of the Apache Seata(incubating) PPMC, I am pleased to announce that ${candidate_name} [1], has been voted as a new committer.
-
-Please join me to say congratulations to him !
-
-${candidate_name}, would you please briefly introduce yourself to the community?
-
-
-[1]. https://github.com/${candidate_github_id}
-
-Warm regards,
-${your name}
-```
+</div>

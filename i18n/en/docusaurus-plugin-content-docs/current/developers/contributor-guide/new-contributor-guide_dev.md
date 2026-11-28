@@ -1,10 +1,17 @@
 ---
 title: New contributor guide
-keywords: [Seata, contributor]
-description: Getting started with contributions and reviews in Apache Seata.
+keywords: [Seata, developers]
+description: Start contributing to Apache Seata through issues, patches and reviews.
+toc_max_heading_level: 2
 ---
 
 # New contributor guide
+
+<div className="developer-guide">
+
+:::tip Choose a starting point
+For your first change, follow the steps below. For build and PR details, use [Contributing to Seata](../guide_dev.md); for documentation changes, use the [website guide](../committer-guide/website-guide_dev.md).
+:::
 
 Anyone can contribute to Apache Seata™ (incubating). Code, documentation, translations,
 reproductions, tests, user support and constructive reviews all help the community.
@@ -72,3 +79,5 @@ The [committer nomination guide](../ppmc-guide/nominate-committer_dev.md) and
 [PPMC nomination guide](../ppmc-guide/nominate-ppmc_dev.md) describe the nomination process.
 There is no automatic promotion based on a PR count. Personnel deliberations belong on the private list;
 public contributions and constructive collaboration give the community evidence to consider.
+
+</div>

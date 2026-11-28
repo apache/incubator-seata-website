@@ -1,35 +1,40 @@
 ---
-title: Label an Issue
-keywords: [Seata]
-description: Label an Issue.
+title: Label an issue
+keywords: [Seata, developers]
+description: Triage Seata issues with evidence-based labels and release milestones.
+toc_max_heading_level: 2
 ---
 
-# Label an Issue
+# Label an issue
 
-If you are handling an issue, remember to **mark the issue cearly with one or more labels** whenever you think it's meaningful. With labels on, other developers can easily recognize problems, classify them or track progress. 
+<div className="developer-guide">
 
-For issues or pull requests that need coding and further version release to fix, you should always **mark it with a [milestone](https://github.com/apache/incubator-seata/milestones)**. 
+Labels help contributors find work, identify affected components and understand what remains to be done. Use the repository's [live label catalog](https://github.com/apache/incubator-seata/labels), because names and conventions can change.
 
-Some frequently used labels:
-* Help Wanted
-  * help wanted
-  * good first issue
+## Triage in a consistent order
 
-* Prority
-  * priority/blocker
-  * priority/high
-  * priority/low
-  * priority/normal
+1. Check for duplicates and read the reproduction or proposal.
+2. Identify the affected component and the nature of the work.
+3. Add only labels supported by the available evidence.
+4. Explain the next action in a comment and update labels as the issue progresses.
 
-* Status
-  * status/need-triage
-  * status/DO-NOT-MERGE
-  * status/READY-TO-MERGE
-  * status/invalid 
-  * status/wontfix
+For an undisclosed vulnerability, stop public triage and use the [security reporting process](../contributor-guide/reporting-security-issues_dev.md). Do not ask the reporter to post exploit details publicly.
 
-* Type
-  * type/bug
-  * type/documentation
-  * type/enhancement
-  * type/feature
+## Choose useful labels
+
+| Purpose | Examples from the repository |
+| --- | --- |
+| Welcome a small, well-scoped contribution | `good first issue` |
+| Identify the affected code | `module/core`, `module/server` |
+| Record compatibility work | `compatibility` |
+| Communicate urgency | `priority: high`, `priority: normal` |
+| Prevent an unready change from merging | `Do Not Merge` |
+| Explain a closure | `closed: duplicate`, `closed: solved` |
+
+Use `good first issue` only when the expected behavior, scope and starting point are clear. Explain priority with impact and evidence. A label does not substitute for a review, required check or merge decision.
+
+## Set milestones deliberately
+
+Assign a [milestone](https://github.com/apache/incubator-seata/milestones) when maintainers have agreed on a target release. An issue needing a code change does not automatically have a release commitment. Revisit the milestone when scope changes, and close the issue with a link to the resolving PR or explanation.
+
+</div>

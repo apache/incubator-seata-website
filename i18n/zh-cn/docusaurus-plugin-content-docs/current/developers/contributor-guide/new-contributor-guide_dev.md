@@ -1,10 +1,17 @@
 ---
 title: 新贡献者向导
-keywords: [Seata, contributor]
-description: 开始参与 Apache Seata 贡献与评审。
+keywords: [Seata, developers]
+description: 从问题报告、提交改动与参与评审开始贡献 Apache Seata。
+toc_max_heading_level: 2
 ---
 
 # 新贡献者向导
+
+<div className="developer-guide">
+
+:::tip 选择起点
+首次参与可按以下步骤开始。构建与 PR 细节见[为 Seata 贡献](../guide_dev.md)，文档改动请使用[网站指南](../committer-guide/website-guide_dev.md)。
+:::
 
 任何人都可以为 Apache Seata™ (incubating) 贡献力量。代码、文档、翻译、问题复现、测试、用户答疑和建设性的评审都能帮助社区。
 
@@ -63,3 +70,5 @@ PR 等待关注时，可以在 `dev@seata.apache.org` 提供链接和简短的�
 [Committer 提名指南](../ppmc-guide/nominate-committer_dev.md)和
 [PPMC 提名指南](../ppmc-guide/nominate-ppmc_dev.md)介绍了提名流程。
 晋升并非由 PR 数量自动触发。人事讨论应在私有邮件列表开展；公开贡献与建设性的协作为社区考虑提名提供依据。
+
+</div>

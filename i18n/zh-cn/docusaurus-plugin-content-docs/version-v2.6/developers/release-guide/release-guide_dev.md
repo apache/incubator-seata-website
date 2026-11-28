@@ -1,663 +1,271 @@
 ---
-title: 发版手册
-keywords: [Seata]
-description: Release Guide.
+title: 发布指南
+keywords: [Seata, developers]
+description: 准备、验证、投票并公开发布 Apache Seata 候选版本。
+toc_max_heading_level: 2
 ---
 
-# Apache Seata™ (incubating) 发布手册
+# 发布指南
 
-## 1. 前言
+<div className="developer-guide">
 
-### 1.1 Apache 版本发布文档
+按以下顺序准备、评审并发布 Apache Seata™ (incubating)。以 [ASF 发布政策](https://www.apache.org/legal/release-policy.html)、[孵化器发布指南](https://incubator.apache.org/guides/releasemanagement.html)和[分发政策](https://infra.apache.org/release-distribution.html)为准。
 
-参考以下链接，了解 ASF 版本发布流程：
+:::warning 公开发布的前提
+发布需要 Seata 社区投票通过及 IPMC 批准。在此之前，制品只是供开发者评审的候选版本。不要将其发布到正式分发目录、Maven Central 或公开的 GitHub Release，也不要将其宣传为正式发行版。
+:::
 
-- [Apache Release Guide](http://www.apache.org/dev/release-publishing)
-- [Apache Release Policy](http://www.apache.org/dev/release.html)
-- [Maven Release Info](http://www.apache.org/dev/publishing-maven-artifacts.html)
+## 1. 准备发布
 
-### 1.2 PGP 签名
+在 `dev@seata.apache.org` 明确范围与发布经理，确定发布分支、版本、候选编号、完整提交号和发布说明。检查阻塞发布的问题，未披露安全修复应通过私有渠道协调。
 
-遵循 Apache 版本发布指南，对发布版本签名，用户也可据此判断下载的版本是否被篡改。
+### 签名与访问权限
 
-创建 `pgp` 密钥用于版本签名，使用 **\<your Apache ID>@apache.org** 作为密钥 USER-ID
+按 [ASF 发布签名指南](https://infra.apache.org/release-signing.html)准备签名密钥，将公钥加入项目 KEYS 文件并核对完整指纹。与有权限的发布者协调更新开发和正式分发目录的 KEYS，保留已有密钥。
 
-详情可参考 [Apache Releases Signing documentation](https://infra.apache.org/release-signing)，[Cryptography with OpenPGP](http://www.apache.org/dev/openpgp.html)
+保护私钥，使用口令或签名代理。不要将未加密私钥导出到工作区，也不要将凭据与口令放入受版本控制的 Maven 配置。
 
-生成密钥的简要流程：
+开始前确认 ASF 分发 SVN 及 Maven 暂存服务（如使用）的访问权限。凭据与仓库配置应遵循最新的 [ASF Maven 发布指南](https://infra.apache.org/publishing-maven-artifacts.html)。
 
-- 通过` gpg --full-gen-key` 生成一个新的 `gpg` 密钥, 设置密钥长度为 4096
+### 从选定提交构建
 
-  注：可设置永不过期，也可根据自己需求设置一定的过期时间，但需要在过期后更新的公钥到[DEV KEYS file](https://dist.apache.org/repos/dist/dev/incubator/seata/KEYS) 和 [RELEASE KEYS file](https://dist.apache.org/repos/dist/release/incubator/seata/KEYS)
+使用发布版本对应的 POM profile、Maven wrapper 和构建说明。[当前开发分支 BUILDING.md](https://github.com/apache/incubator-seata/blob/2.x/BUILDING.md)仅供参考，不能替代旧版本自身的前置要求。
 
-- 通过 `gpg --keyserver keys.openpgp.org --send-key <your key id>` 上传密钥到公钥服务器
+记录 JDK、Maven、操作系统与执行命令，打包前运行适用的测试。带 `-DskipTests` 或 `-Dmaven.test.skip=true` 的命令不能证明测试已经通过。
 
-  注：如若访问不通，可通过[OpenPGP Keyserver (ubuntu.com)](https://keyserver.ubuntu.com/) 在线上传公钥
+当前开发版本的测试与完整打包分开执行：
 
-  ```
-  使用该命令可查到keyid如：gpg --list-signatures --keyid-format LONG
-  pub   rsa4096/XXXXXXXX 2024-09-19 [SC] [有效至：2027-09-19]
-        F2D3A28A392129B927C7FB42XXXXXXXX
-  uid                   [ 绝对 ] xxxx <xxxx@apache.org>
-  sig 3        XXXXXXXX 2024-09-19  [自签名]
-  sub   rsa4096/XXXXX 2024-09-19 [E] [有效至：2027-09-19]
-  sig          XXXXXXXX 2024-09-19  [自签名]
-  那么keyid为XXXXXXXX
-  ```
-
-- 通过 `gpg --armor --output ./public-key.txt --export XXXXXXXX` 导出公钥到文本文件
-
-- 将生成的密钥追加到[DEV KEYS file](https://dist.apache.org/repos/dist/dev/incubator/seata/KEYS) 和 [RELEASE KEYS file](https://dist.apache.org/repos/dist/release/incubator/seata/KEYS)
-
-注意：
-
-DEV SVN 仓库可以由 Release Manager 自行添加，Release SVN 仓库需要 PMC 权限，可以由 PMC 协助将 KEY 进行上传。
-
-**Tips:** 需要设置默认公钥, 若有多个公钥，请修改 `~/.gnupg/gpg.conf`
-
-参考示例：
-
-```
-gpg (GnuPG) 2.2.4; Copyright (C) 2017 Free Software Foundation, Inc.
-This is free software: you are free to change and redistribute it.
-There is NO WARRANTY, to the extent permitted by law.
-
-Please select what kind of key you want:
-  (1) RSA and RSA (default)
-  (2) DSA and Elgamal
-  (3) DSA (sign only)
-  (4) RSA (sign only)
-Your selection? 1
-RSA keys may be between 1024 and 4096 bits long.
-What keysize do you want? (2048) 4096
-Requested keysize is 4096 bits
-Please specify how long the key should be valid.
-        0 = key does not expire
-     <n>  = key expires in n days
-     <n>w = key expires in n weeks
-     <n>m = key expires in n months
-     <n>y = key expires in n years
-Key is valid for? (0)
-Key does not expire at all
-Is this correct? (y/N) y
-
-GnuPG needs to construct a user ID to identify your key.
-
-Real name: （设置用户名）(使用apache id)
-Email address: （设置邮件地址）(使用apache邮箱)
-Comment: （填写注释）
-You selected this USER-ID:
-   "用户名 (注释) <邮件地址>"
-
-Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
-You need a Passphrase to protect your secret key. （设置密码）
-
+```sh
+./mvnw -version
+./mvnw clean test
+# 使用 BUILDING.md 中完整发行包要求的 JDK。
+./mvnw -T 4 clean install -Prelease-seata -DskipTests
 ```
 
-将生成的公钥和私钥转化为 ASCII 形式：
+确认所需模块与制品齐全。源码包和便利二进制包必须来自**同一个候选提交**。使用不可变的候选标签并记录完整 SHA，不要移动标签来替换正在评审的候选版本。
 
-```
-gpg --armor --output ./public-key.txt --export XXXXXXXX
-gpg --armor --output ./private-key.txt --export-secret-keys XXXXXXXX
+## 2. 签名并暂存候选版本
 
-```
+归档文件名必须包含 `incubating`。以下示例使用 `apache-seata-VERSION-incubating-src.tar.gz` 和 `apache-seata-VERSION-incubating-bin.tar.gz`，实际应与经确认的打包配置输出一致。
 
-查看密钥列表：
+在仅包含待处理制品的干净目录中操作，执行前替换明确标示的占位符。
 
-```
-[root@localhost ~]# gpg --list-signatures --keyid-format LONG
-[keyboxd]
----------
-pub   rsa4096/XXXXXXXX 2024-09-19 [SC] [有效至：2027-09-19]
-      F2D3A28A392129B927C7FB42XXXXXXXX
-uid                   [ 绝对 ] xxxx <xxxx@apache.org>
-sig 3        XXXXXXXX 2024-09-19  [自签名]
-sub   rsa4096/XXXXX 2024-09-19 [E] [有效至：2027-09-19]
-sig          XXXXXXXX 2024-09-19  [自签名]
+```sh
+# Set these to the selected version and full signing-key fingerprint.
+release_version='REPLACE_WITH_VERSION'
+signing_key='REPLACE_WITH_FULL_FINGERPRINT'
 
-```
-
-上传公钥到公钥服务器
-
-```
-[root@localhost gpgtest]# gpg --keyserver keys.openpgp.org --send-key XXXXXXXX
-gpg: sending key XXXXXXXX to hkp server keys.openpgp.org
-
+for kind in src bin; do
+  artifact="apache-seata-${release_version}-incubating-${kind}.tar.gz"
+  test -f "$artifact" || exit 1
+  gpg --armor --local-user "$signing_key" --detach-sign "$artifact" || exit 1
+  shasum -a 512 "$artifact" > "$artifact.sha512" || exit 1
+  gpg --verify "$artifact.asc" "$artifact" || exit 1
+  shasum -a 512 -c "$artifact.sha512" || exit 1
+done
 ```
 
-### 1.3 POM 配置
+两个归档都需要独立的 ASCII-armored 分离签名与 SHA-512 校验和。检查生成的六个文件，不要复用上一次构建的签名。
 
-配置 POM 文件，以便将版本部署到 ASF Nexus 仓库。
+### 暂存供评审
 
-① 添加 Apache POM 继承默认设置
+在开发分发目录下，为每次候选版本使用独立目录，如 `VERSION-RC1`。以下示例仅复制两个归档及对应验证文件：
 
-```
-<parent>
-    <groupId>org.apache</groupId>
-    <artifactId>apache</artifactId>
-    <version>XX</version>
-</parent>
+```sh
+# Use the version set above and a new candidate number.
+rc_number='1'
+candidate="${release_version}-RC${rc_number}"
 
-```
-
-② Maven 配置文件 `settings.xml` 中添加密钥信息
-
-```
-<settings>
-    <profiles>
-        <profile>
-            <id>signed_release</id>
-            <properties>
-                <mavenExecutorId>forked-path</mavenExecutorId>
-                <gpg.keyname>yourKeyName</gpg.keyname>
-          <deploy.url>https://dist.apache.org/repos/dist/dev/incubator/seata/</deploy.url>
-            </properties>
-        </profile>
-    </profiles>
-    <servers>
-        <!-- To publish a snapshot of some part of Maven -->
-        <server>
-            <id>apache.snapshots.https</id>
-            <username>yourApacheID</username>
-            <!-- Use the password encryption by maven -->
-            <password>yourApachePassword</password>
-        </server>
-        <!-- To stage a release of some part of Maven -->
-        <server>
-            <id>apache.releases.https</id>
-            <username>yourApacheID</username>
-            <password>yourApachePassword</password>
-        </server>
-        <server>
-            <id>gpg.passphrase</id>
-            <passphrase>yourKeyPassword</passphrase>
-        </server>
-    </servers>
-</settings>
-
+svn checkout --depth=empty \
+  https://dist.apache.org/repos/dist/dev/incubator/seata seata-dist-dev
+mkdir "seata-dist-dev/$candidate"
+for kind in src bin; do
+  artifact="apache-seata-${release_version}-incubating-${kind}.tar.gz"
+  cp "$artifact" "$artifact.asc" "$artifact.sha512" \
+    "seata-dist-dev/$candidate/" || exit 1
+done
+svn add "seata-dist-dev/$candidate"
+svn status seata-dist-dev
+svn commit "seata-dist-dev/$candidate" -m "Stage Seata $candidate"
 ```
 
-**Tips:** 推荐使用 [Maven's password encryption capabilities](http://maven.apache.org/guides/mini/guide-encryption.html) 加密 `gpg.passphrase`
+发起投票前，确认 KEYS 更新已提交且可以访问。如果候选版本包含 Maven 制品，应按选定版本的发布 profile 将其上传至暂存仓库，并关闭暂存仓库供评审；**此时不要执行 Release**。在投票邮件中记录仓库 URL 与标识。
 
-### 1.4 发布 Release Notes
+保留可评审的发布说明草稿，但不要提前创建面向用户的公开 GitHub Release。关联候选提交对应的 CI 结果。
 
-通过[changelog](https://github.com/apache/incubator-seata/blob/2.x/changes/zh-cn/2.x.md)构建出对应版本的Release Notes
+## 3. 验证候选版本
 
-## 2.发布流程
+评审者应独立下载暂存制品，确认下载地址指向本次投票的候选版本，而不是此前的发行版。
 
-### 2.1 准备分支
+### 校验和与签名
 
-从主干分支拉取新分支作为发布分支，如现在要发布 `${release_version}` 版本，则从开发分支拉出新分支 `${release_version}`，此后`${release_version}` Release Candidates 涉及的修改及打标签等都在`${release_version}`分支进行，并保证该分支的github actions ci全部通过，最终发布完成后合入主干分支。
+```sh
+curl --fail --location --output KEYS \
+  https://downloads.apache.org/incubator/seata/KEYS
+gpg --import KEYS
 
-例：如 Java SDK 需要发布 `2.2.0` 版本，从 `2.x` 分支拉出新分支 `2.2.0`，并在此分支提交从 Snapshot版本号 替换为 `2.2.0` 版本号的 commit。
-
-### 2.2 预发布二进制包
-
-#### 1) SDK根据 [publishing maven artifacts](https://infra.apache.org/publishing-maven-artifacts.html) [4] 的说明准备发布。
-
-```
-mvn clean deploy -Prelease -DskipTests -e -B -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
-```
-
-此时，seata sdk被发布到 [预发仓库](https://repository.apache.org/#stagingRepositories) （需要apache账号密码登录），找到发布的版本，即 `${STAGING.RELEASE}`， 并点击 Close。
-
-注：如果close失败很可能是因为签名的秘钥对应的公钥在keys.openpgp.org中无法获取到，请自行通过[OpenPGP Keyserver (ubuntu.com)](https://keyserver.ubuntu.com/) 检查
-
-#### 2) Source&Binary提交至svn仓库
-
-##### a. 安装svn
-
-下载并安装[Download Apache Subversion Sources](https://subversion.apache.org/download.cgi#recommended-release)
-
-或通过 `brew install subversion` 一键安装
-
-##### b. 编译seata-server及seata-namingserver
-
- `mvn -Prelease-seata -Dmaven.test.skip=true -T4C -Dpmd.skip=true clean install -U`
-
-##### c. 为源码包和二进制包签名
-
-将源码发行包和对应的便利二进制包放在同一目录，二者必须来自同一个候选版本提交。使用将要提交投票的确切文件，不要用可继续变化的 Git 分支下载包替代。
-
-为每个包生成 SHA-512 校验和与 ASCII 装甲格式的**分离签名**，上传之前分别验证：
-
-```bash
-# 将以下值替换为候选版本号和你的签名密钥指纹。
-release_version=x.x.x
-signing_key=YOUR_SIGNING_KEY_FINGERPRINT
-
-for artifact in "apache-seata-${release_version}-incubating-src.tar.gz" \
-                "apache-seata-${release_version}-incubating-bin.tar.gz"; do
-  test -s "$artifact" || exit 1
-  shasum -b -a 512 "$artifact" > "$artifact.sha512" || exit 1
-  gpg --armor --local-user "$signing_key" --detach-sign \
-      --output "$artifact.asc" "$artifact" || exit 1
+# Set this to the version in the vote, in the candidate download directory.
+release_version='REPLACE_WITH_VERSION'
+for kind in src bin; do
+  artifact="apache-seata-${release_version}-incubating-${kind}.tar.gz"
   shasum -a 512 -c "$artifact.sha512" || exit 1
   gpg --verify "$artifact.asc" "$artifact" || exit 1
 done
 ```
 
-`.asc` 文件应以 `-----BEGIN PGP SIGNATURE-----` 开头。校验和文件使用 `>` 写入，避免重复执行时追加重复记录。若签名文件已存在，应先检查再决定是否替换；不要修改正在投票的文件。候选包发生变化时，需要重新生成校验和与签名并开始新一轮投票。
+通过独立可信的来源核对签名指纹。“签名有效”只能验证该密钥的签名，不能单独证明签名者身份。不要为了消除警告而将密钥设置为最终信任。
 
-示例使用 `.tar.gz` 格式的源码包和二进制包。若候选包使用其他归档格式，请一致地调整各处文件名。详见 [ASF 发布签名要求](https://www.apache.org/legal/release-policy.html#release-signing)。
+### 源码包
 
-##### d. 拉取svn至本地，并构建发布版本路径，并将签名文件及Source和Binary移入其中
+- 核对版本、`incubating` 命名及适用的孵化器 DISCLAIMER。
+- 按 [ASF 法律指引](https://www.apache.org/legal/resolved.html)检查 LICENSE、NOTICE、第三方源码与依赖许可。
+- 在适用位置检查 ASF 文件头，并保留必需的第三方声明。
+- 确认源码包包含构建所需材料，不含意外编译产物、凭据、日志或本地构建输出。
+- 与记录的标签及 SHA 比较，解释有意排除的打包内容。
+- 解压到干净目录，遵循包内构建说明，记录实际执行的测试、结果与限制。
 
-拉取svn目录
+### 便利二进制包
 
-`svn co --depth=empty https://dist.apache.org/repos/dist/dev/incubator/seata/`
+验证校验和、签名及其与候选源码的对应关系。检查**实际捆绑依赖**，不能只看源码 POM；二进制包需要自身准确的 LICENSE 与 NOTICE 覆盖。
 
-创建发布版本路径，并将文件移入其中
+对双重许可依赖，应记录允许采用的许可选项并履行相应义务，不能简单认为选择“最宽松”的许可就足够。公开发布前，结合项目讨论及 ASF 法律指引解决不明确之处。
 
-`cd seata`
+## 4. 完成两阶段投票
 
-`mkdir x.x.x`
+本指南采用顺序投票：先 Seata 社区，再孵化器。每次投票至少持续 **72 小时**。未达到有约束力票数门槛时，应继续等待或取消投票；时间届满本身不代表批准。
 
-`mv ….. x.x.x`
+| 投票阶段 | 邮件列表 | 通过条件 |
+| --- | --- | --- |
+| 孵化项目社区 | `dev@seata.apache.org` | 至少三个 PPMC +1，且 PPMC +1 多于 -1 |
+| 孵化器 PMC | `general@incubator.apache.org` | 至少三个 IPMC +1，且 IPMC +1 多于 -1 |
 
-通过以上命令，移入其中后大概如下
+任何人都可以评审和投票。PPMC 身份本身不使 IPMC 发布投票具有约束力。发布投票采用带最低赞成票数的多数规则，**不是一票否决制**；但仍需调查缺陷，解决阻塞发布的法律或技术问题。
 
-```
--rw-r--r--@ 1 fe-work  staff   180M  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz
--rw-r--r--@ 1 fe-work  staff   180M  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz.asc
--rw-r--r--@ 1 fe-work  staff   187B  9 20 10:16 apache-seata-2.2.0-incubating-bin.tar.gz.sha512
--rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz
--rw-r--r--@ 1 fe-work  staff   6.7M  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz.asc
--rw-r--r--  1 fe-work  staff   300B  9 20 10:16 apache-seata-2.2.0-incubating-src.tar.gz.sha512
-```
+发送前替换以下全部占位符。第二次投票应附社区投票及结果链接，使用完全相同的制品、标签、SHA 与暂存仓库。
 
-而其上级seata目录中的KEYS需要保证追加了第一步所说的，将构建的公钥放入其中
+<details>
+<summary>投票邮件模板</summary>
 
-执行
+```text
+To: ${vote_list}
+Subject: [VOTE] Release Apache Seata (incubating) ${version} RC${rc_number}
 
-`svn add x.x.x`
+Hi all,
 
-`svn commit -m "submit x.x.x version" `
+Please review and vote on this Apache Seata (incubating) candidate.
 
-如果更新了KEYS 需要在commit之前执行 `svn update KEYS`
+Candidate artifacts: ${candidate_url}
+Closed Maven staging repository: ${staging_url}
+Candidate Git tag: ${tag_url}
+Exact commit SHA: ${commit_sha}
+Release notes: ${release_notes_url}
+KEYS: https://downloads.apache.org/incubator/seata/KEYS
+Signing fingerprint: ${full_fingerprint}
+Build environment and commands: ${build_details}
+Tests and CI for this commit: ${validation_links}
+Known limitations: ${limitations}
 
-执行commit后会提示输入apache ldap账号密码，输入后即可提交成功
+For the IPMC vote, include:
+Podling vote thread: ${podling_vote_url}
+Podling result thread: ${podling_result_url}
 
-```
-➜  seata svn commit -m 'submit 2.2.0 version'
-正在增加       2.2.0
-正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz
-正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz.asc
-正在增加       2.2.0/apache-seata-2.2.0-incubating-bin.tar.gz.sha512
-正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-src.tar.gz
-正在增加 (二进制) 2.2.0/apache-seata-2.2.0-incubating-src.tar.gz.asc
-正在增加       2.2.0/apache-seata-2.2.0-incubating-src.tar.gz.sha512
-传输文件数据......done
-正在读取事务
-提交后的版本为 71769。
-```
-
-#### 3) 创建tag及releasenote
-
-##### a. 创建tag
-
-在x.x.x分支下执行
-
-`git tag vx.x.x -m 'release: release for x.x.x'`
-
-git push upstream(seata仓库repo) vx.x.x
-
-##### b. 创建release note
-
-通过该链接创建release note [New release · apache/incubator-seata (github.com)](https://github.com/apache/incubator-seata/releases/new) 并将Choose a tag设置为对应的tag
-
-并设置为Set as a pre-release 整体投票通过后再设置为Set as the latest release
-
-### 2.3 验证Release Candidates
-
-详细的检查列表请参考官方的[check list](https://cwiki.apache.org/confluence/display/INCUBATOR/Incubator+Release+Checklist)
-
-首先，从以下地址下载要发布的Release Candidate到本地环境：
-
-```
-https://dist.apache.org/repos/dist/dev/incubator/seata/${release_version}/
-```
-
-然后，开始验证环节，验证包含但不限于以下内容和形式
-
-#### 检查签名和hash等信息
-
-##### 检查sha512哈希
-
-```sh
-$ shasum -c apache-seata-${release_version}-incubating-bin.tar.gz.sha512
-$ shasum -c apache-seata-${release_version}-incubating-src.tar.gz.sha512
-```
-
-#### 检查gpg签名
-
-如果是第一次检查，需要首先导入公钥。
-
-```sh
- $ curl https://downloads.apache.org/incubator/seata/KEYS >> KEYS # 下载公钥到本地
- $ gpg --import KEYS # 导入公钥
- $ gpg --edit-key xxx # xxx为你的apache id,如xingfudeshi
-   > trust # 输入 trust 命令,信任xxx用户
- ```
-然后使用如下命令检查签名
-
- ```sh
-gpg --verify apache-seata-${release_version}-incubating-src.tar.gz.asc apache-seata-${release_version}-incubating-src.tar.gz
-gpg --verify apache-seata-${release_version}-incubating-bin.tar.gz.asc apache-seata-${release_version}-incubating-bin.tar.gz
- ```
-#### 检查源码包的文件内容
-
-解压缩`apache-seata-${release_version}-incubating-src.tar.gz`，进行如下检查:
-
-- 目录名称中包含 'incubating'
-  `apache-seata-${release_version}-incubating-src`
-- 存在DISCLAIMER文件
-- 存在LICENSE和NOTICE文件，且内容正确
-- 所有文件存在，且不包含二进制文件
-- 所有文件均带有符合ASF标准的许可证声明头
-- 能够从源代码编译
-- 所有单元测试均可通过
-  ```sh
-  ./mvnw clean package -DskipTests=true
-  ```
-- 确保发布候选版本与对应的标签一致，可在投票邮件中找到标签链接和哈希值。
-  - 检查pom.xml中的版本号是否一致
-  - 检查源代码包中是否有多余的文件或目录（例如空目录或无用的日志文件），此处需特别注意换行符是否一致，可以用`diff -r rc_dir tag_dir`命令来检查
-  - 检查标签最新的n个提交，深入查看相关文件并确认源代码包是否包含相同的修改
-
-#### 检查二进制包的文件内容
-
-解压缩`apache-seata-${release_version}-incubating-bin.tar.gz`，进行如下检查:
-
-* 检查签名是否正确有效
-* 名称中包含"incubating"
-* 存在LICENSE和NOTICE文件，且内容无误
-
-注意，如果二进制包里面引入了第三方依赖，则需要更新LICENSE，加入第三方依赖的LICENSE，如果第三方依赖的LICENSE是Apache 2.0，并且对应的项目中包含了NOTICE，还需要更新NOTICE文件。
-同时，如果一个依赖项是双重/多重许可的，只需选择最宽松的一个。 可以参考这篇文章：[ASF第三方许可政策](https://apache.org/legal/resolved.html)
-
-### 2.4 投票阶段
-
-#### 1) 社区内部投票
-
-**投票持续至少 72 小时并获得 3 个+1 binding票**
-
-发送至：
-
-```
-dev@seata.apache.org
-```
-
-标题：
-
-`[VOTE]Release Apache Seata (Incubating) x.x.x(RoundN) `
-
-Round N的N代表次数，该版本的该阶段的第几次投票
-如: 投票不通过该版本经修改后重新投票时需要N+1,如Round1投票不通过,下次投票就为Round2.
-
-正文：
-
-```
-Hi Seata Community,
-
-This is a call for vote to release Apache Seata(incubating) vx.x.x.
-
-The release candidates:
-https://dist.apache.org/repos/dist/dev/incubator/seata/x.x.x/
-
-The staging repo:
-https://repository.apache.org/content/repositories/${STAGING.RELEASE}/
-
-Git tag for the release:
-https://github.com/apache/incubator-seata/releases/tag/vx.x.x
-
-Hash for the release tag:
-tag分支最后一条commit的id
-
-Release Notes:
-https://github.com/apache/incubator-seata/releases/tag/vx.x.x
-
-The artifacts have been signed with Key [ key-id ], corresponding
-to
-[ 邮箱如xxxx@apache.org ]
-which can be found in the keys file:
-https://downloads.apache.org/incubator/seata/KEYS
-
-Build Environment: JDK 8+, Apache Maven 3.6.0+.
-/mvnw clean package -DskipTests=true
-
-CI Test Workflow:
-涉及该版本最后一次commit的多个CI流水线链接，如
-https://github.com/apache/incubator-seata/actions/runs/10938949607/job/30411922716
-https://github.com/apache/incubator-seata/actions/runs/10938949623/job/30410204492
-https://github.com/apache/incubator-seata/actions/runs/10938949605/job/30411747821
-
-The vote will be open for at least 72 hours.
-
-Please vote accordingly:
+This vote remains open for at least 72 hours, until
+${closing_datetime_utc}, and longer if the required votes are missing.
+Please state your binding status and what you checked.
 
 [ ] +1 approve
 [ ] +0 no opinion
-[ ] -1 disapprove with the reason
+[ ] -1 disapprove (please explain)
 
-Checklist for reference:
-
-[ ] Download links are valid.
-[ ] Checksums and signatures.
-[ ] LICENSE/NOTICE files exist
-[ ] No unexpected binary files
-[ ] All source files have ASF headers
-[ ] Can compile from source
-
-To learn more about Apache Seata , please see https://seata.apache.org/
-
+Regards,
+${release_manager}
 ```
 
-#### 2) 完成投票
+</details>
 
-发布投票通过邮件
+每次投票结束后，在同一列表发布实际票数，区分有约束力和无约束力投票。社区投票结果只允许进入 IPMC 投票阶段，不代表可以公开发布。
 
-```
-Hi Community,
+<details>
+<summary>结果邮件模板</summary>
 
+```text
+To: ${vote_list}
+Subject: [RESULT] [VOTE] Release Apache Seata (incubating) ${version} RC${rc_number}
 
-The vote to release Apache Seata (Incubating) vx.x.x has passed
-with 3 +1 binding votes, and no +0 or -1 votes.
+The vote has closed. Result: ${passed_or_not_passed}.
+Binding votes: ${positive} +1, ${neutral} +0, ${negative} -1.
+Binding voters and their votes: ${binding_vote_list}
+Non-binding votes: ${non_binding_vote_summary}
+Vote thread: ${vote_url}
+Outstanding concerns and their disposition: ${concerns}
 
-3 (+1 binding)
-
-- XXX
-
-- XXX
-
-- XXX
-
-no further 0 or -1 votes.
-
-
-The vote thread:
-所对应投票邮件的thread链接，如:
-https://lists.apache.org/thread/rwco6lms9qo10whjj8gg1dr8j7drl2gf
-
-Thank you for reviewing and voting for our release candidate.
-
-We will soon launch the second stage of voting.
+Next action: ${next_action}
 ```
 
+</details>
 
+### 替换有问题的候选版本
 
-#### 3) 孵化器中投票
+需要改变制品时，取消正在进行的投票，说明原因，以新的 RC 编号准备候选版本。不要在投票期间覆盖文件、校验和或签名。替换后的候选版本需要重新取得两阶段批准。
 
-与社区投票类似，但是需要增加社区投票相关的thread链接，以证明已在社区内达成一致
+<details>
+<summary>取消投票模板</summary>
 
-发送邮件至 `general@incubator.apache.org`
+```text
+To: ${vote_list}
+Subject: [CANCEL] [VOTE] Release Apache Seata (incubating) ${version} RC${rc_number}
 
-标题：
-
-`[VOTE]Release Apache Seata (Incubating) x.x.x(RoundN)  `
-
-**投票持续至少 72 小时并获得 3 个+1 binding票**
-
-```
-Hello everyone,
-
-This is a call for vote to release Apache Seata(incubating) vx.x.x
-
-The Apache Seata community has voted and approved the release of Apache
-Seata(incubating) vx.x.x. We now kindly request the IPMC members
-review and vote for this release.
-
-
-The vote thread:
-社区中投票的thread链接, 如：
-https://lists.apache.org/thread/rwco6lms9qo10whjj8gg1dr8j7drl2gf
-
-Vote Result:
-社区中投票通过的result thread链接，如：
-https://lists.apache.org/thread/ybo9c5hrx2h2glg2bdgs3t22xg734y7r
-
-The release candidates:
-https://dist.apache.org/repos/dist/dev/incubator/seata/x.x.x/
-
-The staging repo:
-https://repository.apache.org/content/repositories/${STAGING.RELEASE}/
-
-Git tag for the release:
-https://github.com/apache/incubator-seata/releases/tag/vx.x.x
-
-Hash for the release tag:
-tag分支最后一条commit的id
-
-Release Notes:
-https://github.com/apache/incubator-seata/releases/tag/vx.x.x
-
-The artifacts have been signed with Key [ key-id ], corresponding
-to
-[ 邮箱如xxxx@apache.org ]
-which can be found in the keys file:
-https://downloads.apache.org/incubator/seata/KEYS
-
-Build Environment: JDK 8+, Apache Maven 3.6.0+.
-/mvnw clean package -DskipTests=true
-
-CI Test Workflow:
-涉及该版本最后一次commit的多个CI流水线链接，如
-https://github.com/apache/incubator-seata/actions/runs/10938949607/job/30411922716
-https://github.com/apache/incubator-seata/actions/runs/10938949623/job/30410204492
-https://github.com/apache/incubator-seata/actions/runs/10938949605/job/30411747821
-
-The vote will be open for at least 72 hours.
-
-Please vote accordingly:
-
-[ ] +1 approve
-[ ] +0 no opinion
-[ ] -1 disapprove with the reason
-
-Checklist for reference:
-
-[ ] Download links are valid.
-[ ] Checksums and signatures.
-[ ] LICENSE/NOTICE files exist
-[ ] No unexpected binary files
-[ ] All source files have ASF headers
-[ ] Can compile from source
-
-To learn more about Apache Seata , please see https://seata.apache.org/
+I am cancelling the vote at ${vote_url}.
+Reason: ${reason}
+The corrected candidate will use a new RC number and a new vote.
 ```
 
-#### 4) 公示孵化器投票结果
+</details>
 
-72 小时后，若至少有 3 票通过而没有反对票，则参考如下邮件进行发送结果
+## 5. 公开发布已批准制品
 
-发送邮件至 `general@incubator.apache.org`
+仅在两份结果邮件确认批准**同一个候选版本**后执行：
 
-标题：`[RESULT][VOTE] Release Apache Seata (incubating) x.x.x(RoundN)`
+1. 使用有权限的账号，将已投票的分发制品从开发目录移至正式目录。
+2. 如涉及 Maven 制品，发布已批准且关闭的同一个暂存仓库。
+3. 为已批准提交发布说明和 GitHub Release（如使用），保留源码追溯关系并关联 ASF 下载地址。
+4. 制品在公开分发服务可用后，再更新网站下载链接。
 
-```
-Hi Incubator PMC,
-
-The vote to release Apache Seata(incubating) X.X.X has passed with
-3 +1 binding and 1 +1 non-binding votes, no +0 or -1 votes.
-
-Binding votes：
-
-- XXX
-- XXX
-- XXX
-
-Non-Binding votes:
-
-- XXX
-
-Vote thread:
-https://lists.apache.org/thread/o7vwdvtolclcv1y4j4ozshj923ppwlnl
-
-Thanks for reviewing and voting for our release candidate. We will
-proceed with publishing the approved artifacts and sending out the
-announcement soon.
-
+```sh
+# Only after both votes pass; use the exact approved candidate directory.
+svn move \
+  "https://dist.apache.org/repos/dist/dev/incubator/seata/${candidate}" \
+  "https://dist.apache.org/repos/dist/release/incubator/seata/${release_version}" \
+  -m "Release Apache Seata ${release_version} (incubating)"
 ```
 
-#### 5) 投票中断
+直接提升已批准的文件，不要在投票后重新构建或生成签名。公告前检查下载页、源码包、二进制包、签名与校验和均可访问。
 
-如出现在投票过程中验证不通过,如license,或者版本存在bug等,经评估需要修复后才能发版,那么需要中断本次投票
-标题：`[CANCEL][VOTE] Release Apache Seata (incubating) x.x.x(RoundN)`
+## 6. 公告与维护下载目录
 
-```
-Hi Incubator PMC,
-I'm cancelling this vote:
-之前投票的链接
+向适当的项目和孵化器公开列表发送公告。向 `announce@apache.org` 等更广泛渠道公告时，遵循最新的 [ASF 公告指南](https://www.apache.org/legal/release-policy.html#release-announcements)。使用当前[孵化器免责声明](https://incubator.apache.org/policy/incubation.html#disclaimers)，明确项目仍处于孵化阶段。
 
-描述为何中断的原因: 如license缺漏,或者版本存在bug等
+<details>
+<summary>发布公告模板</summary>
 
-```
+```text
+Subject: [ANNOUNCE] Apache Seata (incubating) ${version} available
 
-注: 孵化器中投票终止后,新的投票需要从社区内部重新开始
+The Apache Seata community announces the availability of
+Apache Seata (incubating) ${version}.
 
-### 2.5.完成发布
+Apache Seata is an open-source distributed transaction solution.
 
-#### 1) release 版本
+Downloads: https://seata.apache.org/download/seata-server/
+Release notes: ${published_release_notes_url}
+Project: https://seata.apache.org/
+Public discussion: dev@seata.apache.org
 
-1. 从Apache Nexus 仓库, 选择之前进行close过的的 **orgapacheseata-XXX** 点击 `Release` 图标发布
-
-2. 将dev下的签名文件、src、bin移动到release路径下，参考如下命令：
-
-   `svn mv https://dist.apache.org/repos/dist/dev/incubator/seata/x.x.x https://dist.apache.org/repos/dist/release/incubator/seata/x.x.x -m "Release Seata X.X.X"`
-
-3. 将之前release note设置为Set as the latest release并提交
-
-4. 将x.x.x的文档更新至seata官网中，并补充对应binary和source的下载链接
-
-#### 2) 版本公示
-
-发送邮件至 `general@incubator.apache.org`
-
-标题 `[ANNOUNCE] Apache Seata(Incubating) vx.x.x available`
-
-```
-Hi All,
-
-The Apache Seata(Incubating) vx.x.x has been released!
-
-Apache Seata is an easy-to-use, high-performance, open source distributed transaction solution.
-
-Download Links: https://seata.apache.org/download/seata-server/
-
-Release Notes:
-https://github.com/apache/incubator-seata/releases/tag/vx.x.x/
-
-Website: https://seata.apache.org/
-
-Resources:
-- Issue: https://github.com/apache/incubator-seata/issues
-- Mailing list: dev@seata.apache.org
+${current_incubation_disclaimer}
 ```
 
-#### 3) 归档老版本
-发布新版本后，需要将上一个版本归档，确保在[download](https://downloads.apache.org/incubator/seata/) 只保留同一维护分支的最新版本。Archive 版本在发布新版本时会自动同步到[归档](https://archive.apache.org/dist/incubator/seata/)。因此，只需要删除[download](https://downloads.apache.org/incubator/seata/) 中老的版本即可，参考命令如下：
+</details>
 
-```yaml
-svn delete x.x.x
-svn commit -m "archive seata-x.x.x"
-```
+根据项目维护分支及 ASF 分发政策检查旧版本。**从正式发布 SVN 目录移除旧版本前，先确认它已经出现在 [Apache 归档站](https://archive.apache.org/dist/incubator/seata/)。**归档并非由新版本发布触发，历史下载链接应指向归档地址。
+
+</div>

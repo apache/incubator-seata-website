@@ -1,176 +1,165 @@
 ---
-title: 提名PPMC member指南
-keywords: [Nominate, PPMC, guide]
-description: 提名PPMC member指南
+title: 提名 PPMC 成员指南
+keywords: [Seata, developers]
+description: 完成 Seata PPMC 成员的讨论、投票、邀请与加入流程。
+toc_max_heading_level: 2
 ---
 
-# 提名 PPMC member 指南
+# 提名 PPMC 成员指南
 
-本文档主要介绍Apache Seata™ (incubating) PPMC成员如何提名新的PPMC成员。
+<div className="developer-guide">
 
-## 讨论候选人
+本指南供 Apache Seata™ (incubating) PPMC 成员提名新的 PPMC 成员 时使用。请遵循 [Incubator PPMC 指南](https://incubator.apache.org/guides/ppmc.html)及项目约定的人事流程。
 
-发起一个讨论到邮件到 `private@seata.apache.org`:
+:::note 人事讨论保持私密
+讨论、投票、结果记录和邀请均通过私有渠道进行，只有欢迎公告发送到公开开发列表。不要将私有人事讨论复制到公开 Issue 或 PR。
+:::
 
-- candidate_name: 候选人全名。
-- candidate_github_id: 候选人 GitHub id。
+## 1. 讨论提名
 
-标题:
+向 `private@seata.apache.org` 发送提名，关联持续贡献的证据，说明候选人的建设性协作、判断力与共同承担社区治理的准备情况。发起投票前，让 PPMC 充分讨论疑问。
 
-```
-[Discuss] Nomination of ${candidate_name} as a PPMC member for Apache Seata (Incubating)
+以下模板使用 `${candidate_name}` 等占位符。发送前替换全部占位符，讨论链接填写完整 URL，不要将两个 URL 拼接。
 
-```
+<details>
+<summary>讨论邮件</summary>
 
-正文:
+```text
+To: private@seata.apache.org
+Subject: [DISCUSS] Nominate ${candidate_name} as a PPMC member
 
-```
-Hi All,
+Hi all,
 
-I'm reaching out to officially nominate ${candidate_name} [1] as a new
-PPMC member for Apache Seata (incubating).
+I propose inviting ${candidate_name} to become a PPMC member
+of Apache Seata (incubating).
 
-${candidate_contributions}
+Public contribution examples: ${contribution_links}
+Reasons for the nomination: ${nomination_summary}
 
+Please share your views on this private thread.
 
-Feel free to share any thoughts or suggestions you might have!
-
-[1]. https://github.com/${candidate_github_id}
-
-Warm regards,
-
-${your_name}
-```
-
-## 发起候选人投票
-
-发起一个投票到邮件 `private@seata.apache.org`:
-
-- candidate_name: 候选人全名。
-- candidate_github_id: 候选人的 GitHub id。
-- discussion_thread: 讨论邮件 thread URL。
-- vote_thread: 投票邮件 thread URL。
-
-标题:
-
-```
-[VOTE] New PPMC member: ${candidate_name}
+Regards,
+${proposer_name}
 ```
 
-正文:
+</details>
 
-```
-Hi All,
+## 2. 投票并记录结果
 
-We've been discussing ${candidate_name} [1] becoming a new PPMC member for our community, as you might have seen in the discussion thread [2]. Now it's time to kick off the official voting process. We'd love for you to cast your vote and let us know if you support bringing ${candidate_name} on board as a new PPMC member. Your input is super
-important in helping us make this decision.
+沿用 Seata 现有的人事流程：投票持续**一周**，需要**至少三个有约束力的 +1 且没有 -1**。此处有约束力的投票来自 Seata PPMC 成员。这是本地成员管理流程，与负票不构成否决的[发布投票](../release-guide/release-guide_dev.md)不同。
 
-Voting ends one week from today.
+明确截止日期及 UTC 时间，不能因为提前收到三个赞成票就结束投票。如果仍有异议或未达到通过条件，应继续私下讨论，不应发送邀请。
 
-Please vote accordingly:
+<details>
+<summary>投票邮件</summary>
+
+```text
+To: private@seata.apache.org
+Subject: [VOTE] New PPMC member: ${candidate_name}
+
+Hi all,
+
+Following the discussion at ${discussion_url}, please vote on
+inviting ${candidate_name} to become a PPMC member.
+
+The vote closes at ${closing_datetime_utc}, one week after opening.
+The local process requires at least three binding +1 votes and no -1.
+Please identify whether your vote is binding as a Seata PPMC member.
 
 [ ] +1 approve
-
 [ ] +0 no opinion
+[ ] -1 disapprove (please explain)
 
-[ ] -1 disapprove (and the reason)
-
-[1]. https://github.com/${candidate_github_id}
-[2]. https://lists.apache.org/thread/${discussion_thread}
-
-Warm regards,
-${your_name}
+Regards,
+${proposer_name}
 ```
 
+</details>
 
-在至少 3 “+1” 有约束力的投票且没有否决后，宣布投票结果：
+截止后在私有列表发布实际票数和结果，分别列出赞成、中立与反对票，并区分是否具有约束力。不要未经核对就套用“投票通过”的模板。
 
-标题:
+<details>
+<summary>结果邮件</summary>
 
-```
-[RESULT] [VOTE] New PPMC member:${candidate_name}
-```
+```text
+To: private@seata.apache.org
+Subject: [RESULT] [VOTE] New PPMC member: ${candidate_name}
 
-正文:
+Hi all,
 
-```
-Hi All,
+The vote has closed. Result: ${passed_or_not_passed}.
+Binding votes: ${plus_one_count} +1, ${zero_count} +0,
+${minus_one_count} -1.
+Binding voters and their votes: ${binding_vote_list}
+Non-binding votes: ${non_binding_vote_summary}
+Vote thread: ${vote_url}
 
-The vote for ${candidate_name} to become a new PPMC member has passed, with ${N}  +1 binding votes, no +0 or -1 votes.
+Next action: ${next_action}
 
-${N} (+1 binding)
-
-- XXX
-- YYY
-- ZZZ
-
-Vote thread: https://lists.apache.org/thread/${vote_thread}
-
-Warm regards,
-${your_name}
+Regards,
+${proposer_name}
 ```
 
-## 发送邀请邮件给候选人
+</details>
 
-给候选人发送邮件邀请并抄送`private@seata.apache.org`:
+## 3. 私下邀请候选人
 
-标题:
+投票通过后，向候选人发送邀请并抄送 `private@seata.apache.org`，允许其接受或谢绝。说明孵化期间 PPMC 的职责；该邀请不赋予 IPMC 或 ASF 会员身份。
 
-```
-Invitation to become Apache Seata(incubating) PPMC member: ${candidate_name}
-```
+<details>
+<summary>邀请邮件</summary>
 
-正文:
+```text
+To: ${candidate_email}
+Cc: private@seata.apache.org
+Subject: Invitation to become an Apache Seata (incubating) PPMC member
 
-```
 Hi ${candidate_name},
 
-The Seata Podling Project Management Committee (PPMC)  hereby offers
-you membership in the PPMC. These privileges are  offered on the
-understanding that you'll use them reasonably and with common sense.
-We like to work on trust rather than unnecessary constraints.
+The Apache Seata PPMC invites you to become a PPMC member.
+This role includes community oversight and confidential PPMC work.
+It does not confer IPMC or ASF membership.
+You may accept or decline privately and continue contributing either way.
+Please reply to all with your decision.
 
-Of course, you can decline and instead remain as a contributor,
-participating as you do now.
+If you accept, we will coordinate the roster update and private-list
+subscription with you.
 
-This personal invitation is a chance for you to accept or decline in private.
-Please let us know in reply to this message whether you accept or decline.
-
-Warm regards,
-${your_name}
+Regards,
+${proposer_name}
 ```
 
-## 添加候选人到 PPMC 列表
+</details>
 
-在候选人接受邀请并记录iCLA后，将候选人添加到PPMC列表中，通过
-[whimsy roster tools][whimsy
-roster tools](https://whimsy.apache.org/roster/ppmc/seata#pmc)
+## 4. 完成权限与名册更新
 
+候选人接受后，与有权限的导师或 IPMC 成员协调更新[孵化项目名册](https://whimsy.apache.org/roster/ppmc/seata)，通过列表管理员安排私有列表订阅，并确认新成员能够收到邮件。已有 Committer 加入 PPMC，不等于重新申请提交权限。
 
-## 宣布
+请发送[新 PPMC 成员指南](new-ppmc_dev.md)。
 
-一旦被提名人接受了邀请，发送一封通知邮件 到`dev@seata.apache.org` 欢迎新的 PPMC member。下面是一个电子邮件模板：
+## 5. 公开欢迎
 
-标题:
+确认候选人接受邀请并完成所需的名册及权限步骤后，向 `dev@seata.apache.org` 发送欢迎邮件。仅使用公开信息，不附带私有讨论或投票链接。
 
+<details>
+<summary>公开欢迎邮件</summary>
+
+```text
+To: dev@seata.apache.org
+Subject: Welcome new PPMC member: ${candidate_name}
+
+Hi community,
+
+Please welcome ${candidate_name} as a new Apache Seata (incubating)
+PPMC member. Thank you for your contributions and collaboration.
+
+Public profile: https://github.com/${candidate_github_id}
+${candidate_name}, you are welcome to introduce yourself.
+
+Regards,
+${proposer_name}
 ```
-Welcome new PPMC member: ${candidate_name}
-```
 
-正文:
+</details>
 
-```
-Hi Community,
-
-On behalf of the Apache Seata(incubating) PPMC, I am pleased to announce that ${candidate_name} [1], has been voted as a new PPMC member.
-
-Please join me to say congratulations to him !
-
-${candidate_name}, would you please briefly introduce yourself to the community?
-
-
-[1]. https://github.com/${candidate_github_id}
-
-Warm regards,
-${your name}
-```
+</div>

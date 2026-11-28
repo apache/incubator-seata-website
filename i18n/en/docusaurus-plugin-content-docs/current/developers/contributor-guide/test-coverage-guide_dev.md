@@ -1,40 +1,53 @@
 ---
 title: Test coverage guide
-keywords: [Seata, coverage]
-description: Test coverage guide.
+keywords: [Seata, developers]
+description: Choose useful test boundaries, run repeatable tests and explain coverage.
+toc_max_heading_level: 2
 ---
 
 # Test coverage guide
 
-## How to divide test granularity
-  <img src="https://microservices.io/i/test-pyramid.jpeg" />
-        How to divide test granularity is a big problem. Chris Richardson has divided unit test, integration test, component test and end-to-end test for services test in "[Descending the Testing Pyramid: Effective Testing Strategies for Microservices](https://microservices.io/microservices/testing/2019/09/20/oracle-code-one-testing.html)". We can use it for reference in the process of designing test cases.
+<div className="developer-guide">
 
-## Unit Test
+Choose tests that demonstrate the changed behavior and catch regressions. Coverage helps locate untested code; a high percentage alone does not establish correctness.
 
-### 1.The benefits of unit testing 
-  * Unit test code can help everyone to go into details and understand the function of the code.
-  * We can find bugs by test case, and then enhance the robustness of the code.
-  * Test case code is also the demo usage of the core code.
-### 2.Some design principle of unit test case 
-  * Steps, fine-grained and combination conditions should be well designed.
-  * Attention to boundary condition test
-  * Test code should also be designed without writing useless code.
-  * When you find a `method` that is hard to write unit test, if you can be sure the `method` is "smelly code", then  refactor it with the committer.
-  * The mock framework in seata is: [mockito](http://site.mockito.org/). Some tutorials:[mockito tutorial](http://www.baeldung.com/bdd-mockito),[mockito refcard](https://dzone.com/refcardz/mockito)
-  * TDD（optional）：When you start a new issue, you can try to write test case at first 
-### 3.The specified value of the test coverage
-  * In the stage, the test coverage specified value of delta changed codes is ：>=80%. The higher, the better.
-  * We can see the coverage report in this page: https://codecov.io/gh/apache/incubator-seata
-### 4.Project agreement
-  * The unit test cases of the Seata project are distributed in each sub module of the project, and the test assertion class ends with Test.
+## Choose the test boundary
 
-## Integration test
+### Unit tests
 
-### Project agreement  
-  * Integration test in this project generally refers to the test above unit test level.
-  * This project use [github actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions)、[jiblib maven plugin](https://github.com/GoogleContainerTools/jib)、[fabric maven plugin](https://github.com/fabric8io/fabric8-maven-plugin)、[testContainers](https://github.com/testcontainers/testcontainers-java) to build [Docker](https://www.docker.com/) images，and build integration test environment 
-  * Different from unit test, if a test case needs to rely on the third-party middleware, you can use the above tools to build the docker environment and test without mock. But also pay attention to the granularity of building components. For an overly complex environment, you can: the middleware on which the core test depends can be built by docker, and the middleware on which the core test depends can be mocked
-  * The integration test cases of the Seata project are uniformly placed in the integration-test sub module, and the test assertion class ends with IT.
-  * [Junit5](https://junit.org/junit5/) is used here
-  * In the process of parallel running of test cases, pay attention to the isolation state of common middleware, plan the test data and prevent conflicts.
+Test one behavior with small, deterministic fixtures. Cover normal results, invalid input, boundary conditions and failure handling. Use mocks for dependencies outside the test boundary, without asserting incidental implementation details. Follow the module's existing [JUnit](https://junit.org/) and [Mockito](https://site.mockito.org/) conventions.
+
+### Integration tests
+
+Exercise real interactions with databases, registries or other middleware where mocks cannot validate the behavior. Follow the relevant module and [CI configuration](https://github.com/apache/incubator-seata/blob/2.x/.github/workflows/build.yml) for services, versions and opt-in flags. State prerequisites in the PR so another contributor can reproduce the result.
+
+### Compatibility and system tests
+
+For protocol, serialization or transaction changes, identify the supported client/server combinations and test the affected paths, including failures and recovery. State which combinations were tested and which remain unverified.
+
+## Make tests repeatable
+
+- Keep test classes under the relevant module's test source tree and follow its naming conventions.
+- Isolate ports, database records and container resources between parallel tests.
+- Clean up resources even when assertions fail.
+- Prefer bounded condition checks to arbitrary sleeps; fix time and randomness when relevant.
+- For a bug fix, show that the regression test fails before the fix and passes afterward.
+
+## Run and report
+
+Use the checked-out revision's build instructions and JDK requirements. The current development instructions are in [BUILDING.md](https://github.com/apache/incubator-seata/blob/2.x/BUILDING.md).
+
+```sh
+./mvnw -version
+./mvnw clean test
+```
+
+The JDK can change which modules are included. Tests requiring external services may need additional configuration. A passing default build is not evidence that every integration or compatibility test ran.
+
+## Interpret coverage
+
+Inspect the [coverage report](https://codecov.io/gh/apache/incubator-seata) for the PR's current commit. Explain uncovered changed branches and add meaningful assertions where needed. The target branch's configuration and required checks determine the enforced threshold; this guide does not impose a separate fixed percentage.
+
+In the PR, record the commit, JDK, command, relevant services, result and any skipped checks. See the [PR review guide](new-contributor-guide_dev.md#help-review-a-pull-request) for presenting verification limits.
+
+</div>
