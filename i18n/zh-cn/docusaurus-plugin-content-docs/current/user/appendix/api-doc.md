@@ -4,6 +4,8 @@ keywords: [Seata API, NamingServer API, Server API, Open API, Admin API]
 description: Seata namingserver open-api、server admin-api、server open-api 接口说明
 ---
 
+import Link from '@docusaurus/Link';
+
 # Seata API 文档
 
 ## 1. API Overview
@@ -60,14 +62,18 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 ## 2. namingserver open-api
 
-### <a id="ns-health-check"></a>2.1 Health Check
+<Link id="21-health-check" />
+
+### 2.1 Health Check {#ns-health-check}
 - 作用：返回 namingserver 可用状态。
 - 请求：`GET /naming/v1/health`
 - 参数：无
 - 返回：`Result<?>`
 - 说明：返回体默认 `code="200"`、`message="success"`。
 
-### <a id="ns-register-instance"></a>2.2 Register Instance
+<Link id="22-register-instance" />
+
+### 2.2 Register Instance {#ns-register-instance}
 - 作用：注册单个 `NamingServerNode` 到指定 `namespace + clusterName + unit`。
 - 请求：`POST /naming/v1/register` 或 `POST /api/v1/naming/register`
 - Query 参数：
@@ -96,21 +102,27 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 - 返回：`Result<String>`
 - 说明：失败通常通过 `code=500` 表达，HTTP 仍可能是 200。
 
-### <a id="ns-batch-register"></a>2.3 Batch Register
+<Link id="23-batch-register" />
+
+### 2.3 Batch Register {#ns-batch-register}
 - 作用：批量注册节点。
 - 请求：`POST /naming/v1/batchRegister` 或 `POST /api/v1/naming/batchRegister`
 - Query 参数：`namespace`、`clusterName`（均必填，`@RequestParam`）
 - Body：`List<NamingServerNode>`
 - 返回：`Result<String>`
 
-### <a id="ns-unregister-instance"></a>2.4 Unregister Instance
+<Link id="24-unregister-instance" />
+
+### 2.4 Unregister Instance {#ns-unregister-instance}
 - 作用：注销单节点。
 - 请求：`POST /naming/v1/unregister` 或 `POST /api/v1/naming/unregister`
 - Query 参数：`namespace`、`clusterName`、`unit`（必填）
 - Body：`NamingServerNode`
 - 返回：`Result<String>`
 
-### <a id="ns-clusters"></a>2.5 Cluster Monitor
+<Link id="25-cluster-monitor" />
+
+### 2.5 Cluster Monitor {#ns-clusters}
 - 作用：查询 namespace 下的集群监控视图。
 - 请求：`GET /naming/v1/clusters` 或 `GET /api/v1/naming/clusters`
 - 参数：
@@ -121,14 +133,18 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 - 返回：`List<ClusterVO>`（`clusterName`、`clusterType`、`vGroupMapping`、`unitData`）
 
-### <a id="ns-cluster-data"></a>2.6 Cluster Data
+<Link id="26-cluster-data" />
+
+### 2.6 Cluster Data {#ns-cluster-data}
 - 作用：查询单个 cluster 原始数据。
 - 请求：`GET /naming/v1/clusterData` 或 `GET /api/v1/naming/clusterData`
 - 参数：`namespace`、`clusterName`（均必填，`@RequestParam`）
 - 返回：`SingleResult<ClusterData>`
 - 说明：找不到集群时 `SingleResult.failure("Cluster not found")`。
 
-### <a id="ns-discovery"></a>2.7 Discovery
+<Link id="27-discovery" />
+
+### 2.7 Discovery {#ns-discovery}
 - 作用：按 `vGroup + namespace` 发现 cluster 列表。
 - 请求：`GET /naming/v1/discovery` 或 `GET /api/v1/naming/discovery`
 - 参数：`vGroup`、`namespace`（均必填）
@@ -139,7 +155,9 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 | clusterList | list | 匹配到的集群列表 |
 | term | long | 当前 vGroup 的 term |
 
-### <a id="ns-add-group"></a>2.8 Add Group
+<Link id="28-add-group" />
+
+### 2.8 Add Group {#ns-add-group}
 - 作用：创建 vGroup 到 cluster 的映射。
 - 请求：`POST /naming/v1/addGroup` 或 `POST /api/v1/naming/addGroup`
 - 参数：
@@ -153,13 +171,17 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 - 返回：`Result<String>`
 
-### <a id="ns-change-group"></a>2.9 Change Group
+<Link id="29-change-group" />
+
+### 2.9 Change Group {#ns-change-group}
 - 作用：将 vGroup 切换到新 cluster。
 - 请求：`POST /naming/v1/changeGroup` 或 `POST /api/v1/naming/changeGroup`
 - 参数：`namespace`、`clusterName`、`vGroup`（必填）+ `unitName`（可选，默认 `""`）
 - 返回：`Result<String>`
 
-### <a id="ns-namespace-v1"></a>2.10 Namespace (v1)
+<Link id="210-namespace-v1" />
+
+### 2.10 Namespace (v1) {#ns-namespace-v1}
 - 作用：返回 namespace 聚合信息。
 - 请求：`GET /naming/v1/namespace` 或 `GET /api/v1/naming/namespace`
 - 参数：无
@@ -170,7 +192,9 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 | clusters | `List<String>` |
 | vgroups | `List<String>` |
 
-### <a id="ns-watch"></a>2.11 Watch
+<Link id="211-watch" />
+
+### 2.11 Watch {#ns-watch}
 - 作用：订阅指定 vGroup 的变更（长轮询）。
 - 请求：`POST /naming/v1/watch` 或 `POST /api/v1/naming/watch`
 - 参数：
@@ -187,13 +211,17 @@ description: Seata namingserver open-api、server admin-api、server open-api �
   - `AsyncContext` timeout 被设为 `0`（容器无限超时）。
   - 真实等待窗口由 `timeout` 参数传入 watcher。
 
-### <a id="ns-watch-list"></a>2.12 Watch List
+<Link id="212-watch-list" />
+
+### 2.12 Watch List {#ns-watch-list}
 - 作用：查看已注册 watcher。
 - 请求：`GET /naming/v1/watchList` 或 `GET /api/v1/naming/watchList`
 - 参数：无
 - 返回：`List<WatcherVO>`（`vGroup`、`watcherIp`）
 
-### <a id="ns-namespace-v2"></a>2.13 Namespace (v2)
+<Link id="213-namespace-v2" />
+
+### 2.13 Namespace (v2) {#ns-namespace-v2}
 - 作用：返回 v2 结构 namespace 聚合信息。
 - 请求：`GET /naming/v2/namespace` 或 `GET /api/v2/naming/namespace`
 - 参数：无
@@ -213,31 +241,41 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 ## 3. server admin-api
 
-### <a id="adm-delete-branch-session"></a>3.1 Delete Branch Session
+<Link id="31-delete-branch-session" />
+
+### 3.1 Delete Branch Session {#adm-delete-branch-session}
 - 请求：`DELETE /api/v1/console/branchSession/deleteBranchSession`
 - 作用：删除分支会话。
 - 参数：`xid`、`branchId`（默认绑定，推荐 query/form 传递）
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-force-delete-branch-session"></a>3.2 Force Delete Branch Session
+<Link id="32-force-delete-branch-session" />
+
+### 3.2 Force Delete Branch Session {#adm-force-delete-branch-session}
 - 请求：`DELETE /api/v1/console/branchSession/forceDeleteBranchSession`
 - 作用：强制删除分支会话。
 - 参数：`xid`、`branchId`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-stop-branch-session"></a>3.3 Stop Branch Session
+<Link id="33-stop-branch-session" />
+
+### 3.3 Stop Branch Session {#adm-stop-branch-session}
 - 请求：`PUT /api/v1/console/branchSession/stopBranchSession`
 - 作用：停止分支重试。
 - 参数：`xid`、`branchId`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-start-branch-session"></a>3.4 Start Branch Session
+<Link id="34-start-branch-session" />
+
+### 3.4 Start Branch Session {#adm-start-branch-session}
 - 请求：`PUT /api/v1/console/branchSession/startBranchSession`
 - 作用：启动分支重试。
 - 参数：`xid`、`branchId`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-query-global-session"></a>3.5 Query Global Session
+<Link id="35-query-global-session" />
+
+### 3.5 Query Global Session {#adm-query-global-session}
 - 请求：`GET /api/v1/console/globalSession/query`
 - 作用：分页查询全局会话。
 - 参数来源：`@ModelAttribute GlobalSessionParam`（query 绑定）
@@ -257,43 +295,57 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 - 返回：`PageResult<GlobalSessionVO>`
 
-### <a id="adm-delete-global-session"></a>3.6 Delete Global Session
+<Link id="36-delete-global-session" />
+
+### 3.6 Delete Global Session {#adm-delete-global-session}
 - 请求：`DELETE /api/v1/console/globalSession/deleteGlobalSession`
 - 作用：删除全局会话。
 - 参数：`xid`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-force-delete-global-session"></a>3.7 Force Delete Global Session
+<Link id="37-force-delete-global-session" />
+
+### 3.7 Force Delete Global Session {#adm-force-delete-global-session}
 - 请求：`DELETE /api/v1/console/globalSession/forceDeleteGlobalSession`
 - 作用：强制删除全局会话。
 - 参数：`xid`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-stop-global-session"></a>3.8 Stop Global Session
+<Link id="38-stop-global-session" />
+
+### 3.8 Stop Global Session {#adm-stop-global-session}
 - 请求：`PUT /api/v1/console/globalSession/stopGlobalSession`
 - 作用：停止全局重试。
 - 参数：`xid`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-start-global-session"></a>3.9 Start Global Session
+<Link id="39-start-global-session" />
+
+### 3.9 Start Global Session {#adm-start-global-session}
 - 请求：`PUT /api/v1/console/globalSession/startGlobalSession`
 - 作用：启动全局重试。
 - 参数：`xid`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-send-commit-rollback"></a>3.10 Send Commit/Rollback
+<Link id="310-send-commitrollback" />
+
+### 3.10 Send Commit/Rollback {#adm-send-commit-rollback}
 - 请求：`PUT /api/v1/console/globalSession/sendCommitOrRollback`
 - 作用：手工触发提交/回滚下发。
 - 参数：`xid`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-change-global-status"></a>3.11 Change Global Status
+<Link id="311-change-global-status" />
+
+### 3.11 Change Global Status {#adm-change-global-status}
 - 请求：`PUT /api/v1/console/globalSession/changeGlobalStatus`
 - 作用：修改全局事务状态。
 - 参数：`xid`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-query-global-lock"></a>3.12 Query Global Lock
+<Link id="312-query-global-lock" />
+
+### 3.12 Query Global Lock {#adm-query-global-lock}
 - 请求：`GET /api/v1/console/globalLock/query`
 - 作用：分页查询全局锁。
 - 参数来源：`@ModelAttribute GlobalLockParam`
@@ -313,13 +365,17 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 - 返回：`PageResult<GlobalLockVO>`
 
-### <a id="adm-delete-global-lock"></a>3.13 Delete Global Lock
+<Link id="313-delete-global-lock" />
+
+### 3.13 Delete Global Lock {#adm-delete-global-lock}
 - 请求：`DELETE /api/v1/console/globalLock/delete`
 - 作用：删除全局锁。
 - 参数来源：`@ModelAttribute GlobalLockParam`
 - 返回：`SingleResult<Void>`
 
-### <a id="adm-check-global-lock"></a>3.14 Check Global Lock
+<Link id="314-check-global-lock" />
+
+### 3.14 Check Global Lock {#adm-check-global-lock}
 - 请求：`GET /api/v1/console/globalLock/check`
 - 作用：检查指定分支是否存在锁。
 - 参数：`xid`、`branchId`（默认绑定）
@@ -329,13 +385,17 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 
 ## 4. server open-api（详细）
 
-### <a id="srv-health-check"></a>4.1 Health Check
+<Link id="41-health-check" />
+
+### 4.1 Health Check {#srv-health-check}
 - 请求：`/health`（`@RequestMapping`，建议按 GET 调用）
 - 作用：返回 server 启动状态。
 - 参数：无
 - 返回：`String`，值为 `ok` 或 `not_ok`
 
-### <a id="srv-change-cluster"></a>4.2 Change Cluster
+<Link id="42-change-cluster" />
+
+### 4.2 Change Cluster {#srv-change-cluster}
 - 请求：`POST /metadata/v1/changeCluster`
 - 作用：变更 raft peers 配置。
 - 参数：
@@ -347,7 +407,9 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 - 返回：`Result<?>`
 - 注意：解析失败时仅设置 `message`，`code` 可能仍保持默认 `200`。
 
-### <a id="srv-cluster"></a>4.3 Query Cluster Metadata
+<Link id="43-query-cluster-metadata" />
+
+### 4.3 Query Cluster Metadata {#srv-cluster}
 - 请求：`GET /metadata/v1/cluster`
 - 作用：获取 group 的 `storeMode/term/nodes`。
 - 参数：
@@ -364,7 +426,9 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 | term | long |
 | nodes | `List<Node>` |
 
-### <a id="srv-watch"></a>4.4 Watch Metadata
+<Link id="44-watch-metadata" />
+
+### 4.4 Watch Metadata {#srv-watch}
 - 请求：`POST /metadata/v1/watch`
 - 作用：按 group+term 订阅变更。
 - 参数：
@@ -378,14 +442,18 @@ description: Seata namingserver open-api、server admin-api、server open-api �
 - 返回：`void`（异步）
 - 注意：term 会执行 `Long.parseLong(String.valueOf(term))` 转换。
 
-### <a id="srv-add-vgroup"></a>4.5 Add VGroup
+<Link id="45-add-vgroup" />
+
+### 4.5 Add VGroup {#srv-add-vgroup}
 - 请求：`GET /vgroup/v1/addVGroup`
 - 作用：新增 vGroup 映射（有副作用）。
 - 参数：`vGroup`、`unit`（`@RequestParam`）
 - 返回：`Result<?>`
 - 注意：非 raft 模式会刷新本机 term（`System.currentTimeMillis()`）。
 
-### <a id="srv-remove-vgroup"></a>4.6 Remove VGroup
+<Link id="46-remove-vgroup" />
+
+### 4.6 Remove VGroup {#srv-remove-vgroup}
 - 请求：`GET /vgroup/v1/removeVGroup`
 - 作用：删除 vGroup 映射（有副作用）。
 - 参数：`vGroup`（`@RequestParam`）

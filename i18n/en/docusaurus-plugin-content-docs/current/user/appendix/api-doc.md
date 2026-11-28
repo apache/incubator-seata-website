@@ -4,6 +4,8 @@ keywords: [Seata API, NamingServer API, Server API, Open API, Admin API]
 description: Seata namingserver open-api, server admin-api, and server open-api reference
 ---
 
+import Link from '@docusaurus/Link';
+
 # Seata API Documentation
 
 ## 1. API Overview
@@ -60,14 +62,18 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 ## 2. namingserver open-api
 
-### <a id="ns-health-check"></a>2.1 Health Check
+<Link id="21-health-check" />
+
+### 2.1 Health Check {#ns-health-check}
 - Purpose: return namingserver availability status.
 - Request: `GET /naming/v1/health`
 - Parameters: none
 - Response: `Result<?>`
 - Notes: response body defaults to `code="200"` and `message="success"`.
 
-### <a id="ns-register-instance"></a>2.2 Register Instance
+<Link id="22-register-instance" />
+
+### 2.2 Register Instance {#ns-register-instance}
 - Purpose: register a single `NamingServerNode` under `namespace + clusterName + unit`.
 - Request: `POST /naming/v1/register` or `POST /api/v1/naming/register`
 - Query parameters:
@@ -96,21 +102,27 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 - Response: `Result<String>`
 - Notes: failures are usually represented by `code=500`, while HTTP status may still be 200.
 
-### <a id="ns-batch-register"></a>2.3 Batch Register
+<Link id="23-batch-register" />
+
+### 2.3 Batch Register {#ns-batch-register}
 - Purpose: register nodes in batch.
 - Request: `POST /naming/v1/batchRegister` or `POST /api/v1/naming/batchRegister`
 - Query parameters: `namespace`, `clusterName` (both required, `@RequestParam`)
 - Body: `List<NamingServerNode>`
 - Response: `Result<String>`
 
-### <a id="ns-unregister-instance"></a>2.4 Unregister Instance
+<Link id="24-unregister-instance" />
+
+### 2.4 Unregister Instance {#ns-unregister-instance}
 - Purpose: unregister a single node.
 - Request: `POST /naming/v1/unregister` or `POST /api/v1/naming/unregister`
 - Query parameters: `namespace`, `clusterName`, `unit` (all required)
 - Body: `NamingServerNode`
 - Response: `Result<String>`
 
-### <a id="ns-clusters"></a>2.5 Cluster Monitor
+<Link id="25-cluster-monitor" />
+
+### 2.5 Cluster Monitor {#ns-clusters}
 - Purpose: query cluster monitoring view under a namespace.
 - Request: `GET /naming/v1/clusters` or `GET /api/v1/naming/clusters`
 - Parameters:
@@ -121,14 +133,18 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 - Response: `List<ClusterVO>` (`clusterName`, `clusterType`, `vGroupMapping`, `unitData`)
 
-### <a id="ns-cluster-data"></a>2.6 Cluster Data
+<Link id="26-cluster-data" />
+
+### 2.6 Cluster Data {#ns-cluster-data}
 - Purpose: query raw data for one cluster.
 - Request: `GET /naming/v1/clusterData` or `GET /api/v1/naming/clusterData`
 - Parameters: `namespace`, `clusterName` (both required, `@RequestParam`)
 - Response: `SingleResult<ClusterData>`
 - Notes: when cluster is not found, it returns `SingleResult.failure("Cluster not found")`.
 
-### <a id="ns-discovery"></a>2.7 Discovery
+<Link id="27-discovery" />
+
+### 2.7 Discovery {#ns-discovery}
 - Purpose: discover cluster list by `vGroup + namespace`.
 - Request: `GET /naming/v1/discovery` or `GET /api/v1/naming/discovery`
 - Parameters: `vGroup`, `namespace` (both required)
@@ -139,7 +155,9 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 | clusterList | list | matched cluster list |
 | term | long | current vGroup term |
 
-### <a id="ns-add-group"></a>2.8 Add Group
+<Link id="28-add-group" />
+
+### 2.8 Add Group {#ns-add-group}
 - Purpose: create vGroup-to-cluster mapping.
 - Request: `POST /naming/v1/addGroup` or `POST /api/v1/naming/addGroup`
 - Parameters:
@@ -153,13 +171,17 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 - Response: `Result<String>`
 
-### <a id="ns-change-group"></a>2.9 Change Group
+<Link id="29-change-group" />
+
+### 2.9 Change Group {#ns-change-group}
 - Purpose: switch a vGroup to a new cluster.
 - Request: `POST /naming/v1/changeGroup` or `POST /api/v1/naming/changeGroup`
 - Parameters: `namespace`, `clusterName`, `vGroup` (required) + `unitName` (optional, default `""`)
 - Response: `Result<String>`
 
-### <a id="ns-namespace-v1"></a>2.10 Namespace (v1)
+<Link id="210-namespace-v1" />
+
+### 2.10 Namespace (v1) {#ns-namespace-v1}
 - Purpose: return aggregated namespace information.
 - Request: `GET /naming/v1/namespace` or `GET /api/v1/naming/namespace`
 - Parameters: none
@@ -170,7 +192,9 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 | clusters | `List<String>` |
 | vgroups | `List<String>` |
 
-### <a id="ns-watch"></a>2.11 Watch
+<Link id="211-watch" />
+
+### 2.11 Watch {#ns-watch}
 - Purpose: subscribe to specified vGroup changes (long polling).
 - Request: `POST /naming/v1/watch` or `POST /api/v1/naming/watch`
 - Parameters:
@@ -187,13 +211,17 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
   - `AsyncContext` timeout is set to `0` (container-level infinite timeout).
   - Actual waiting window is controlled by the `timeout` parameter passed to watcher.
 
-### <a id="ns-watch-list"></a>2.12 Watch List
+<Link id="212-watch-list" />
+
+### 2.12 Watch List {#ns-watch-list}
 - Purpose: view registered watchers.
 - Request: `GET /naming/v1/watchList` or `GET /api/v1/naming/watchList`
 - Parameters: none
 - Response: `List<WatcherVO>` (`vGroup`, `watcherIp`)
 
-### <a id="ns-namespace-v2"></a>2.13 Namespace (v2)
+<Link id="213-namespace-v2" />
+
+### 2.13 Namespace (v2) {#ns-namespace-v2}
 - Purpose: return namespace aggregate information in v2 structure.
 - Request: `GET /naming/v2/namespace` or `GET /api/v2/naming/namespace`
 - Parameters: none
@@ -213,31 +241,41 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 ## 3. server admin-api
 
-### <a id="adm-delete-branch-session"></a>3.1 Delete Branch Session
+<Link id="31-delete-branch-session" />
+
+### 3.1 Delete Branch Session {#adm-delete-branch-session}
 - Request: `DELETE /api/v1/console/branchSession/deleteBranchSession`
 - Purpose: delete branch session.
 - Parameters: `xid`, `branchId` (default binding, recommended via query/form)
 - Response: `SingleResult<Void>`
 
-### <a id="adm-force-delete-branch-session"></a>3.2 Force Delete Branch Session
+<Link id="32-force-delete-branch-session" />
+
+### 3.2 Force Delete Branch Session {#adm-force-delete-branch-session}
 - Request: `DELETE /api/v1/console/branchSession/forceDeleteBranchSession`
 - Purpose: force delete branch session.
 - Parameters: `xid`, `branchId`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-stop-branch-session"></a>3.3 Stop Branch Session
+<Link id="33-stop-branch-session" />
+
+### 3.3 Stop Branch Session {#adm-stop-branch-session}
 - Request: `PUT /api/v1/console/branchSession/stopBranchSession`
 - Purpose: stop branch retries.
 - Parameters: `xid`, `branchId`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-start-branch-session"></a>3.4 Start Branch Session
+<Link id="34-start-branch-session" />
+
+### 3.4 Start Branch Session {#adm-start-branch-session}
 - Request: `PUT /api/v1/console/branchSession/startBranchSession`
 - Purpose: start branch retries.
 - Parameters: `xid`, `branchId`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-query-global-session"></a>3.5 Query Global Session
+<Link id="35-query-global-session" />
+
+### 3.5 Query Global Session {#adm-query-global-session}
 - Request: `GET /api/v1/console/globalSession/query`
 - Purpose: page query global sessions.
 - Parameter source: `@ModelAttribute GlobalSessionParam` (query binding)
@@ -257,43 +295,57 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 - Response: `PageResult<GlobalSessionVO>`
 
-### <a id="adm-delete-global-session"></a>3.6 Delete Global Session
+<Link id="36-delete-global-session" />
+
+### 3.6 Delete Global Session {#adm-delete-global-session}
 - Request: `DELETE /api/v1/console/globalSession/deleteGlobalSession`
 - Purpose: delete global session.
 - Parameters: `xid`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-force-delete-global-session"></a>3.7 Force Delete Global Session
+<Link id="37-force-delete-global-session" />
+
+### 3.7 Force Delete Global Session {#adm-force-delete-global-session}
 - Request: `DELETE /api/v1/console/globalSession/forceDeleteGlobalSession`
 - Purpose: force delete global session.
 - Parameters: `xid`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-stop-global-session"></a>3.8 Stop Global Session
+<Link id="38-stop-global-session" />
+
+### 3.8 Stop Global Session {#adm-stop-global-session}
 - Request: `PUT /api/v1/console/globalSession/stopGlobalSession`
 - Purpose: stop global retries.
 - Parameters: `xid`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-start-global-session"></a>3.9 Start Global Session
+<Link id="39-start-global-session" />
+
+### 3.9 Start Global Session {#adm-start-global-session}
 - Request: `PUT /api/v1/console/globalSession/startGlobalSession`
 - Purpose: start global retries.
 - Parameters: `xid`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-send-commit-rollback"></a>3.10 Send Commit/Rollback
+<Link id="310-send-commitrollback" />
+
+### 3.10 Send Commit/Rollback {#adm-send-commit-rollback}
 - Request: `PUT /api/v1/console/globalSession/sendCommitOrRollback`
 - Purpose: manually trigger commit/rollback dispatch.
 - Parameters: `xid`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-change-global-status"></a>3.11 Change Global Status
+<Link id="311-change-global-status" />
+
+### 3.11 Change Global Status {#adm-change-global-status}
 - Request: `PUT /api/v1/console/globalSession/changeGlobalStatus`
 - Purpose: change global transaction status.
 - Parameters: `xid`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-query-global-lock"></a>3.12 Query Global Lock
+<Link id="312-query-global-lock" />
+
+### 3.12 Query Global Lock {#adm-query-global-lock}
 - Request: `GET /api/v1/console/globalLock/query`
 - Purpose: page query global locks.
 - Parameter source: `@ModelAttribute GlobalLockParam`
@@ -313,13 +365,17 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 - Response: `PageResult<GlobalLockVO>`
 
-### <a id="adm-delete-global-lock"></a>3.13 Delete Global Lock
+<Link id="313-delete-global-lock" />
+
+### 3.13 Delete Global Lock {#adm-delete-global-lock}
 - Request: `DELETE /api/v1/console/globalLock/delete`
 - Purpose: delete global lock.
 - Parameter source: `@ModelAttribute GlobalLockParam`
 - Response: `SingleResult<Void>`
 
-### <a id="adm-check-global-lock"></a>3.14 Check Global Lock
+<Link id="314-check-global-lock" />
+
+### 3.14 Check Global Lock {#adm-check-global-lock}
 - Request: `GET /api/v1/console/globalLock/check`
 - Purpose: check whether a specified branch has a lock.
 - Parameters: `xid`, `branchId` (default binding)
@@ -329,13 +385,17 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 
 ## 4. server open-api
 
-### <a id="srv-health-check"></a>4.1 Health Check
+<Link id="41-health-check" />
+
+### 4.1 Health Check {#srv-health-check}
 - Request: `/health` (`@RequestMapping`, recommended to call with GET)
 - Purpose: return server startup status.
 - Parameters: none
 - Response: `String`, value is `ok` or `not_ok`
 
-### <a id="srv-change-cluster"></a>4.2 Change Cluster
+<Link id="42-change-cluster" />
+
+### 4.2 Change Cluster {#srv-change-cluster}
 - Request: `POST /metadata/v1/changeCluster`
 - Purpose: change raft peers configuration.
 - Parameters:
@@ -347,7 +407,9 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 - Response: `Result<?>`
 - Notes: when parsing fails, only `message` is set, and `code` may still remain the default `200`.
 
-### <a id="srv-cluster"></a>4.3 Query Cluster Metadata
+<Link id="43-query-cluster-metadata" />
+
+### 4.3 Query Cluster Metadata {#srv-cluster}
 - Request: `GET /metadata/v1/cluster`
 - Purpose: fetch `storeMode/term/nodes` for a group.
 - Parameters:
@@ -364,7 +426,9 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 | term | long |
 | nodes | `List<Node>` |
 
-### <a id="srv-watch"></a>4.4 Watch Metadata
+<Link id="44-watch-metadata" />
+
+### 4.4 Watch Metadata {#srv-watch}
 - Request: `POST /metadata/v1/watch`
 - Purpose: subscribe to changes by group+term.
 - Parameters:
@@ -378,14 +442,18 @@ description: Seata namingserver open-api, server admin-api, and server open-api 
 - Response: `void` (asynchronous)
 - Notes: term is converted using `Long.parseLong(String.valueOf(term))`.
 
-### <a id="srv-add-vgroup"></a>4.5 Add VGroup
+<Link id="45-add-vgroup" />
+
+### 4.5 Add VGroup {#srv-add-vgroup}
 - Request: `GET /vgroup/v1/addVGroup`
 - Purpose: add vGroup mapping (side effect).
 - Parameters: `vGroup`, `unit` (`@RequestParam`)
 - Response: `Result<?>`
 - Notes: in non-raft mode, local term is refreshed using `System.currentTimeMillis()`.
 
-### <a id="srv-remove-vgroup"></a>4.6 Remove VGroup
+<Link id="46-remove-vgroup" />
+
+### 4.6 Remove VGroup {#srv-remove-vgroup}
 - Request: `GET /vgroup/v1/removeVGroup`
 - Purpose: remove vGroup mapping (side effect).
 - Parameters: `vGroup` (`@RequestParam`)
