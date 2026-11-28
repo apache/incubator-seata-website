@@ -352,6 +352,32 @@ button[class*="tocCollapsibleButton"] {
   color: var(--ifm-color-content-secondary);
 }
 
+@media (max-width: 996px) {
+  .plugin-id-default .theme-doc-toc-mobile {
+    > button {
+      min-block-size: 2.75rem;
+      padding-inline: 1rem;
+      text-align: start;
+    }
+
+    .table-of-contents__link {
+      padding-block: 0.375rem;
+      line-height: 1.4;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .plugin-id-default .pagination-nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .plugin-id-default .pagination-nav__link--next {
+    grid-column: 1;
+  }
+}
+
 .fs-12 {
   font-size: 12px;
 }
