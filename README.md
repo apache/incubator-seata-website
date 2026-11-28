@@ -1,8 +1,8 @@
-# Seata Official Website
+# Apache Seata (incubating) Website
 
 [![seata website deploy on github](https://github.com/apache/incubator-seata-website/actions/workflows/deploy.yml/badge.svg?branch=docusaurus)](https://github.com/apache/incubator-seata-website/actions/workflows/deploy.yml)
 
-All website material of [https://seata.apache.org](https://seata.apache.org), which uses a open source framework: Docusaurus.
+This repository contains the Docusaurus source for the [Apache Seata website](https://seata.apache.org/). See the [incubation disclaimer](DISCLAIMER).
 
 ## README.md
 
