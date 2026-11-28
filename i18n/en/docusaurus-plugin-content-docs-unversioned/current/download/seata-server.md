@@ -40,11 +40,13 @@ requirements, you may not be able to deploy Seata-Server on your device.
 
 ## Stable Version
 
+The source archive is the official Apache Seata (incubating) release. The binary archive is provided as a convenience for users who do not build from source, without warranty. It is built from the corresponding source release and its dependencies. See the [ASF release policy](https://www.apache.org/legal/release-policy.html#compiled-packages).
+
 ```mdx-code-block
 <section class="full_width_table_section">
 ```
 ### ASF Release
-| Version | Source                                                                                                                                                                                                                                                                                                                                                                               | Binary                                                                                                                                                                                                                                                                                                                                                               | Release Notes                               | Reference Docs                              |
+| Version | Source release                                                                                                                                                                                                                                                                                                                                                                               | Convenience binary                                                                                                                                                                                                                                                                                                                                                               | Release Notes                               | Reference Docs                              |
 |---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|---------------------------------------------|
 | 2.6.0   | [apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)<br/>                     | [apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)    [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc)  [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)<br/> | [2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) | [2.6.0 Quick Start](/docs/user/quickstart/) |
 
@@ -65,7 +67,7 @@ requirements, you may not be able to deploy Seata-Server on your device.
 [//]: # (```)
 
 [//]: # ()
-[//]: # (| Version | Binary Link | Docker Image | CheckSum | Release Notes | Reference Docs | Is ASF Release |)
+[//]: # (| Version | Convenience binary Link | Docker Image | CheckSum | Release Notes | Reference Docs | Is ASF Release |)
 
 [//]: # (| ------- | ----------- | ------------ | -------- | ------------- | -------------- | -------------- |)
 
@@ -77,37 +79,35 @@ requirements, you may not be able to deploy Seata-Server on your device.
 [//]: # (```)
 
 ## Verify the releases
-It is crucial to verify the integrity of downloaded files using GPG or SHA signatures. You should download the KEYS along with the .asc and .sha512 signature files for the appropriate distribution. It is recommended to obtain these files directly from the main distribution directory, rather than from mirror sites.
 
-### Verify Signatures
-1. Download the GPG signatures [KEYS](https://downloads.apache.org/incubator/seata/KEYS) and the release along with its .asc signature file.
+Verify the downloaded archive before using it. SHA-512 checksums detect incomplete or changed downloads; OpenPGP signatures verify that the archive was signed by the corresponding key. A checksum alone does not authenticate the publisher.
 
-2. Import the public key:
-   ```bash
-   gpg --import KEYS
-   ```
-3. Verify the signature:
-   ```bash
-   gpg --verify apache-seata-***.asc apache-seata-***
-   ```
+Download [KEYS](https://downloads.apache.org/incubator/seata/KEYS), the `.asc` signature and the `.sha512` checksum directly from the Apache distribution directory using the links above. KEYS contains public keys; it is not a signature file.
 
-   If something like the following appears, it means the signature is correct:
-   ```bash
-    gpg: Signature made Wed Jan 28 11:45:10 2026 UTC
-    gpg:                using RSA key 75B1D3D23E3D0A2D9C41AA1F9F97432623F70638
-    gpg: Good signature from "xxx" [ultimate]
-   ```
+### Verify signatures
 
-### Verify Checksums
+Import the public keys:
 
-1. Download the release along with its .sha512 signature file.
+```bash
+gpg --import KEYS
+```
 
-2. Verify the checksum:
-   ```bash
-   shasum -c apache-seata-***.sha512
-   ```
-   If something like the following appears, it means the checksum is correct:
+Run the command for each archive you downloaded:
 
-   ```bash
-   apache-seata-***.tar.gz: OK
-   ```
+```bash
+gpg --verify apache-seata-2.6.0-incubating-src.tar.gz.asc apache-seata-2.6.0-incubating-src.tar.gz
+gpg --verify apache-seata-2.6.0-incubating-bin.tar.gz.asc apache-seata-2.6.0-incubating-bin.tar.gz
+```
+
+A `Good signature` result verifies the signature against the imported key. Also confirm the signer's key fingerprint; importing KEYS does not by itself establish trust in a key. See the [ASF verification guide](https://www.apache.org/info/verification.html) for details.
+
+### Verify checksums
+
+Keep each archive and its `.sha512` file in the same directory, then run the matching command:
+
+```bash
+shasum -a 512 -c apache-seata-2.6.0-incubating-src.tar.gz.sha512
+shasum -a 512 -c apache-seata-2.6.0-incubating-bin.tar.gz.sha512
+```
+
+An `OK` result confirms that the archive matches the published checksum.

@@ -31,11 +31,13 @@ Seata Go v2.1.0 是当前稳定版本，覆盖 AT、TCC、XA、SAGA 等模式，
 
 ## 稳定版本
 
+下方源码包是 Apache Seata Go（孵化中）的官方发行物。Go Modules 便于将 SDK 添加到应用中；如需独立核验发行内容，请使用带签名的源码包。
+
 ```mdx-code-block
 <section class="full_width_table_section">
 ```
 
-| 版本    | 源码包                                                                                                                                                                                                                                                                                                                                                                                                                                             | 发布说明                                                                            | 参考文档                                                                  |
+| 版本    | 官方源码发行包                                                                                                                                                                                                                                                                                                                                                                                                                                             | 发布说明                                                                            | 参考文档                                                                  |
 |-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------| -------------------------------------------------------------------------------- |
 | 2.1.0 | [incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512) | [v2.1.0 更新日志](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) | [参考示例](https://github.com/apache/incubator-seata-go-samples) |
 
@@ -54,32 +56,36 @@ Seata Go v2.1.0 是当前稳定版本，覆盖 AT、TCC、XA、SAGA 等模式，
 
 
 ## 验证发布包
-下载的发行包应通过 GPG 签名或 SHA 校验和验证完整性。请直接从 Apache 分发目录获取 KEYS、`.asc` 和 `.sha512` 等文件，而非第三方镜像。
+
+使用下载的包之前，请先进行验证。SHA-512 校验和用于检测下载内容是否完整或发生变化；OpenPGP 签名用于验证文件是否由对应密钥签署。仅校验和一致不能认证发布者身份。
+
+请通过上方链接直接从 Apache 分发目录下载 [KEYS](https://downloads.apache.org/incubator/seata/KEYS)、`.asc` 签名文件和 `.sha512` 校验和文件。KEYS 包含公钥，本身不是签名文件。
 
 ### 验证签名
-1. 下载签名文件 [KEYS](https://downloads.apache.org/incubator/seata/KEYS) 以及相应的发布包和 `.asc` 文件。
-2. 导入公钥：
-   ```bash
-   gpg --import KEYS
-   ```
-3. 校验示例：
-   ```bash
-   gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-src.tar.gz
-   ```
-   如出现如下输出，说明签名有效：
-   ```bash
-   gpg: Signature made Thu Feb 12 11:51:50 2026 CST
-   gpg:                using RSA key 0EF4C22256EF22519F9FB280B29581E977CD3E1E
-   gpg: Good signature from "xxx" [ultimate]
-   ```
+
+导入公钥：
+
+```bash
+gpg --import KEYS
+```
+
+对已下载的包执行对应命令：
+
+```bash
+gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-src.tar.gz
+```
+
+`Good signature` 表示签名与已导入的密钥匹配。还应确认签署者的密钥指纹；导入 KEYS 本身并不代表已建立对密钥的信任。详见 [ASF 验证指南](https://www.apache.org/info/verification.html)。
 
 ### 验证校验和
-1. 下载对应的 `.sha512` 文件。
-2. 执行校验：
-   ```bash
-   shasum -c incubator-seata-go-v2.1.0-src.tar.gz.sha512
-   ```
-   输出 `OK` 表示文件完整无误。
+
+将下载的包及其 `.sha512` 文件放在同一目录，执行对应命令：
+
+```bash
+shasum -a 512 -c incubator-seata-go-v2.1.0-src.tar.gz.sha512
+```
+
+输出 `OK` 表示下载内容与公布的校验和一致。
 
 ## 更多资源
 - Seata Go 仓库：[apache/incubator-seata-go](https://github.com/apache/incubator-seata-go)

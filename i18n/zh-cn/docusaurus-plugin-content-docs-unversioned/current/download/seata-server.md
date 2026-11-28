@@ -39,13 +39,15 @@ hide_table_of_contents: true
 
 ## 稳定版
 
+源码包是 Apache Seata（孵化中）的官方发行物。二进制包由对应版本的源码及其依赖构建，仅为不自行编译的用户提供便利，不提供任何保证。详见 [ASF 发布政策](https://www.apache.org/legal/release-policy.html#compiled-packages)。
+
 ```mdx-code-block
 <section class="full_width_table_section">
 ```
 
 ### ASF 发布版本
 
-| 版本号   | 源码下载                                                                                                                                                                                                                                                                                                                                                                                      | 二进制下载                                                                                                                                                                                                                                                                                                                                                                                         | 发布说明                                                                                 | 参考文档                                        |
+| 版本号   | 官方源码包                                                                                                                                                                                                                                                                                                                                                                                      | 便利二进制下载                                                                                                                                                                                                                                                                                                                                                                                         | 发布说明                                                                                 | 参考文档                                        |
 |-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|---------------------------------------------|
 | 2.6.0 | [apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)<br/> | [apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)    [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc)  [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)<br/> | [2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) | [2.6.0 Quick Start](/docs/user/quickstart/) |
 
@@ -68,7 +70,7 @@ hide_table_of_contents: true
 
 [//]: # ()
 
-[//]: # (| 版本号 | 二进制下载 | docker 镜像 | checksum | 发布说明 | 版本文档 | 是否 ASF 版本 |)
+[//]: # (| 版本号 | 便利二进制下载 | docker 镜像 | checksum | 发布说明 | 版本文档 | 是否 ASF 版本 |)
 
 [//]: # (| ------ | ---------- | ----------- | -------- | -------- | -------- | ------------- |)
 
@@ -82,40 +84,34 @@ hide_table_of_contents: true
 
 ## 验证
 
-验证下载文件的完整性对保证文件的安全性至关重要，可以使用 GPG 或 SHA 签名完成这项任务。建议直接从主分发目录下载 KEYS 文件，并对应下载 .asc 和 .sha512 签名文件，而不是通过镜像站获取这些文件。
+使用下载的包之前，请先进行验证。SHA-512 校验和用于检测下载内容是否完整或发生变化；OpenPGP 签名用于验证文件是否由对应密钥签署。仅校验和一致不能认证发布者身份。
+
+请通过上方链接直接从 Apache 分发目录下载 [KEYS](https://downloads.apache.org/incubator/seata/KEYS)、`.asc` 签名文件和 `.sha512` 校验和文件。KEYS 包含公钥，本身不是签名文件。
 
 ### 验证签名
 
-1. 下载 GPG 签名 [KEYS](https://downloads.apache.org/incubator/seata/KEYS) 以及发布版本和它的 .asc 签名文件。
+导入公钥：
 
-2. 导入公钥:
-   ```bash
-   gpg --import KEYS
-   ```
-3. 验证签名:
-   ```bash
-   gpg --verify apache-seata-***.asc apache-seata-***
-   ```
+```bash
+gpg --import KEYS
+```
 
-   如果出现类似以下内容，说明签名是正确的:
+对已下载的包执行对应命令：
 
-   ```bash
-    gpg: Signature made Wed Jan 28 11:45:10 2026 UTC
-    gpg:                using RSA key 75B1D3D23E3D0A2D9C41AA1F9F97432623F70638
-    gpg: Good signature from "xxx" [ultimate]
-   ```
+```bash
+gpg --verify apache-seata-2.6.0-incubating-src.tar.gz.asc apache-seata-2.6.0-incubating-src.tar.gz
+gpg --verify apache-seata-2.6.0-incubating-bin.tar.gz.asc apache-seata-2.6.0-incubating-bin.tar.gz
+```
 
-### 验证 Checksum
+`Good signature` 表示签名与已导入的密钥匹配。还应确认签署者的密钥指纹；导入 KEYS 本身并不代表已建立对密钥的信任。详见 [ASF 验证指南](https://www.apache.org/info/verification.html)。
 
-1. 下载发布版本及其 .sha512 签名文件。
+### 验证校验和
 
-2. 验证 checksum:
-   ```bash
-   shasum -c apache-seata-***.sha512
-   ```
+将下载的包及其 `.sha512` 文件放在同一目录，执行对应命令：
 
-   如果出现类似以下内容，说明 checksum 是正确的:
+```bash
+shasum -a 512 -c apache-seata-2.6.0-incubating-src.tar.gz.sha512
+shasum -a 512 -c apache-seata-2.6.0-incubating-bin.tar.gz.sha512
+```
 
-   ```bash
-   apache-seata-***.tar.gz: OK
-   ```
+输出 `OK` 表示下载内容与公布的校验和一致。
