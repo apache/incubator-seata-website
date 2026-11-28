@@ -75,9 +75,9 @@ For a podling, both the community vote and IPMC approval are required. Link the 
 
 Verify SHA-512 checksums and detached signatures on the downloaded artifacts, and independently check the signing-key fingerprint. Record the results rather than inferring them from file names.
 
-### RE40 · Release contents
+### RE40 · Convenience binaries
 
-Use the [release checklist](release-guide/release-guide_dev.md#3-verify-the-candidate) to check source completeness, licensing, notices and buildability. Retain version-specific review evidence.
+The source archive is the Apache release; convenience binaries may accompany it without a separate guarantee. Use the [release checklist](release-guide/release-guide_dev.md#3-verify-the-candidate) to verify binary provenance and bundled licensing, and clearly distinguish the downloads.
 
 ### RE50 · Documented release process
 
@@ -85,17 +85,17 @@ The [release guide](release-guide/release-guide_dev.md) documents candidate prep
 
 ## Quality
 
-### QU10 · Published quality expectations
+### QU10 · Honest quality information
 
-The [test guide](contributor-guide/test-coverage-guide_dev.md) describes useful coverage and reproducible tests. Check the target branch's actual CI requirements.
+Describe module maturity, known limitations and validation scope openly. The [test guide](contributor-guide/test-coverage-guide_dev.md) helps record reproducible evidence; check actual CI requirements rather than inferring overall quality from coverage alone.
 
 ### QU20 · Security handling
 
 The [security reporting guide](contributor-guide/reporting-security-issues_dev.md) defines private reporting. Evaluate public advisories and remediation records without exposing confidential reports.
 
-### QU30 · Well-defined channels
+### QU30 · Private security channel
 
-The [contribution guide](guide_dev.md) separates ordinary issues, usage questions and private vulnerability reports. Review whether those channels are discoverable and maintained.
+The [security reporting guide](contributor-guide/reporting-security-issues_dev.md) identifies a private contact and the response/disclosure process. Check that the contact is discoverable and maintained, keeping confidential reports private.
 
 ### QU40 · Compatibility management
 

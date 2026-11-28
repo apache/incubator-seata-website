@@ -75,9 +75,9 @@ toc_max_heading_level: 2
 
 对下载的制品验证 SHA-512 校验和及分离签名，并独立核对签名密钥指纹。记录实际结果，不应仅凭文件名推断。
 
-### RE40 · 发布内容
+### RE40 · 便利二进制包
 
-按[发布检查清单](release-guide/release-guide_dev.md#3-验证候选版本)检查源码完整性、许可、声明与可构建性，保留针对具体版本的评审证据。
+源码包是 Apache 正式发行内容；可随附不作单独保证的便利二进制包。按[发布检查清单](release-guide/release-guide_dev.md#3-验证候选版本)验证二进制来源与捆绑许可，并在下载入口清楚区分。
 
 ### RE50 · 发布流程文档
 
@@ -85,17 +85,17 @@ toc_max_heading_level: 2
 
 ## 质量
 
-### QU10 · 公开质量要求
+### QU10 · 如实说明质量
 
-[测试指南](contributor-guide/test-coverage-guide_dev.md)说明有效覆盖与可复现测试，实际要求应以目标分支 CI 为准。
+公开说明模块成熟度、已知限制与验证范围。[测试指南](contributor-guide/test-coverage-guide_dev.md)帮助记录可复现的证据；应检查实际 CI 要求，不能仅凭覆盖率推断整体质量。
 
 ### QU20 · 安全处理
 
 [安全报告指南](contributor-guide/reporting-security-issues_dev.md)说明私有报告流程。评估公开公告与修复记录时，不应披露保密报告。
 
-### QU30 · 明确的问题渠道
+### QU30 · 私有安全渠道
 
-[贡献指南](guide_dev.md)区分普通问题、使用咨询与私有漏洞报告，应检查这些渠道是否容易发现并持续维护。
+[安全报告指南](contributor-guide/reporting-security-issues_dev.md)提供私有联系地址及响应、披露流程。应确认联系方式容易发现且持续维护，并保护保密报告。
 
 ### QU40 · 兼容性管理
 
