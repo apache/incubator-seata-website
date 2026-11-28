@@ -215,7 +215,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animation img, .animation svg {
+    .animation :is(.img1, .img4, .img5, .rotate-circle svg) {
       animation: none;
     }
   }
