@@ -1,18 +1,47 @@
 ---
 title: 发展历史
-keywords: [Seata, 发展历史]
-description: Seata 发展历史。
+keywords: [Seata, 发展历史, Fescar]
+description: 回顾 Seata 从分布式事务中间件到开源项目，再到进入 Apache 孵化器的重要里程碑。
+hide_table_of_contents: true
 ---
 
+import HistoryTimeline, {Milestone} from '@site/src/components/HistoryTimeline';
+
 # 项目历史
-1. 早在 2007 年，阿里巴巴和蚂蚁集团内部开发了分布式事务中间件，用于解决电商、支付、物流等业务场景中应用数据的一致性问题。内部项目分别被称为 TXC (Taobao Transaction Constructor)/XTS(eXtended Transaction Service)，该项目几乎在每笔订单的交易支付链路几乎都有使用。
 
-2. 自 2013 年以来，阿里巴巴和蚂蚁集团已在阿里云和金融云上向企业客户分别发布了分布式事务云服务产品 GTS(global transaction service)/DTX(Distributed Transaction-eXtended)，在各个行业领域积累了大量用户。
+Seata 起源于电商、支付和物流场景中的分布式事务实践。以下里程碑记录了它从内部中间件走向开源社区，再到进入 Apache 孵化器的发展历程。
 
-3. 2019 年 1 月，阿里巴巴集团正式开源了该项目，项目命名为 Fescar (Fast & Easy Commit and Rollback)）。项目开源以来，它受到了众多开发人员的热烈欢迎和赞扬，开源一周收获了超 3k star，曾一度蝉联 GitHub Trending 排行榜第一。
+<HistoryTimeline>
+<Milestone date="2007 年" dateTime="2007" id="transaction-roots" title="分布式事务技术的起点">
 
-4. 2019 年 4 月，蚂蚁集团数据中间件团队加入了 Fescar 社区。为了创建一个更加开放和中立的社区，Fescar 改名为 Seata（Simple Extensible Autonomous Transaction Architecture），代码仓库从 Alibaba organization 迁移到其独立的 Seata organization。
+阿里巴巴和蚂蚁集团开始研发内部的分布式事务中间件，解决跨业务系统的数据一致性问题。相关项目包括 TXC（Taobao Transaction Constructor）和 XTS（eXtended Transaction Service）。
 
-5. 2019 年 12 月，Seata 开源项目正式发布 1.0.0 GA 版本，标志着项目已基本可生产使用。
+</Milestone>
+<Milestone date="2013 年" dateTime="2013" id="cloud-services" title="从内部系统走向云服务">
 
-6. 2023 年 10 月，为了更好的通过社区驱动技术的演进，阿里和蚂蚁集团正式将 Seata 捐赠给 Apache 基金会，该提案已通过了 Apache 基金会的投票决议，Seata 正式进入 Apache 孵化器。
+分布式事务技术开始通过云服务面向企业客户提供：GTS（Global Transaction Service）在阿里云发布，DTX（Distributed Transaction-eXtended）在金融云发布。
+
+</Milestone>
+<Milestone date="2019 年 1 月" dateTime="2019-01" id="fescar-open-source" title="Fescar 正式开源">
+
+阿里巴巴将项目以 Fescar（Fast & Easy Commit and Rollback）之名开源，开发者可以使用项目并参与贡献。
+
+</Milestone>
+<Milestone date="2019 年 4 月" dateTime="2019-04" id="seata-community" title="更名 Seata，拓展社区">
+
+蚂蚁集团数据中间件团队加入社区。Fescar 更名为 Seata（Simple Extensible Autonomous Transaction Architecture），代码仓库从 GitHub 的 Alibaba 组织迁移至独立的 Seata 组织，推动社区向更加开放、中立的方向发展。
+
+</Milestone>
+<Milestone date="2019 年 12 月" dateTime="2019-12" id="first-ga-release" title="发布 Seata 1.0.0 GA">
+
+社区发布 Seata 1.0.0 GA，这是项目首个正式可用版本（General Availability）。
+
+</Milestone>
+<Milestone date="2023 年 10 月 29 日" dateTime="2023-10-29" id="apache-incubator" title="进入 Apache 孵化器">
+
+阿里巴巴和蚂蚁集团捐赠 Seata 后，项目正式进入 Apache 软件基金会（ASF）旗下的 Apache 孵化器，开启由社区驱动发展的新阶段。
+
+[Apache 孵化器项目记录](https://incubator.apache.org/projects/seata.html)记载了这一里程碑及项目的孵化进展。
+
+</Milestone>
+</HistoryTimeline>
