@@ -75,8 +75,20 @@ the [Apache Maturity Model](https://community.apache.org/apache-way/apache-proje
 
 | **ID**   | **Description**                                                                          | **Status**                                                                                                                                                                         |
 |----------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **IN10** | The project is independent from any corporate or organizational influence.               | **YES**  All PPMC members and committers nominated during the incubation period come from different companies, and more than 90% of their members are not from donation companies. |
-| **IN20** | Contributors act as themselves, not as representatives of a corporation or organization. | **YES** All contributions are made by individuals acting independently, not on behalf of companies or organizations.                                                               |
+| **IN10** | The project is independent from any corporate or organizational influence.               | **需要证据。** [团队页面](./team/team.md)提供成员名录入口，但未提供支持现任成员雇主占比的、带日期且经成员确认的关联资料。应结合公开决策记录、[ASF 独立性指导](https://community.apache.org/projectIndependence.html)及下述方法进行核实。 |
+| **IN20** | Contributors act as themselves, not as representatives of a corporation or organization. | **原则，实践仍需核实。** 依据 [ASF 独立性指导](https://community.apache.org/projectIndependence.html)，贡献者以个人身份参与。应检查实际讨论与决策；原则声明或雇主数量不能证明每个人的实际行为。 |
+
+#### 核实独立性证据
+
+成员名录说明项目角色，不代表现任雇主或投票行为。历史提案和用户、企业标识列表不能作为现任成员关联关系的普查数据。
+核查关联关系时，应记录名录来源和快照日期，并区分 PPMC 成员与更广泛的 committer 群体。
+仅使用成员自愿提供或明确确认可公开的关联资料，附来源和确认日期。
+不要根据邮箱域名或 GitHub 活动推断雇主。未披露、不愿披露或已过期的信息应标记为未知，不能按无关联或独立处理。
+
+如需公布占比，应给出统计范围、分子、分母、未知数量和观察日期，以便他人复核。
+关联资料披露不是参与贡献的条件，也不会赋予雇主投票权。
+此外，应关联路线图或有争议决策的实例，检查公开邮件讨论如何处理备选方案与异议。
+是否以项目整体利益作出决策仍需 PPMC 判断，多样性数量本身不能证明 IN10 或 IN20。
 
 ### Trademark and Branding
 

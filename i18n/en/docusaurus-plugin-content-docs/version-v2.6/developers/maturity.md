@@ -75,8 +75,20 @@ the [Apache Maturity Model](https://community.apache.org/apache-way/apache-proje
 
 | **ID**   | **Description**                                                                          | **Status**                                                                                                                                                                         |
 |----------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **IN10** | The project is independent from any corporate or organizational influence.               | **YES**  All PPMC members and committers nominated during the incubation period come from different companies, and more than 90% of their members are not from donation companies. |
-| **IN20** | Contributors act as themselves, not as representatives of a corporation or organization. | **YES** All contributions are made by individuals acting independently, not on behalf of companies or organizations.                                                               |
+| **IN10** | The project is independent from any corporate or organizational influence.               | **Evidence needed.** The [team page](./team/team.md) identifies the roster, but does not provide a dated, member-confirmed affiliation dataset supporting a current employer percentage. Assess independence using public decision records and the [ASF independence guidance](https://community.apache.org/projectIndependence.html), with the evidence method below. |
+| **IN20** | Contributors act as themselves, not as representatives of a corporation or organization. | **Principle; practice needs review.** Contributors participate as individuals under the [ASF independence guidance](https://community.apache.org/projectIndependence.html). Review actual discussions and decisions; a policy statement or employer count does not prove how everyone acts. |
+
+#### Reviewing independence evidence
+
+A roster establishes project roles, not current employers or voting behavior. Historical proposals and user/company logo lists are not a current affiliation census.
+For an affiliation review, record the roster source and snapshot date, and distinguish PPMC members from the wider committer population.
+Use only affiliations voluntarily supplied or explicitly confirmed by the member for publication, with a source and confirmation date.
+Do not infer employment from an email domain or GitHub activity. A missing, declined or stale disclosure remains unknown; it does not mean unaffiliated or independent.
+
+If publishing a percentage, state the population, numerator, denominator, unknown count and observation date so another reviewer can reproduce it.
+Affiliation disclosure is not a condition of contributing and does not give an employer a vote.
+Separately, link examples of roadmap or contested decisions and examine how alternatives and concerns were handled on the public list.
+The PPMC must assess whether decisions serve the project as a whole; a diversity count cannot settle IN10 or IN20 on its own.
 
 ### Trademark and Branding
 
