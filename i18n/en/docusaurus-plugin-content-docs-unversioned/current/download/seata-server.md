@@ -42,17 +42,29 @@ requirements, you may not be able to deploy Seata-Server on your device.
 
 The source archive is the official Apache Seata (incubating) release. The binary archive is provided as a convenience for users who do not build from source, without warranty. It is built from the corresponding source release and its dependencies. See the [ASF release policy](https://www.apache.org/legal/release-policy.html#compiled-packages).
 
-```mdx-code-block
-<section class="full_width_table_section">
-```
 ### ASF Release
-| Version | Source release                                                                                                                                                                                                                                                                                                                                                                               | Convenience binary                                                                                                                                                                                                                                                                                                                                                               | Release Notes                               | Reference Docs                              |
-|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|---------------------------------------------|
-| 2.6.0   | [apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)<br/>                     | [apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)    [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc)  [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)<br/> | [2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) | [2.6.0 Quick Start](/docs/user/quickstart/) |
 
 ```mdx-code-block
-</section>
+<div className="release-downloads">
 ```
+
+#### Official source release · 2.6.0
+
+[apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download)
+
+[PGP signature](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) · [SHA-512 checksum](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)
+
+#### Convenience binary · 2.6.0
+
+[apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)
+
+[PGP signature](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc) · [SHA-512 checksum](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)
+
+```mdx-code-block
+</div>
+```
+
+[2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) · [2.6.0 Quick Start](/docs/user/quickstart/)
 
 1.  For version upgrade, please refer to the [upgrade guide](/docs/ops/upgrade)
 2. For more release history downloads, please refer to [Release History](/release-history/seata-server)

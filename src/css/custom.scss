@@ -461,3 +461,14 @@ button[class*="tocCollapsibleButton"] {
 [data-theme='dark'] .markdown-body table tr:nth-child(2n) {
   background-color: #161b22;
 }
+
+.release-downloads {
+  padding-inline-start: clamp(1rem, 3vw, 1.5rem);
+  border-inline-start: 3px solid var(--ifm-color-primary);
+  margin-block: 1.5rem;
+  overflow-wrap: anywhere;
+
+  h3, h4 { margin-block: 1.25rem 0.5rem; }
+  p { margin-bottom: 0.5rem; }
+  a { text-underline-offset: 0.15em; }
+}
