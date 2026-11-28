@@ -41,22 +41,32 @@ hide_table_of_contents: true
 
 源码包是 Apache Seata（孵化中）的官方发行物。二进制包由对应版本的源码及其依赖构建，仅为不自行编译的用户提供便利，不提供任何保证。详见 [ASF 发布政策](https://www.apache.org/legal/release-policy.html#compiled-packages)。
 
-```mdx-code-block
-<section class="full_width_table_section">
-```
-
 ### ASF 发布版本
 
-| 版本号   | 官方源码包                                                                                                                                                                                                                                                                                                                                                                                      | 便利二进制下载                                                                                                                                                                                                                                                                                                                                                                                         | 发布说明                                                                                 | 参考文档                                        |
-|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|---------------------------------------------|
-| 2.6.0 | [apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)<br/> | [apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)    [ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc)  [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)<br/> | [2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) | [2.6.0 Quick Start](/docs/user/quickstart/) |
+```mdx-code-block
+<div className="release-downloads">
+```
+
+#### 官方源码包 · 2.6.0
+
+[apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download)
+
+[ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)
+
+#### 便利二进制包 · 2.6.0
+
+[apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)
+
+[ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)
+
+```mdx-code-block
+</div>
+```
+
+[2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) · [2.6.0 Quick Start](/docs/user/quickstart/)
 
 1. 版本升级请参考[升级指南](/docs/ops/upgrade)
 2. 更多历史版本下载，请参考[版本历史](/release-history/seata-server)
-
-```mdx-code-block
-</section>
-```
 
 [//]: # (## 快照版)
 

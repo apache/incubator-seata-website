@@ -34,16 +34,20 @@ Seata Go v2.1.0 是当前稳定版本，覆盖 AT、TCC、XA、SAGA 等模式，
 下方源码包是 Apache Seata Go（孵化中）的官方发行物。Go Modules 便于将 SDK 添加到应用中；如需独立核验发行内容，请使用带签名的源码包。
 
 ```mdx-code-block
-<section class="full_width_table_section">
+<div className="release-downloads">
 ```
 
-| 版本    | 官方源码发行包                                                                                                                                                                                                                                                                                                                                                                                                                                             | 发布说明                                                                            | 参考文档                                                                  |
-|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------| -------------------------------------------------------------------------------- |
-| 2.1.0 | [incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512) | [v2.1.0 更新日志](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) | [参考示例](https://github.com/apache/incubator-seata-go-samples) |
+### 官方源码包 · 2.1.0
+
+[incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download)
+
+[ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512)
 
 ```mdx-code-block
-</section>
+</div>
 ```
+
+[v2.1.0 更新日志](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) · [参考示例](https://github.com/apache/incubator-seata-go-samples)
 
 1. 升级时请参考仓库 README，并确保与 Seata Server 的版本依赖保持一致。
 2. 历史版本可在 [Seata Go 存档站点](https://archive.apache.org/dist/incubator/seata/incubator-seata-go/) 获取。

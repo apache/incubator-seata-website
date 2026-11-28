@@ -34,16 +34,20 @@ Seata Go v2.1.0 is the current stable release, covering AT, TCC, SAGA, and XA mo
 The source archive below is the official Apache Seata Go (incubating) release. Go Modules provides a convenient way to add the SDK to an application; the signed source archive remains available for independent release verification.
 
 ```mdx-code-block
-<section class="full_width_table_section">
+<div className="release-downloads">
 ```
 
-| Version | Source release                                                                                                                                                                                                                                                                                                                                                                                                                         | Release Notes                                                                        | Reference Docs        |
-| ------- |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------| ----------------------|
-| 2.1.0 | [incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download) [ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512) | [v2.1.0 changelog](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) | [Samples & docs](https://github.com/apache/incubator-seata-go-samples) |
+### Official source release · 2.1.0
+
+[incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download)
+
+[ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512)
 
 ```mdx-code-block
-</section>
+</div>
 ```
+
+[v2.1.0 changelog](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) · [Samples & docs](https://github.com/apache/incubator-seata-go-samples)
 
 1. For upgrade guidance, follow the project README and keep module dependencies in sync with Seata Server.
 2. Older releases are available from the [Seata Go archive](https://archive.apache.org/dist/incubator/seata/incubator-seata-go/).
