@@ -16,7 +16,6 @@
  */
 
 import React from 'react';
-import BrowserOnly from '@docusaurus/BrowserOnly';
 
 type CardEvent = {
   link: string;
@@ -30,26 +29,15 @@ type Props = {
   event: CardEvent;
 };
 
-const EventCard = (props: Props) => {
-  const { event } = props;
+export default function EventCard({ event }: Props) {
   return (
-    <BrowserOnly>
-      {() => (
-        <div className='event-card'>
-          <a href={event.link}>
-            <img src={event.img} />
-          </a>
-          <div className='event-introduction'>
-            <h4>{event.title}</h4>
-            <p>{event.content}</p>
-            <a href={event.link}>
-              {event.dateStr}
-              <img className='arrow' src={`/img/system/arrow_right.png`} />
-            </a>
-          </div>
-        </div>
-      )}
-    </BrowserOnly>
+    <article className='event-card'>
+      <img src={event.img} alt='' loading='lazy' />
+      <div lang='zh-CN'>
+        <time dateTime={event.dateStr}>{event.dateStr}</time>
+        <h3><a href={event.link}>{event.title}</a></h3>
+        <p>{event.content}</p>
+      </div>
+    </article>
   );
-};
-export default EventCard;
+}

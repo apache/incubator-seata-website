@@ -17,10 +17,9 @@
 
 import React from 'react';
 import { translate } from '@docusaurus/Translate';
-import { Bar, Slider } from '../../components';
 import EventCard from './eventCard';
-import ContactItem, { ContactData } from './contactItem';
-import ContributorItem, { ContributorData } from './contributorItem';
+import ContactItem from './contactItem';
+import ContributorItem from './contributorItem';
 import Layout from '@theme/Layout';
 
 import './index.scss';
@@ -35,7 +34,7 @@ const data = {
         title: 'Seata Meetup·杭州站成功举办',
         content:
           'Seata Community Meetup·杭州站,于12月21号在杭州市梦想小镇浙江青年众创空间完美举办',
-        dateStr: 'Dec 25nd，2019',
+        dateStr: '2019-12-25',
         link: '/zh-cn/blog/seata-meetup-hangzhou',
       },
       {
@@ -43,7 +42,7 @@ const data = {
         title: 'Seata Community Meetup·杭州站',
         content:
           'Seata Community Meetup·杭州站,将于12月21号在杭州市梦想小镇浙江青年众创空间正式召开',
-        dateStr: 'Dec 18nd，2019',
+        dateStr: '2019-12-18',
         link: '/zh-cn/blog/seata-community-meetup-hangzhou-ready',
       },
     ],
@@ -57,7 +56,6 @@ const data = {
     list: [
       {
         img: require('@site/static/img/community/mailinglist.png').default,
-        imgHover: require('@site/static/img/community/mailinglist_hover.png').default,
         title: translate({
           id: 'community.contactsListTitle1',
           message: '邮件列表',
@@ -66,7 +64,6 @@ const data = {
       },
       {
         img: require('@site/static/img/community/wechat-official.jpg').default,
-        imgHover: require('@site/static/img/community/wechat-official.jpg').default,
         title: translate({
           id: 'community.contactsListTitle2',
           message: 'Seata 微信官方公众号(强烈推荐)',
@@ -74,7 +71,6 @@ const data = {
       },
       {
         img: require('@site/static/img/community/wechat.jpg').default,
-        imgHover: require('@site/static/img/community/wechat.jpg').default,
         title: translate({
           id: 'community.contactsListTitle3',
           message: '微信群拉取小助手',
@@ -82,7 +78,6 @@ const data = {
       },
       {
         img: require('@site/static/img/community/dingtalk-group.jpg').default,
-        imgHover: require('@site/static/img/community/dingtalk-group.jpg').default,
         title: translate({
           id: 'community.contactsListTitle4',
           message: '钉钉③群(推荐)',
@@ -90,7 +85,6 @@ const data = {
       },
       {
         img: require('@site/static/img/community/qq-group.jpg').default,
-        imgHover: require('@site/static/img/community/qq-group.jpg').default,
         title: translate({
           id: 'community.contactsListTitle5',
           message: 'QQ③群',
@@ -200,42 +194,41 @@ const data = {
 
 export default function Community(): JSX.Element {
   return (
-    <Layout title={'Seata'} description='Seata Community'>
-      <div className='community-page'>
-        <Bar
-          img={require('@site/static/img/community/TB115XwJzTpK1RjSZKPXXa3UpXa-160-160.png').default}
-          text={data.barText}
-        />
+    <Layout title={data.barText} description='Seata Community'>
+      <main className='community-page'>
+        <header className='community-header'>
+          <h1>{data.barText}</h1>
+        </header>
         <section className='events-section'>
-          <h3>{data.events.title}</h3>
-          <Slider>
+          <h2>{data.events.title}</h2>
+          <div className='events-list'>
             {data.events.list.map((event, i) => (
               <EventCard event={event} key={i} />
             ))}
-          </Slider>
+          </div>
         </section>
         <section className='contact-section'>
-          <h3>{data.contacts.title}</h3>
+          <h2>{data.contacts.title}</h2>
           <p>{data.contacts.desc}</p>
           <div className='contact-list'>
             {data.contacts.list.map((contact, i) => (
-              <ContactItem contact={contact as ContactData} key={i} />
+              <ContactItem contact={contact} key={i} />
             ))}
           </div>
         </section>
         <section className='contributor-section'>
-          <h3>{data.contributorGuide.title}</h3>
+          <h2>{data.contributorGuide.title}</h2>
           <p>{data.contributorGuide.desc}</p>
           <div className='contributor-list'>
             {data.contributorGuide.list.map((contributor, i) => (
               <ContributorItem
-                contributor={contributor as ContributorData}
+                contributor={contributor}
                 key={i}
               />
             ))}
           </div>
         </section>
-      </div>
+      </main>
     </Layout>
   );
 }

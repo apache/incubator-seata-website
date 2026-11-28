@@ -16,64 +16,24 @@
  */
 
 import React from 'react';
-import BrowserOnly from '@docusaurus/BrowserOnly';
 
-type Props = {
-  contact: ContactData;
-};
-
-export type ContactData = {
-  imgHover: string;
+type ContactData = {
   img: string;
-  link: string;
+  link?: string;
   title: string;
 };
 
-type State = {
-  img: string;
-};
+export default function ContactItem({ contact }: { contact: ContactData }) {
+  const content = (
+    <>
+      <img src={contact.img} alt='' loading='lazy' />
+      <span>{contact.title}</span>
+    </>
+  );
 
-class ContactItem extends React.Component<Props, State> {
-  constructor(props) {
-    super(props);
-    this.state = {
-      img: props.contact?.img,
-    };
-  }
-
-  onMouseOver = () => {
-    this.setState({
-      img: this.props.contact?.imgHover,
-    });
-  };
-
-  onMouseOut = () => {
-    this.setState({
-      img: this.props.contact?.img,
-    });
-  };
-
-  render() {
-    const { contact } = this.props;
-    const { img } = this.state;
-    return (
-      <BrowserOnly>
-        {() => (
-          <a
-            className='contact-item'
-            href={contact.link}
-            rel='noopener noreferrer'
-            target='_blank'
-            onMouseOver={this.onMouseOver}
-            onMouseOut={this.onMouseOut}
-          >
-            <img src={img} />
-            <div>{contact.title}</div>
-          </a>
-        )}
-      </BrowserOnly>
-    );
-  }
+  return contact.link ? (
+    <a className='contact-item' href={contact.link}>{content}</a>
+  ) : (
+    <div className='contact-item'>{content}</div>
+  );
 }
-
-export default ContactItem;
