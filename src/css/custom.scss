@@ -329,6 +329,33 @@ button[class*="tocCollapsibleButton"] {
   }
 }
 
+/* Keep prose comfortable to scan alongside full-width examples and diagrams. */
+.plugin-id-default .theme-doc-markdown {
+  line-height: 1.75;
+
+  > p:not(:has(img, picture, video, iframe)),
+  > ul,
+  > ol {
+    max-inline-size: 72ch;
+  }
+
+  :is(h1, h2, h3, h4) {
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  > h2 {
+    margin-block-start: 2.25rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--ifm-color-emphasis-200);
+  }
+
+  :is(p, li) a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
 /* Enhanced Table Styles for Better Readability */
 .markdown-body table {
   border-collapse: collapse;
