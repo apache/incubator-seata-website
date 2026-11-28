@@ -10,8 +10,8 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Apache Seata" href="/zh-cn/opensearch.xml">
 
 
-<meta name="aes-config" content="pid=xux-opensource&amp;user_type=101&amp;uid=&amp;username=&amp;dim10=seata"><link rel="stylesheet" href="/zh-cn/assets/css/styles.492f6ffd.css">
-<script src="/zh-cn/assets/js/runtime~main.3cb6a7b4.js" defer="defer"></script>
+<meta name="aes-config" content="pid=xux-opensource&amp;user_type=101&amp;uid=&amp;username=&amp;dim10=seata"><link rel="stylesheet" href="/zh-cn/assets/css/styles.844c9329.css">
+<script src="/zh-cn/assets/js/runtime~main.da6a9445.js" defer="defer"></script>
 <script src="/zh-cn/assets/js/main.b0a830e7.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -25,7 +25,8 @@
 <table><thead><tr><th>API</th><th>Method</th><th>Path</th><th>Description</th><th>Detail</th></tr></thead><tbody><tr><td>Server Health Check</td><td>GET (recommended)</td><td><code>/health</code></td><td>server 健康检查</td><td><a href="#srv-health-check">查看</a></td></tr><tr><td>Change Cluster</td><td>POST</td><td><code>/metadata/v1/changeCluster</code></td><td>变更 raft peers</td><td><a href="#srv-change-cluster">查看</a></td></tr><tr><td>Query Cluster Metadata</td><td>GET</td><td><code>/metadata/v1/cluster</code></td><td>查询 leader/term/nodes/storeMode</td><td><a href="#srv-cluster">查看</a></td></tr><tr><td>Watch Metadata</td><td>POST</td><td><code>/metadata/v1/watch</code></td><td>长轮询订阅 group 变化</td><td><a href="#srv-watch">查看</a></td></tr><tr><td>Add VGroup</td><td>GET</td><td><code>/vgroup/v1/addVGroup</code></td><td>新增 vGroup 映射</td><td><a href="#srv-add-vgroup">查看</a></td></tr><tr><td>Remove VGroup</td><td>GET</td><td><code>/vgroup/v1/removeVGroup</code></td><td>删除 vGroup 映射</td><td><a href="#srv-remove-vgroup">查看</a></td></tr></tbody></table>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="2-namingserver-open-api">2. namingserver open-api<a href="#2-namingserver-open-api" class="hash-link" aria-label="2. namingserver open-api的直接链接" title="2. namingserver open-api的直接链接">​</a></h2>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="21-health-check"><a id="ns-health-check"></a>2.1 Health Check<a href="#21-health-check" class="hash-link" aria-label="21-health-check的直接链接" title="21-health-check的直接链接">​</a></h3>
+<a id="21-health-check"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-health-check">2.1 Health Check<a href="#ns-health-check" class="hash-link" aria-label="2.1 Health Check的直接链接" title="2.1 Health Check的直接链接">​</a></h3>
 <ul>
 <li>作用：返回 namingserver 可用状态。</li>
 <li>请求：<code>GET /naming/v1/health</code></li>
@@ -33,7 +34,8 @@
 <li>返回：<code>Result&lt;?&gt;</code></li>
 <li>说明：返回体默认 <code>code=&quot;200&quot;</code>、<code>message=&quot;success&quot;</code>。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="22-register-instance"><a id="ns-register-instance"></a>2.2 Register Instance<a href="#22-register-instance" class="hash-link" aria-label="22-register-instance的直接链接" title="22-register-instance的直接链接">​</a></h3>
+<a id="22-register-instance"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-register-instance">2.2 Register Instance<a href="#ns-register-instance" class="hash-link" aria-label="2.2 Register Instance的直接链接" title="2.2 Register Instance的直接链接">​</a></h3>
 <ul>
 <li>作用：注册单个 <code>NamingServerNode</code> 到指定 <code>namespace + clusterName + unit</code>。</li>
 <li>请求：<code>POST /naming/v1/register</code> 或 <code>POST /api/v1/naming/register</code></li>
@@ -48,7 +50,8 @@
 <li>返回：<code>Result&lt;String&gt;</code></li>
 <li>说明：失败通常通过 <code>code=500</code> 表达，HTTP 仍可能是 200。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="23-batch-register"><a id="ns-batch-register"></a>2.3 Batch Register<a href="#23-batch-register" class="hash-link" aria-label="23-batch-register的直接链接" title="23-batch-register的直接链接">​</a></h3>
+<a id="23-batch-register"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-batch-register">2.3 Batch Register<a href="#ns-batch-register" class="hash-link" aria-label="2.3 Batch Register的直接链接" title="2.3 Batch Register的直接链接">​</a></h3>
 <ul>
 <li>作用：批量注册节点。</li>
 <li>请求：<code>POST /naming/v1/batchRegister</code> 或 <code>POST /api/v1/naming/batchRegister</code></li>
@@ -56,7 +59,8 @@
 <li>Body：<code>List&lt;NamingServerNode&gt;</code></li>
 <li>返回：<code>Result&lt;String&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="24-unregister-instance"><a id="ns-unregister-instance"></a>2.4 Unregister Instance<a href="#24-unregister-instance" class="hash-link" aria-label="24-unregister-instance的直接链接" title="24-unregister-instance的直接链接">​</a></h3>
+<a id="24-unregister-instance"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-unregister-instance">2.4 Unregister Instance<a href="#ns-unregister-instance" class="hash-link" aria-label="2.4 Unregister Instance的直接链接" title="2.4 Unregister Instance的直接链接">​</a></h3>
 <ul>
 <li>作用：注销单节点。</li>
 <li>请求：<code>POST /naming/v1/unregister</code> 或 <code>POST /api/v1/naming/unregister</code></li>
@@ -64,7 +68,8 @@
 <li>Body：<code>NamingServerNode</code></li>
 <li>返回：<code>Result&lt;String&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="25-cluster-monitor"><a id="ns-clusters"></a>2.5 Cluster Monitor<a href="#25-cluster-monitor" class="hash-link" aria-label="25-cluster-monitor的直接链接" title="25-cluster-monitor的直接链接">​</a></h3>
+<a id="25-cluster-monitor"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-clusters">2.5 Cluster Monitor<a href="#ns-clusters" class="hash-link" aria-label="2.5 Cluster Monitor的直接链接" title="2.5 Cluster Monitor的直接链接">​</a></h3>
 <ul>
 <li>作用：查询 namespace 下的集群监控视图。</li>
 <li>请求：<code>GET /naming/v1/clusters</code> 或 <code>GET /api/v1/naming/clusters</code></li>
@@ -74,7 +79,8 @@
 <ul>
 <li>返回：<code>List&lt;ClusterVO&gt;</code>（<code>clusterName</code>、<code>clusterType</code>、<code>vGroupMapping</code>、<code>unitData</code>）</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="26-cluster-data"><a id="ns-cluster-data"></a>2.6 Cluster Data<a href="#26-cluster-data" class="hash-link" aria-label="26-cluster-data的直接链接" title="26-cluster-data的直接链接">​</a></h3>
+<a id="26-cluster-data"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-cluster-data">2.6 Cluster Data<a href="#ns-cluster-data" class="hash-link" aria-label="2.6 Cluster Data的直接链接" title="2.6 Cluster Data的直接链接">​</a></h3>
 <ul>
 <li>作用：查询单个 cluster 原始数据。</li>
 <li>请求：<code>GET /naming/v1/clusterData</code> 或 <code>GET /api/v1/naming/clusterData</code></li>
@@ -82,7 +88,8 @@
 <li>返回：<code>SingleResult&lt;ClusterData&gt;</code></li>
 <li>说明：找不到集群时 <code>SingleResult.failure(&quot;Cluster not found&quot;)</code>。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="27-discovery"><a id="ns-discovery"></a>2.7 Discovery<a href="#27-discovery" class="hash-link" aria-label="27-discovery的直接链接" title="27-discovery的直接链接">​</a></h3>
+<a id="27-discovery"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-discovery">2.7 Discovery<a href="#ns-discovery" class="hash-link" aria-label="2.7 Discovery的直接链接" title="2.7 Discovery的直接链接">​</a></h3>
 <ul>
 <li>作用：按 <code>vGroup + namespace</code> 发现 cluster 列表。</li>
 <li>请求：<code>GET /naming/v1/discovery</code> 或 <code>GET /api/v1/naming/discovery</code></li>
@@ -90,7 +97,8 @@
 <li>返回：<code>MetaResponse</code></li>
 </ul>
 <table><thead><tr><th>Field</th><th>Type</th><th>Note</th></tr></thead><tbody><tr><td>clusterList</td><td>list</td><td>匹配到的集群列表</td></tr><tr><td>term</td><td>long</td><td>当前 vGroup 的 term</td></tr></tbody></table>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="28-add-group"><a id="ns-add-group"></a>2.8 Add Group<a href="#28-add-group" class="hash-link" aria-label="28-add-group的直接链接" title="28-add-group的直接链接">​</a></h3>
+<a id="28-add-group"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-add-group">2.8 Add Group<a href="#ns-add-group" class="hash-link" aria-label="2.8 Add Group的直接链接" title="2.8 Add Group的直接链接">​</a></h3>
 <ul>
 <li>作用：创建 vGroup 到 cluster 的映射。</li>
 <li>请求：<code>POST /naming/v1/addGroup</code> 或 <code>POST /api/v1/naming/addGroup</code></li>
@@ -100,14 +108,16 @@
 <ul>
 <li>返回：<code>Result&lt;String&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="29-change-group"><a id="ns-change-group"></a>2.9 Change Group<a href="#29-change-group" class="hash-link" aria-label="29-change-group的直接链接" title="29-change-group的直接链接">​</a></h3>
+<a id="29-change-group"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-change-group">2.9 Change Group<a href="#ns-change-group" class="hash-link" aria-label="2.9 Change Group的直接链接" title="2.9 Change Group的直接链接">​</a></h3>
 <ul>
 <li>作用：将 vGroup 切换到新 cluster。</li>
 <li>请求：<code>POST /naming/v1/changeGroup</code> 或 <code>POST /api/v1/naming/changeGroup</code></li>
 <li>参数：<code>namespace</code>、<code>clusterName</code>、<code>vGroup</code>（必填）+ <code>unitName</code>（可选，默认 <code>&quot;&quot;</code>）</li>
 <li>返回：<code>Result&lt;String&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="210-namespace-v1"><a id="ns-namespace-v1"></a>2.10 Namespace (v1)<a href="#210-namespace-v1" class="hash-link" aria-label="210-namespace-v1的直接链接" title="210-namespace-v1的直接链接">​</a></h3>
+<a id="210-namespace-v1"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-namespace-v1">2.10 Namespace (v1)<a href="#ns-namespace-v1" class="hash-link" aria-label="2.10 Namespace (v1)的直接链接" title="2.10 Namespace (v1)的直接链接">​</a></h3>
 <ul>
 <li>作用：返回 namespace 聚合信息。</li>
 <li>请求：<code>GET /naming/v1/namespace</code> 或 <code>GET /api/v1/naming/namespace</code></li>
@@ -115,7 +125,8 @@
 <li>返回：<code>SingleResult&lt;Map&lt;String, NamespaceVO&gt;&gt;</code></li>
 </ul>
 <table><thead><tr><th>NamespaceVO Field</th><th>Type</th></tr></thead><tbody><tr><td>clusters</td><td><code>List&lt;String&gt;</code></td></tr><tr><td>vgroups</td><td><code>List&lt;String&gt;</code></td></tr></tbody></table>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="211-watch"><a id="ns-watch"></a>2.11 Watch<a href="#211-watch" class="hash-link" aria-label="211-watch的直接链接" title="211-watch的直接链接">​</a></h3>
+<a id="211-watch"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-watch">2.11 Watch<a href="#ns-watch" class="hash-link" aria-label="2.11 Watch的直接链接" title="2.11 Watch的直接链接">​</a></h3>
 <ul>
 <li>作用：订阅指定 vGroup 的变更（长轮询）。</li>
 <li>请求：<code>POST /naming/v1/watch</code> 或 <code>POST /api/v1/naming/watch</code></li>
@@ -132,14 +143,16 @@
 </ul>
 </li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="212-watch-list"><a id="ns-watch-list"></a>2.12 Watch List<a href="#212-watch-list" class="hash-link" aria-label="212-watch-list的直接链接" title="212-watch-list的直接链接">​</a></h3>
+<a id="212-watch-list"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-watch-list">2.12 Watch List<a href="#ns-watch-list" class="hash-link" aria-label="2.12 Watch List的直接链接" title="2.12 Watch List的直接链接">​</a></h3>
 <ul>
 <li>作用：查看已注册 watcher。</li>
 <li>请求：<code>GET /naming/v1/watchList</code> 或 <code>GET /api/v1/naming/watchList</code></li>
 <li>参数：无</li>
 <li>返回：<code>List&lt;WatcherVO&gt;</code>（<code>vGroup</code>、<code>watcherIp</code>）</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="213-namespace-v2"><a id="ns-namespace-v2"></a>2.13 Namespace (v2)<a href="#213-namespace-v2" class="hash-link" aria-label="213-namespace-v2的直接链接" title="213-namespace-v2的直接链接">​</a></h3>
+<a id="213-namespace-v2"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="ns-namespace-v2">2.13 Namespace (v2)<a href="#ns-namespace-v2" class="hash-link" aria-label="2.13 Namespace (v2)的直接链接" title="2.13 Namespace (v2)的直接链接">​</a></h3>
 <ul>
 <li>作用：返回 v2 结构 namespace 聚合信息。</li>
 <li>请求：<code>GET /naming/v2/namespace</code> 或 <code>GET /api/v2/naming/namespace</code></li>
@@ -150,35 +163,40 @@
 <table><thead><tr><th>v2 ClusterVO Field</th><th>Type</th></tr></thead><tbody><tr><td>vgroups</td><td><code>List&lt;String&gt;</code></td></tr><tr><td>units</td><td><code>List&lt;String&gt;</code></td></tr><tr><td>type</td><td>String</td></tr></tbody></table>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="3-server-admin-api">3. server admin-api<a href="#3-server-admin-api" class="hash-link" aria-label="3. server admin-api的直接链接" title="3. server admin-api的直接链接">​</a></h2>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="31-delete-branch-session"><a id="adm-delete-branch-session"></a>3.1 Delete Branch Session<a href="#31-delete-branch-session" class="hash-link" aria-label="31-delete-branch-session的直接链接" title="31-delete-branch-session的直接链接">​</a></h3>
+<a id="31-delete-branch-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-delete-branch-session">3.1 Delete Branch Session<a href="#adm-delete-branch-session" class="hash-link" aria-label="3.1 Delete Branch Session的直接链接" title="3.1 Delete Branch Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>DELETE /api/v1/console/branchSession/deleteBranchSession</code></li>
 <li>作用：删除分支会话。</li>
 <li>参数：<code>xid</code>、<code>branchId</code>（默认绑定，推荐 query/form 传递）</li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="32-force-delete-branch-session"><a id="adm-force-delete-branch-session"></a>3.2 Force Delete Branch Session<a href="#32-force-delete-branch-session" class="hash-link" aria-label="32-force-delete-branch-session的直接链接" title="32-force-delete-branch-session的直接链接">​</a></h3>
+<a id="32-force-delete-branch-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-force-delete-branch-session">3.2 Force Delete Branch Session<a href="#adm-force-delete-branch-session" class="hash-link" aria-label="3.2 Force Delete Branch Session的直接链接" title="3.2 Force Delete Branch Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>DELETE /api/v1/console/branchSession/forceDeleteBranchSession</code></li>
 <li>作用：强制删除分支会话。</li>
 <li>参数：<code>xid</code>、<code>branchId</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="33-stop-branch-session"><a id="adm-stop-branch-session"></a>3.3 Stop Branch Session<a href="#33-stop-branch-session" class="hash-link" aria-label="33-stop-branch-session的直接链接" title="33-stop-branch-session的直接链接">​</a></h3>
+<a id="33-stop-branch-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-stop-branch-session">3.3 Stop Branch Session<a href="#adm-stop-branch-session" class="hash-link" aria-label="3.3 Stop Branch Session的直接链接" title="3.3 Stop Branch Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>PUT /api/v1/console/branchSession/stopBranchSession</code></li>
 <li>作用：停止分支重试。</li>
 <li>参数：<code>xid</code>、<code>branchId</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="34-start-branch-session"><a id="adm-start-branch-session"></a>3.4 Start Branch Session<a href="#34-start-branch-session" class="hash-link" aria-label="34-start-branch-session的直接链接" title="34-start-branch-session的直接链接">​</a></h3>
+<a id="34-start-branch-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-start-branch-session">3.4 Start Branch Session<a href="#adm-start-branch-session" class="hash-link" aria-label="3.4 Start Branch Session的直接链接" title="3.4 Start Branch Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>PUT /api/v1/console/branchSession/startBranchSession</code></li>
 <li>作用：启动分支重试。</li>
 <li>参数：<code>xid</code>、<code>branchId</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="35-query-global-session"><a id="adm-query-global-session"></a>3.5 Query Global Session<a href="#35-query-global-session" class="hash-link" aria-label="35-query-global-session的直接链接" title="35-query-global-session的直接链接">​</a></h3>
+<a id="35-query-global-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-query-global-session">3.5 Query Global Session<a href="#adm-query-global-session" class="hash-link" aria-label="3.5 Query Global Session的直接链接" title="3.5 Query Global Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>GET /api/v1/console/globalSession/query</code></li>
 <li>作用：分页查询全局会话。</li>
@@ -188,49 +206,56 @@
 <ul>
 <li>返回：<code>PageResult&lt;GlobalSessionVO&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="36-delete-global-session"><a id="adm-delete-global-session"></a>3.6 Delete Global Session<a href="#36-delete-global-session" class="hash-link" aria-label="36-delete-global-session的直接链接" title="36-delete-global-session的直接链接">​</a></h3>
+<a id="36-delete-global-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-delete-global-session">3.6 Delete Global Session<a href="#adm-delete-global-session" class="hash-link" aria-label="3.6 Delete Global Session的直接链接" title="3.6 Delete Global Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>DELETE /api/v1/console/globalSession/deleteGlobalSession</code></li>
 <li>作用：删除全局会话。</li>
 <li>参数：<code>xid</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="37-force-delete-global-session"><a id="adm-force-delete-global-session"></a>3.7 Force Delete Global Session<a href="#37-force-delete-global-session" class="hash-link" aria-label="37-force-delete-global-session的直接链接" title="37-force-delete-global-session的直接链接">​</a></h3>
+<a id="37-force-delete-global-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-force-delete-global-session">3.7 Force Delete Global Session<a href="#adm-force-delete-global-session" class="hash-link" aria-label="3.7 Force Delete Global Session的直接链接" title="3.7 Force Delete Global Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>DELETE /api/v1/console/globalSession/forceDeleteGlobalSession</code></li>
 <li>作用：强制删除全局会话。</li>
 <li>参数：<code>xid</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="38-stop-global-session"><a id="adm-stop-global-session"></a>3.8 Stop Global Session<a href="#38-stop-global-session" class="hash-link" aria-label="38-stop-global-session的直接链接" title="38-stop-global-session的直接链接">​</a></h3>
+<a id="38-stop-global-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-stop-global-session">3.8 Stop Global Session<a href="#adm-stop-global-session" class="hash-link" aria-label="3.8 Stop Global Session的直接链接" title="3.8 Stop Global Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>PUT /api/v1/console/globalSession/stopGlobalSession</code></li>
 <li>作用：停止全局重试。</li>
 <li>参数：<code>xid</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="39-start-global-session"><a id="adm-start-global-session"></a>3.9 Start Global Session<a href="#39-start-global-session" class="hash-link" aria-label="39-start-global-session的直接链接" title="39-start-global-session的直接链接">​</a></h3>
+<a id="39-start-global-session"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-start-global-session">3.9 Start Global Session<a href="#adm-start-global-session" class="hash-link" aria-label="3.9 Start Global Session的直接链接" title="3.9 Start Global Session的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>PUT /api/v1/console/globalSession/startGlobalSession</code></li>
 <li>作用：启动全局重试。</li>
 <li>参数：<code>xid</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="310-send-commitrollback"><a id="adm-send-commit-rollback"></a>3.10 Send Commit/Rollback<a href="#310-send-commitrollback" class="hash-link" aria-label="310-send-commitrollback的直接链接" title="310-send-commitrollback的直接链接">​</a></h3>
+<a id="310-send-commitrollback"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-send-commit-rollback">3.10 Send Commit/Rollback<a href="#adm-send-commit-rollback" class="hash-link" aria-label="3.10 Send Commit/Rollback的直接链接" title="3.10 Send Commit/Rollback的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>PUT /api/v1/console/globalSession/sendCommitOrRollback</code></li>
 <li>作用：手工触发提交/回滚下发。</li>
 <li>参数：<code>xid</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="311-change-global-status"><a id="adm-change-global-status"></a>3.11 Change Global Status<a href="#311-change-global-status" class="hash-link" aria-label="311-change-global-status的直接链接" title="311-change-global-status的直接链接">​</a></h3>
+<a id="311-change-global-status"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-change-global-status">3.11 Change Global Status<a href="#adm-change-global-status" class="hash-link" aria-label="3.11 Change Global Status的直接链接" title="3.11 Change Global Status的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>PUT /api/v1/console/globalSession/changeGlobalStatus</code></li>
 <li>作用：修改全局事务状态。</li>
 <li>参数：<code>xid</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="312-query-global-lock"><a id="adm-query-global-lock"></a>3.12 Query Global Lock<a href="#312-query-global-lock" class="hash-link" aria-label="312-query-global-lock的直接链接" title="312-query-global-lock的直接链接">​</a></h3>
+<a id="312-query-global-lock"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-query-global-lock">3.12 Query Global Lock<a href="#adm-query-global-lock" class="hash-link" aria-label="3.12 Query Global Lock的直接链接" title="3.12 Query Global Lock的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>GET /api/v1/console/globalLock/query</code></li>
 <li>作用：分页查询全局锁。</li>
@@ -240,14 +265,16 @@
 <ul>
 <li>返回：<code>PageResult&lt;GlobalLockVO&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="313-delete-global-lock"><a id="adm-delete-global-lock"></a>3.13 Delete Global Lock<a href="#313-delete-global-lock" class="hash-link" aria-label="313-delete-global-lock的直接链接" title="313-delete-global-lock的直接链接">​</a></h3>
+<a id="313-delete-global-lock"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-delete-global-lock">3.13 Delete Global Lock<a href="#adm-delete-global-lock" class="hash-link" aria-label="3.13 Delete Global Lock的直接链接" title="3.13 Delete Global Lock的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>DELETE /api/v1/console/globalLock/delete</code></li>
 <li>作用：删除全局锁。</li>
 <li>参数来源：<code>@ModelAttribute GlobalLockParam</code></li>
 <li>返回：<code>SingleResult&lt;Void&gt;</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="314-check-global-lock"><a id="adm-check-global-lock"></a>3.14 Check Global Lock<a href="#314-check-global-lock" class="hash-link" aria-label="314-check-global-lock的直接链接" title="314-check-global-lock的直接链接">​</a></h3>
+<a id="314-check-global-lock"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="adm-check-global-lock">3.14 Check Global Lock<a href="#adm-check-global-lock" class="hash-link" aria-label="3.14 Check Global Lock的直接链接" title="3.14 Check Global Lock的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>GET /api/v1/console/globalLock/check</code></li>
 <li>作用：检查指定分支是否存在锁。</li>
@@ -256,14 +283,16 @@
 </ul>
 <hr>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="4-server-open-api详细">4. server open-api（详细）<a href="#4-server-open-api详细" class="hash-link" aria-label="4. server open-api（详细）的直接链接" title="4. server open-api（详细）的直接链接">​</a></h2>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="41-health-check"><a id="srv-health-check"></a>4.1 Health Check<a href="#41-health-check" class="hash-link" aria-label="41-health-check的直接链接" title="41-health-check的直接链接">​</a></h3>
+<a id="41-health-check"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="srv-health-check">4.1 Health Check<a href="#srv-health-check" class="hash-link" aria-label="4.1 Health Check的直接链接" title="4.1 Health Check的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>/health</code>（<code>@RequestMapping</code>，建议按 GET 调用）</li>
 <li>作用：返回 server 启动状态。</li>
 <li>参数：无</li>
 <li>返回：<code>String</code>，值为 <code>ok</code> 或 <code>not_ok</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="42-change-cluster"><a id="srv-change-cluster"></a>4.2 Change Cluster<a href="#42-change-cluster" class="hash-link" aria-label="42-change-cluster的直接链接" title="42-change-cluster的直接链接">​</a></h3>
+<a id="42-change-cluster"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="srv-change-cluster">4.2 Change Cluster<a href="#srv-change-cluster" class="hash-link" aria-label="4.2 Change Cluster的直接链接" title="4.2 Change Cluster的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>POST /metadata/v1/changeCluster</code></li>
 <li>作用：变更 raft peers 配置。</li>
@@ -274,7 +303,8 @@
 <li>返回：<code>Result&lt;?&gt;</code></li>
 <li>注意：解析失败时仅设置 <code>message</code>，<code>code</code> 可能仍保持默认 <code>200</code>。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="43-query-cluster-metadata"><a id="srv-cluster"></a>4.3 Query Cluster Metadata<a href="#43-query-cluster-metadata" class="hash-link" aria-label="43-query-cluster-metadata的直接链接" title="43-query-cluster-metadata的直接链接">​</a></h3>
+<a id="43-query-cluster-metadata"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="srv-cluster">4.3 Query Cluster Metadata<a href="#srv-cluster" class="hash-link" aria-label="4.3 Query Cluster Metadata的直接链接" title="4.3 Query Cluster Metadata的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>GET /metadata/v1/cluster</code></li>
 <li>作用：获取 group 的 <code>storeMode/term/nodes</code>。</li>
@@ -285,7 +315,8 @@
 <li>返回：<code>MetadataResponse</code></li>
 </ul>
 <table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>storeMode</td><td>string</td></tr><tr><td>term</td><td>long</td></tr><tr><td>nodes</td><td><code>List&lt;Node&gt;</code></td></tr></tbody></table>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="44-watch-metadata"><a id="srv-watch"></a>4.4 Watch Metadata<a href="#44-watch-metadata" class="hash-link" aria-label="44-watch-metadata的直接链接" title="44-watch-metadata的直接链接">​</a></h3>
+<a id="44-watch-metadata"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="srv-watch">4.4 Watch Metadata<a href="#srv-watch" class="hash-link" aria-label="4.4 Watch Metadata的直接链接" title="4.4 Watch Metadata的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>POST /metadata/v1/watch</code></li>
 <li>作用：按 group+term 订阅变更。</li>
@@ -296,7 +327,8 @@
 <li>返回：<code>void</code>（异步）</li>
 <li>注意：term 会执行 <code>Long.parseLong(String.valueOf(term))</code> 转换。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="45-add-vgroup"><a id="srv-add-vgroup"></a>4.5 Add VGroup<a href="#45-add-vgroup" class="hash-link" aria-label="45-add-vgroup的直接链接" title="45-add-vgroup的直接链接">​</a></h3>
+<a id="45-add-vgroup"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="srv-add-vgroup">4.5 Add VGroup<a href="#srv-add-vgroup" class="hash-link" aria-label="4.5 Add VGroup的直接链接" title="4.5 Add VGroup的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>GET /vgroup/v1/addVGroup</code></li>
 <li>作用：新增 vGroup 映射（有副作用）。</li>
@@ -304,7 +336,8 @@
 <li>返回：<code>Result&lt;?&gt;</code></li>
 <li>注意：非 raft 模式会刷新本机 term（<code>System.currentTimeMillis()</code>）。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="46-remove-vgroup"><a id="srv-remove-vgroup"></a>4.6 Remove VGroup<a href="#46-remove-vgroup" class="hash-link" aria-label="46-remove-vgroup的直接链接" title="46-remove-vgroup的直接链接">​</a></h3>
+<a id="46-remove-vgroup"></a>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="srv-remove-vgroup">4.6 Remove VGroup<a href="#srv-remove-vgroup" class="hash-link" aria-label="4.6 Remove VGroup的直接链接" title="4.6 Remove VGroup的直接链接">​</a></h3>
 <ul>
 <li>请求：<code>GET /vgroup/v1/removeVGroup</code></li>
 <li>作用：删除 vGroup 映射（有副作用）。</li>
@@ -320,7 +353,7 @@
 <table><thead><tr><th>Field</th><th>Type</th><th>Note</th></tr></thead><tbody><tr><td>code</td><td>string</td><td>继承 <code>Result</code></td></tr><tr><td>message</td><td>string</td><td>继承 <code>Result</code></td></tr><tr><td>data</td><td>any</td><td>业务数据</td></tr></tbody></table>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="53-pageresult">5.3 PageResult<a href="#53-pageresult" class="hash-link" aria-label="5.3 PageResult的直接链接" title="5.3 PageResult的直接链接">​</a></h3>
 <table><thead><tr><th>Field</th><th>Type</th><th>Note</th></tr></thead><tbody><tr><td>code</td><td>string</td><td>继承 <code>Result</code></td></tr><tr><td>message</td><td>string</td><td>继承 <code>Result</code></td></tr><tr><td>data</td><td>list</td><td>当前页数据</td></tr><tr><td>total</td><td>int</td><td>总条数</td></tr><tr><td>pages</td><td>int</td><td>总页数</td></tr><tr><td>pageNum</td><td>int</td><td>当前页</td></tr><tr><td>pageSize</td><td>int</td><td>页大小</td></tr></tbody></table>
-<hr></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="theme-doc-footer-edit-meta-row row"><div class="col"><a href="https://github.com/apache/incubator-seata-website/blob/docusaurus/i18n/zh-cn/docusaurus-plugin-content-docs/current/user/appendix/api-doc.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>编辑此页</a></div><div class="col lastUpdated_vwxv"></div></div></footer></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/zh-cn/docs/next/user/appendix/isolation"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">事务隔离</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/zh-cn/docs/next/dev/mode/at-mode"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">Seata AT 模式</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-api-overview" class="table-of-contents__link toc-highlight">1. API Overview</a><ul><li><a href="#11-namingserver-open-api" class="table-of-contents__link toc-highlight">1.1 namingserver open-api</a></li><li><a href="#12-server-admin-api" class="table-of-contents__link toc-highlight">1.2 server admin-api</a></li><li><a href="#13-server-open-api" class="table-of-contents__link toc-highlight">1.3 server open-api</a></li></ul></li><li><a href="#2-namingserver-open-api" class="table-of-contents__link toc-highlight">2. namingserver open-api</a><ul><li><a href="#21-health-check" class="table-of-contents__link toc-highlight"><a></a>2.1 Health Check</a></li><li><a href="#22-register-instance" class="table-of-contents__link toc-highlight"><a></a>2.2 Register Instance</a></li><li><a href="#23-batch-register" class="table-of-contents__link toc-highlight"><a></a>2.3 Batch Register</a></li><li><a href="#24-unregister-instance" class="table-of-contents__link toc-highlight"><a></a>2.4 Unregister Instance</a></li><li><a href="#25-cluster-monitor" class="table-of-contents__link toc-highlight"><a></a>2.5 Cluster Monitor</a></li><li><a href="#26-cluster-data" class="table-of-contents__link toc-highlight"><a></a>2.6 Cluster Data</a></li><li><a href="#27-discovery" class="table-of-contents__link toc-highlight"><a></a>2.7 Discovery</a></li><li><a href="#28-add-group" class="table-of-contents__link toc-highlight"><a></a>2.8 Add Group</a></li><li><a href="#29-change-group" class="table-of-contents__link toc-highlight"><a></a>2.9 Change Group</a></li><li><a href="#210-namespace-v1" class="table-of-contents__link toc-highlight"><a></a>2.10 Namespace (v1)</a></li><li><a href="#211-watch" class="table-of-contents__link toc-highlight"><a></a>2.11 Watch</a></li><li><a href="#212-watch-list" class="table-of-contents__link toc-highlight"><a></a>2.12 Watch List</a></li><li><a href="#213-namespace-v2" class="table-of-contents__link toc-highlight"><a></a>2.13 Namespace (v2)</a></li></ul></li><li><a href="#3-server-admin-api" class="table-of-contents__link toc-highlight">3. server admin-api</a><ul><li><a href="#31-delete-branch-session" class="table-of-contents__link toc-highlight"><a></a>3.1 Delete Branch Session</a></li><li><a href="#32-force-delete-branch-session" class="table-of-contents__link toc-highlight"><a></a>3.2 Force Delete Branch Session</a></li><li><a href="#33-stop-branch-session" class="table-of-contents__link toc-highlight"><a></a>3.3 Stop Branch Session</a></li><li><a href="#34-start-branch-session" class="table-of-contents__link toc-highlight"><a></a>3.4 Start Branch Session</a></li><li><a href="#35-query-global-session" class="table-of-contents__link toc-highlight"><a></a>3.5 Query Global Session</a></li><li><a href="#36-delete-global-session" class="table-of-contents__link toc-highlight"><a></a>3.6 Delete Global Session</a></li><li><a href="#37-force-delete-global-session" class="table-of-contents__link toc-highlight"><a></a>3.7 Force Delete Global Session</a></li><li><a href="#38-stop-global-session" class="table-of-contents__link toc-highlight"><a></a>3.8 Stop Global Session</a></li><li><a href="#39-start-global-session" class="table-of-contents__link toc-highlight"><a></a>3.9 Start Global Session</a></li><li><a href="#310-send-commitrollback" class="table-of-contents__link toc-highlight"><a></a>3.10 Send Commit/Rollback</a></li><li><a href="#311-change-global-status" class="table-of-contents__link toc-highlight"><a></a>3.11 Change Global Status</a></li><li><a href="#312-query-global-lock" class="table-of-contents__link toc-highlight"><a></a>3.12 Query Global Lock</a></li><li><a href="#313-delete-global-lock" class="table-of-contents__link toc-highlight"><a></a>3.13 Delete Global Lock</a></li><li><a href="#314-check-global-lock" class="table-of-contents__link toc-highlight"><a></a>3.14 Check Global Lock</a></li></ul></li><li><a href="#4-server-open-api详细" class="table-of-contents__link toc-highlight">4. server open-api（详细）</a><ul><li><a href="#41-health-check" class="table-of-contents__link toc-highlight"><a></a>4.1 Health Check</a></li><li><a href="#42-change-cluster" class="table-of-contents__link toc-highlight"><a></a>4.2 Change Cluster</a></li><li><a href="#43-query-cluster-metadata" class="table-of-contents__link toc-highlight"><a></a>4.3 Query Cluster Metadata</a></li><li><a href="#44-watch-metadata" class="table-of-contents__link toc-highlight"><a></a>4.4 Watch Metadata</a></li><li><a href="#45-add-vgroup" class="table-of-contents__link toc-highlight"><a></a>4.5 Add VGroup</a></li><li><a href="#46-remove-vgroup" class="table-of-contents__link toc-highlight"><a></a>4.6 Remove VGroup</a></li></ul></li><li><a href="#5-通用返回结构" class="table-of-contents__link toc-highlight">5. 通用返回结构</a><ul><li><a href="#51-result" class="table-of-contents__link toc-highlight">5.1 Result</a></li><li><a href="#52-singleresult" class="table-of-contents__link toc-highlight">5.2 SingleResult</a></li><li><a href="#53-pageresult" class="table-of-contents__link toc-highlight">5.3 PageResult</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="footer"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="margin-bottom--sm"><a href="https://incubator.apache.org/" target="_blank" rel="noopener noreferrer" class="footerLogoLink_BH7S"><img src="/zh-cn/img/apache/incubator.svg" alt="Apache Incubator Logo" class="footer__logo themedComponent_mlkZ themedComponent--light_NVdE"><img src="/zh-cn/img/apache/incubator.svg" alt="Apache Incubator Logo" class="footer__logo themedComponent_mlkZ themedComponent--dark_xIcU"></a></div><div class="footer__copyright">
+<hr></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="theme-doc-footer-edit-meta-row row"><div class="col"><a href="https://github.com/apache/incubator-seata-website/blob/docusaurus/i18n/zh-cn/docusaurus-plugin-content-docs/current/user/appendix/api-doc.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>编辑此页</a></div><div class="col lastUpdated_vwxv"></div></div></footer></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/zh-cn/docs/next/user/appendix/isolation"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">事务隔离</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/zh-cn/docs/next/dev/mode/at-mode"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">Seata AT 模式</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-api-overview" class="table-of-contents__link toc-highlight">1. API Overview</a><ul><li><a href="#11-namingserver-open-api" class="table-of-contents__link toc-highlight">1.1 namingserver open-api</a></li><li><a href="#12-server-admin-api" class="table-of-contents__link toc-highlight">1.2 server admin-api</a></li><li><a href="#13-server-open-api" class="table-of-contents__link toc-highlight">1.3 server open-api</a></li></ul></li><li><a href="#2-namingserver-open-api" class="table-of-contents__link toc-highlight">2. namingserver open-api</a><ul><li><a href="#ns-health-check" class="table-of-contents__link toc-highlight">2.1 Health Check</a></li><li><a href="#ns-register-instance" class="table-of-contents__link toc-highlight">2.2 Register Instance</a></li><li><a href="#ns-batch-register" class="table-of-contents__link toc-highlight">2.3 Batch Register</a></li><li><a href="#ns-unregister-instance" class="table-of-contents__link toc-highlight">2.4 Unregister Instance</a></li><li><a href="#ns-clusters" class="table-of-contents__link toc-highlight">2.5 Cluster Monitor</a></li><li><a href="#ns-cluster-data" class="table-of-contents__link toc-highlight">2.6 Cluster Data</a></li><li><a href="#ns-discovery" class="table-of-contents__link toc-highlight">2.7 Discovery</a></li><li><a href="#ns-add-group" class="table-of-contents__link toc-highlight">2.8 Add Group</a></li><li><a href="#ns-change-group" class="table-of-contents__link toc-highlight">2.9 Change Group</a></li><li><a href="#ns-namespace-v1" class="table-of-contents__link toc-highlight">2.10 Namespace (v1)</a></li><li><a href="#ns-watch" class="table-of-contents__link toc-highlight">2.11 Watch</a></li><li><a href="#ns-watch-list" class="table-of-contents__link toc-highlight">2.12 Watch List</a></li><li><a href="#ns-namespace-v2" class="table-of-contents__link toc-highlight">2.13 Namespace (v2)</a></li></ul></li><li><a href="#3-server-admin-api" class="table-of-contents__link toc-highlight">3. server admin-api</a><ul><li><a href="#adm-delete-branch-session" class="table-of-contents__link toc-highlight">3.1 Delete Branch Session</a></li><li><a href="#adm-force-delete-branch-session" class="table-of-contents__link toc-highlight">3.2 Force Delete Branch Session</a></li><li><a href="#adm-stop-branch-session" class="table-of-contents__link toc-highlight">3.3 Stop Branch Session</a></li><li><a href="#adm-start-branch-session" class="table-of-contents__link toc-highlight">3.4 Start Branch Session</a></li><li><a href="#adm-query-global-session" class="table-of-contents__link toc-highlight">3.5 Query Global Session</a></li><li><a href="#adm-delete-global-session" class="table-of-contents__link toc-highlight">3.6 Delete Global Session</a></li><li><a href="#adm-force-delete-global-session" class="table-of-contents__link toc-highlight">3.7 Force Delete Global Session</a></li><li><a href="#adm-stop-global-session" class="table-of-contents__link toc-highlight">3.8 Stop Global Session</a></li><li><a href="#adm-start-global-session" class="table-of-contents__link toc-highlight">3.9 Start Global Session</a></li><li><a href="#adm-send-commit-rollback" class="table-of-contents__link toc-highlight">3.10 Send Commit/Rollback</a></li><li><a href="#adm-change-global-status" class="table-of-contents__link toc-highlight">3.11 Change Global Status</a></li><li><a href="#adm-query-global-lock" class="table-of-contents__link toc-highlight">3.12 Query Global Lock</a></li><li><a href="#adm-delete-global-lock" class="table-of-contents__link toc-highlight">3.13 Delete Global Lock</a></li><li><a href="#adm-check-global-lock" class="table-of-contents__link toc-highlight">3.14 Check Global Lock</a></li></ul></li><li><a href="#4-server-open-api详细" class="table-of-contents__link toc-highlight">4. server open-api（详细）</a><ul><li><a href="#srv-health-check" class="table-of-contents__link toc-highlight">4.1 Health Check</a></li><li><a href="#srv-change-cluster" class="table-of-contents__link toc-highlight">4.2 Change Cluster</a></li><li><a href="#srv-cluster" class="table-of-contents__link toc-highlight">4.3 Query Cluster Metadata</a></li><li><a href="#srv-watch" class="table-of-contents__link toc-highlight">4.4 Watch Metadata</a></li><li><a href="#srv-add-vgroup" class="table-of-contents__link toc-highlight">4.5 Add VGroup</a></li><li><a href="#srv-remove-vgroup" class="table-of-contents__link toc-highlight">4.6 Remove VGroup</a></li></ul></li><li><a href="#5-通用返回结构" class="table-of-contents__link toc-highlight">5. 通用返回结构</a><ul><li><a href="#51-result" class="table-of-contents__link toc-highlight">5.1 Result</a></li><li><a href="#52-singleresult" class="table-of-contents__link toc-highlight">5.2 SingleResult</a></li><li><a href="#53-pageresult" class="table-of-contents__link toc-highlight">5.3 PageResult</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="footer"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="margin-bottom--sm"><a href="https://incubator.apache.org/" target="_blank" rel="noopener noreferrer" class="footerLogoLink_BH7S"><img src="/zh-cn/img/apache/incubator.svg" alt="Apache Incubator Logo" class="footer__logo themedComponent_mlkZ themedComponent--light_NVdE"><img src="/zh-cn/img/apache/incubator.svg" alt="Apache Incubator Logo" class="footer__logo themedComponent_mlkZ themedComponent--dark_xIcU"></a></div><div class="footer__copyright">
                   <div class="fs-12">
                     <div class="center-div">
                       <span>Apache Seata™ (incubating) is an effort undergoing incubation at The Apache Software Foundation (ASF), sponsored by the Apache Incubator. Incubation is required of all newly accepted projects until a further review indicates that the infrastructure, communications, and decision making process have stabilized in a manner consistent with other successful ASF projects. While incubation status is not necessarily a reflection of the completeness or stability of the code, it does indicate that the project has yet to be fully endorsed by the ASF.</span>
