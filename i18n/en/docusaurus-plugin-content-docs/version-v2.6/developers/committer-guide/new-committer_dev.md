@@ -70,3 +70,12 @@ Here's an illustration for Gmail users:
 3. Reply to the email with "Confirm" in the body
 
 If you receive an email with the subject "WELCOME to dev@seata.apache.org", you have successfully subscribed to the mailing list.
+
+## Participate in reviews
+
+Start with the [PR review guidance](../contributor-guide/new-contributor-guide_dev.md#help-review-a-pull-request).
+When reviewing an unfamiliar component, ask another contributor with relevant experience to join the review.
+Record the reviewed commit, tests and remaining concerns on the PR so another reviewer can continue the work.
+Before merging, check the current head, unresolved review feedback and required repository checks/approvals.
+Account access alone does not establish agreement on a change. Keep technical discussion visible on the PR;
+bring significant design or unresolved community questions to `dev@seata.apache.org`.
