@@ -17,13 +17,13 @@
 
 import React from 'react';
 import { translate } from '@docusaurus/Translate';
-import { Icon } from '../../../components';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import './index.scss';
 
 const data = {
   list: [
     {
-      icon: 'feature-1',
       title: translate({
         id: 'homepage.featureListTitle1',
         message: '微服务框架支持',
@@ -37,7 +37,6 @@ const data = {
       ],
     },
     {
-      icon: 'feature-2',
       title: translate({
         id: 'homepage.featureListTitle2',
         message: 'AT 模式',
@@ -51,7 +50,6 @@ const data = {
       ],
     },
     {
-      icon: 'feature-3',
       title: translate({
         id: 'homepage.featureListTitle3',
         message: 'TCC 模式',
@@ -64,7 +62,6 @@ const data = {
       ],
     },
     {
-      icon: 'feature-4',
       title: translate({
         id: 'homepage.featureListTitle4',
         message: 'SAGA 模式',
@@ -77,7 +74,6 @@ const data = {
       ],
     },
     {
-      icon: 'feature-5',
       title: translate({
         id: 'homepage.featureListTitle5',
         message: 'XA 模式',
@@ -91,7 +87,6 @@ const data = {
       ],
     },
     {
-      icon: 'feature-6',
       title: translate({ id: 'homepage.featureListTitle6', message: '高可用' }),
       content: [
         translate({
@@ -102,7 +97,6 @@ const data = {
       ],
     },
     {
-      icon: 'feature-7',
       title: translate({
         id: 'homepage.featureListTitle7',
         message: 'GoLang Implementation & Ecosystem',
@@ -115,39 +109,49 @@ const data = {
       ],
     },
   ],
-  title: translate({ id: 'homepage.featureTitle', message: '特色功能' }),
 };
 
-const Feature = () => {
+const modes = [
+  { ...data.list[1], href: '/docs/dev/mode/at-mode' },
+  { ...data.list[2], href: '/docs/dev/mode/tcc-mode' },
+  { ...data.list[3], href: '/docs/dev/mode/saga-mode' },
+  { ...data.list[4], href: '/docs/dev/mode/xa-mode' },
+];
+const ecosystem = [
+  { ...data.list[0], href: '/docs/user/microservice' },
+  { ...data.list[5], href: '/docs/ops/deploy-ha' },
+  { ...data.list[6], href: 'https://github.com/apache/incubator-seata-go' },
+];
+
+export default function Feature() {
   return (
-    <section className='feature-section' aria-labelledby='feature-title'>
-      <div className='feature-container'>
-        <h3 id='feature-title'>{data.title}</h3>
-        <ul>
-          {data.list.map((feature, i) => (
-            <Item feature={feature} key={i} />
-          ))}
-        </ul>
-      </div>
-    </section>
+    <>
+      <section className='feature-section' aria-labelledby='feature-title'>
+        <div className='home-container'>
+          <h2 id='feature-title'>{translate({ id: 'homepage.transactionModes', message: 'Four transaction modes' })}</h2>
+          <ul className='mode-grid'>
+            {modes.map(feature => <Item feature={feature} key={feature.href} />)}
+          </ul>
+        </div>
+      </section>
+      <section className='ecosystem-section' aria-labelledby='ecosystem-title'>
+        <div className='home-container'>
+          <h2 id='ecosystem-title'>{translate({ id: 'homepage.integrationTitle', message: 'Integration and deployment' })}</h2>
+          <ul className='ecosystem-grid'>
+            {ecosystem.map(feature => <Item feature={feature} key={feature.href} />)}
+          </ul>
+        </div>
+      </section>
+    </>
   );
-};
+}
 
-const Item = (props) => {
-  const { feature } = props;
+function Item({ feature }) {
+  const href = useBaseUrl(feature.href);
   return (
-    <li>
-      <Icon type={feature.icon} />
-      <div>
-        <h4>{feature.title}</h4>
-        {Array.isArray(feature.content) ? (
-          feature.content.map((item, index) => <p key={index}>{item}</p>)
-        ) : (
-          <p>{feature.content}</p>
-        )}
-      </div>
+    <li className='home-feature'>
+      <h3><Link to={href}>{feature.title}</Link></h3>
+      {feature.content.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     </li>
   );
-};
-
-export default Feature;
+}
