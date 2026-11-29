@@ -206,6 +206,10 @@ The KaTeX 0.5.1 fonts in static/font/ are licensed under the SIL Open Font
 License 1.1. See static/font/KaTeX-LICENSE.txt for the copyright notices,
 reserved font names and license terms.
 
+For the legacy Saga designer bundle and its versioned documentation copies,
+see static/saga-designer-legacy/dist/BUNDLE-LICENSES.txt for the project
+and third-party license notices.
+
 The React, React DOM, React Router DOM, Moment.js and Ant Design files in
 static/saga-designer-legacy/dist/ are licensed under the MIT license. See
 static/saga-designer-legacy/dist/THIRD-PARTY-LICENSES.txt for their notices
