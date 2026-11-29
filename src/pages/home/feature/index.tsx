@@ -32,7 +32,7 @@ const data = {
         translate({
           id: 'homepage.featureListContent1',
           message:
-            '目前已支持Dubbo、Spring Cloud、Sofa-RPC、Motan 和 gRPC 等RPC框架，其他框架持续集成中',
+            '目前已支持Dubbo、Spring Cloud、SOFARPC、Motan 和 gRPC 等RPC框架，其他框架持续集成中',
         }),
       ],
     },
@@ -45,7 +45,7 @@ const data = {
         translate({
           id: 'homepage.featureListContent2',
           message:
-            '提供无侵入自动补偿的事务模式，目前已支持MySQL、Oracle、PostgreSQL、TiDB、MariaDB、DaMeng、PolarDB-X 2.0、SQLServer。DB2开发中',
+            '提供无侵入自动补偿的事务模式，目前已支持MySQL、Oracle、PostgreSQL、TiDB、MariaDB、Dameng、PolarDB-X 2.0、SQL Server。Db2开发中',
         }),
       ],
     },
@@ -99,12 +99,12 @@ const data = {
     {
       title: translate({
         id: 'homepage.featureListTitle7',
-        message: 'GoLang Implementation & Ecosystem',
+        message: 'Go implementation and ecosystem',
       }),
       content: [
         translate({
           id: 'homepage.featureListContent7',
-          message: 'Seata has a native GoLang implementation for high-performance transactions. Discover the entire ecosystem, including the Seata-Go repository, Kubernetes support, and CLI tool.',
+          message: 'Seata has a native Go implementation for high-performance transactions. Discover the entire ecosystem, including the Seata Go repository, Kubernetes support, and CLI tool.',
         }),
       ],
     },
