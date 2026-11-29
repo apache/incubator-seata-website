@@ -1,5 +1,6 @@
 ---
 title: Seata分布式Go Server正式开源-TaaS设计简介
+description: "介绍使用 Go 实现的 Seata 事务协调器 TaaS 及其设计思路。"
 author: fagongzi(zhangxu19830126@gmail.com)
 date: 2019/04/23
 keywords: [seata、分布式事务、高可用]

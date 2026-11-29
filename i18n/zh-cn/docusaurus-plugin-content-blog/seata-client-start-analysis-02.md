@@ -2,6 +2,7 @@
 layout:     post
 comments: true
 title:      Seata应用侧启动过程剖析——注册中心与配置中心模块
+description: "分析注册中心和配置模块在 Seata 应用启动过程中的作用。"
 date:       2021-03-04 1:35:01
 author:     "booogu"
 catalog: true

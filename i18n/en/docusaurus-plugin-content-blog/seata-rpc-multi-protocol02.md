@@ -1,5 +1,6 @@
 ---
 title: Seata's RPC Communication Source Code Analysis 02(Multi-Version Protocols)
+description: "Continue the Seata RPC analysis with message encoding, decoding and support for multiple protocol versions."
 author: Xie Minghua
 keywords: [Seata, RPC Module, Protocol ]
 date: 2024/08/15

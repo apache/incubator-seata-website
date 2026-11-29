@@ -1,5 +1,6 @@
 ---
 title: 6大课题现已开放挑选 | 欢迎报名 Seata 开源之夏
+description: "介绍 Seata 开源之夏 2023 的六个项目课题及报名参与方式。"
 author: Seata社区
 date: 2023/05/12
 keywords: [开源之夏、seata、分布式事务]

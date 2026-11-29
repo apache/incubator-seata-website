@@ -1,5 +1,6 @@
 ---
 title: Fescar 与 Spring Cloud 集成源码深度剖析
+description: "从源码角度介绍 Fescar 如何与 Spring Cloud 集成，实现分布式事务。"
 author: 郭树抗 季敏
 date: 2019/04/15
 keywords: [fescar、seata、分布式事务]

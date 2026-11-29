@@ -1,5 +1,6 @@
 ---
 title: Seata Source Code - Client Startup Process in Distributed Transactions
+description: "Follow the AT-mode client startup process through the TM and RM components embedded in business applications."
 author: xiaobin.yang
 date: 2020/08/25
 keywords: [fescar, seata, distributed transaction]

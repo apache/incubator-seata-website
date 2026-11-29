@@ -1,5 +1,6 @@
 ---
 title: Seata（Fescar）分布式事务 整合 Spring Cloud
+description: "介绍在 Spring Cloud 应用中集成 Seata（原 Fescar）分布式事务的实践过程。"
 author: 大菲.Fei
 date: 2019/04/15
 keywords: [fescar、seata、分布式事务]

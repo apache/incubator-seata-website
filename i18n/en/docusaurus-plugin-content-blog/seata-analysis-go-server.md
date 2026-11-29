@@ -1,5 +1,6 @@
 ---
 title: Seata Distributed Go Server Officially Open Source - Introduction to TaaS Design
+description: "An introduction to the design of TaaS, a Go implementation of the Seata transaction coordinator."
 author: fagongzi(zhangxu19830126@gmail.com)
 date: 2019/04/23
 keywords: [seata, distributed transaction, high availability]

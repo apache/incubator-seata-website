@@ -1,5 +1,6 @@
 ---
 title: Analysis of Seata's Distributed UUID Generator Based on Improved Snowflake Algorithm
+description: "How Seata adapts the Snowflake algorithm to generate global and branch transaction IDs."
 author: selfishlover
 keywords: [Seata, snowflake, UUID]
 date: 2021/05/08

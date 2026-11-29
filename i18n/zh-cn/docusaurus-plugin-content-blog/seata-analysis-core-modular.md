@@ -1,5 +1,6 @@
 ---
 title: Seata core 模块源码分析
+description: "介绍 Seata core 模块中的事务模型、通信协议和 RPC 实现。"
 author: 赵润泽
 keywords: [Seata、分布式事务]
 date: 2019/12/23

@@ -1,5 +1,6 @@
 ---
 title: Detailed Explanation of Seata-Client Principles and Processes in Distributed Transactions
+description: "An explanation of the Seata client implementation and its role in distributed transaction processing."
 author: fangliangsheng
 date: 2019/04/15
 keywords: [fescar, seata, distributed transaction]

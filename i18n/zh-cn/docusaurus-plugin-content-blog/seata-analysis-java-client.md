@@ -1,5 +1,6 @@
 ---
 title: 分布式事务之Seata-Client原理及流程详解
+description: "介绍 Seata 客户端的实现原理及其参与分布式事务的处理流程。"
 author: fangliangsheng
 date: 2019/04/15
 keywords: [fescar、seata、分布式事务]

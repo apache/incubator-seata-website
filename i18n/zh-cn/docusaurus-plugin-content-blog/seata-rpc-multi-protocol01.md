@@ -1,5 +1,6 @@
 ---
 title: Seata的RPC通信源码分析01：传输篇
+description: "从源码分析 Seata RPC 的传输机制和组件之间的通信流程。"
 author: 谢明华
 keywords: [Seata、RPC模块、协议 ]
 date: 2024/08/15

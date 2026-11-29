@@ -1,5 +1,6 @@
 ---
 title: Unveiling the Principles of Fescar Distributed Transaction
+description: "An introduction to the principles behind Fescar and its approach to distributed transactions."
 author: kailin.chen
 keywords: [Fescar, distributed transaction]
 date: 2019/02/18

@@ -1,5 +1,6 @@
 ---
 title: Introduction to TCC Theory and Design Implementation Guide
+description: "An introduction to TCC transaction theory and the design considerations for implementing it."
 author: zhangthen
 date: 2019/03/26
 keywords: [fescar, distributed transaction, TCC, roadmap]

@@ -1,5 +1,6 @@
 ---
 title: Setting Up Seata Demo Environment on Mac (AT Mode)
+description: "A walkthrough of setting up and exploring a Seata AT-mode demo environment on macOS."
 author: portman xu
 date: 2020/07/20
 keywords: [seata, distributed transaction, demo, mac, at]

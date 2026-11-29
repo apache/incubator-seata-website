@@ -1,5 +1,6 @@
 ---
 title: Seata基于改良版雪花算法的分布式UUID生成器分析
+description: "分析 Seata 如何改进雪花算法，用于生成全局事务 ID 和分支事务 ID。"
 author: selfishlover
 keywords: [Seata, snowflake, UUID]
 date: 2021/05/08

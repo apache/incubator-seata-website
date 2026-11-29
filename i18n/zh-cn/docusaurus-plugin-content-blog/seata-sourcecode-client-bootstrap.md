@@ -1,5 +1,6 @@
 ---
 title: 分布式事务Seata源码-Client端启动流程
+description: "分析 AT 模式客户端启动流程，以及业务应用中 TM、RM 组件的初始化过程。"
 author: 杨晓兵|中原银行
 date: 2020/08/25
 keywords: [fescar、seata、分布式事务]
