@@ -7,6 +7,7 @@ keywords: [fescar, seata, distributed transaction]
 ---
 
 # 1. Introduction
+
 Many developers are already familiar with Fescar. However, Fescar has now transformed into Seata. If you're not aware of Seata, please check the following link.
 
 SEATA GITHUB: [https://github.com/apache/incubator-seata]
@@ -19,7 +20,7 @@ Today, I will share my insights on integrating Seata with Spring Cloud, aiming t
 
 The setup process is as follows: client -> gateway -> service consumer -> service provider.
 
-```
+```text
 Technical Framework: spring cloud gateway
 spring cloud fegin
 nacos1.0.RC2
@@ -30,7 +31,7 @@ For instructions on starting Nacos, please refer to: [Nacos Startup Guide](https
 
 Seata supports various service registration methods. In the `fescar-server-0.4.1\conf` directory, you will find:
 
-```
+```text
 file.conf
 logback.xml
 nacos-config.sh
@@ -156,6 +157,7 @@ client {
 ```
 
 # 4. Service Details
+
 Two key points need attention:
 
 ```java
@@ -176,6 +178,7 @@ Both provider and consumer need to configure these two files.
 If you use Nacos as the configuration center, you need to add the configuration in Nacos by adding the configuration manually.
 
 # 5. Transaction Usage
+
 In my code, the request is load-balanced through the gateway to the consumer. The consumer then requests the provider through Feign. The official example uses Feign, but here, the request is forwarded directly through the gateway, so the global transaction is handled in the controller layer, similar to the official demo.
 
 ```java
@@ -247,4 +250,3 @@ public class DatabaseConfiguration {
 Pay attention to the configuration file and data proxy. Without a data source proxy, `undo_log` will have no data, making XID management impossible.
 
 Author: Da Fei
-

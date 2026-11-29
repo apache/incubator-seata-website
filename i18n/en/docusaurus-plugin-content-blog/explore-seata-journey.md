@@ -47,13 +47,21 @@ Before officially starting development, I undertook several preparatory steps. G
 1. **Documentation and Blogs as Primary Resources**
    - Text materials such as documentation and blogs help newcomers quickly understand project background and code structure.
    - Official documentation is the primary reference material, providing insights into everything the official documentation deems necessary to know.
-   ![img](/img/blog/explore-seata-docs.png)
+
+     ![img](/img/blog/explore-seata-docs.png)
+
    - Blogs, secondary to official documentation, are often written by developers or advanced users. Blogs may delve deeper into specific topics, such as theoretical models of projects, project structure, and source code analysis of specific modules.
-   ![img](/img/blog/explore-seata-blogs.png)
+
+     ![img](/img/blog/explore-seata-blogs.png)
+
    - Public accounts (such as WeChat) are similar to blogs, generally containing technical articles. An advantage of public accounts is the ability to subscribe for push notifications, allowing for technical reading during spare time.
-   ![img](/img/blog/explore-seata-pubs.png)
+
+     ![img](/img/blog/explore-seata-pubs.png)
+
    - Additionally, slides from online or offline community presentations and meetups provide meaningful textual materials.
-   ![img](/img/blog/explore-seata-slides.png)
+
+     ![img](/img/blog/explore-seata-slides.png)
+
    - Apart from official materials, many third-party resources are available for learning, such as understanding specific implementations and practices through user-shared use cases, exploring the project's ecosystem through integration documentation from third-party communities, and learning through video tutorials. However, among all these materials, I consider official documentation and blogs to be the most helpful.
 
 2. **Familiarizing Yourself with the Framework**
@@ -65,7 +73,9 @@ Before officially starting development, I undertook several preparatory steps. G
    - In the preparation phase, roughly reading the source code to grasp the project's main logic is crucial. Efficiently understanding a project's core content is a skill that requires long-term accumulation.
    - First, through the previously mentioned preparation steps, understanding the project's concepts, interactions, and process models is helpful.
    - Taking Seata as an example, through official documentation and practical operations, you can understand the three roles in Seata's transaction domain: TC (Transaction Coordinator), TM (Transaction Manager), and RM (Resource Manager). TC, deployed independently as a server, maintains the state of global and branch transactions, crucial for Seata's high availability. TM interacts with TC, defining the start, commit, or rollback of global transactions. RM manages resources for branch transaction processing, interacts with TC to register branch transactions and report branch transaction states, and drives branch transaction commit or rollback. After roughly understanding the interaction between these roles, grasping the project's main logic becomes easier.
-   ![img](/img/solution.png)
+
+     ![img](/img/solution.png)
+
    - Having a mental impression of these models makes it easier to extract the main logic from the source code. For example, analyzing the Seata TC transaction coordinator, as a server-side application deployed independently of the business, involves starting the server locally and tracking it through the startup class. This analysis can reveal some initialization logic, such as service registration and initialization of global locks. Tracking the code through RPC calls can reveal how TC persists global and branch transactions and how it drives global transaction commit or rollback.
    - However, for embedded client framework code without a startup class entry point for analysis, starting with a sample can be effective. Finding references to framework code in a sample allows for code reading. For instance, a crucial annotation in Seata is `GlobalTransaction`, used to identify a global transaction. To understand how TM analyzes this annotation, one can use the IDE's search function to find the interceptor for `GlobalTransaction` and analyze its logic.
    - Here's a tip: Unit tests often focus on the functional aspects of a single module. Reading unit tests can reveal a module's input-output, logic boundaries, and understanding the code through the unit test's call chain is an essential means of understanding the source code.
@@ -107,5 +117,3 @@ In addition to these valuable developer experiences, I gained some personal insi
 ---
 
 Through my open-source journey, I accumulated valuable experience and skills. This not only helped me grow into a more valuable developer but also gave me a profound understanding of the power of open-source communities. However, I am not just an individual participant; I represent a part of the Seata community. Seata, as a continuously growing and evolving open-source project, has tremendous potential and faces new challenges. Therefore, I want to emphasize the importance of the Seata community and its future potential. It has entered the incubation stage of the Apache Software Foundation, a significant milestone that will bring broader development opportunities for Seata. Seata welcomes more developers and contributors to join us. Let's work together to drive the development of this open-source project and contribute to the advancement of the distributed transaction field.
-
-

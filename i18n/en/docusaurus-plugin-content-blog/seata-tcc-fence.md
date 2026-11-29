@@ -13,7 +13,7 @@ date: 2022/06/25
 
 Today, let's talk about how the new version (1.5.1) of Alibaba's Seata resolves the issues of idempotence, dangling, and empty rollback in TCC mode.
 
-## 1 TCC 
+## 1 TCC
 
 TCC mode is the most classic solution for distributed transactions. It divides the distributed transaction into two phases. In the try phase, resources are reserved for each branch transaction. If all branch transactions successfully reserve resources, the global transaction proceeds to the commit phase for committing the transaction globally. However, if any node fails to reserve resources, the global transaction enters the cancel phase to rollback the transaction globally.
 
@@ -27,13 +27,11 @@ In the try phase, resources are first reserved, and then they are deducted in th
 
 ![fence-try-commit](/img/blog/fence-try-commit.png)
 
-
 ### 1.2 try-cancel
 
 In the try phase, resources are first reserved. If the deduction of inventory fails, leading to a rollback of the global transaction, the resources are released in the cancel phase. The diagram below illustrates this process:
 
 ![fence-try-cancel](/img/blog/fence-try-cancel.png)
-
 
 ## 2 TCC Advantages
 
@@ -68,6 +66,7 @@ With this optimization, the number of RPCs is reduced by 50%, resulting in a sig
 ## 3 RM Code Example
 
 Taking the inventory service as an example, the RM inventory service interface code is as follows:
+
 ```Java
 @LocalTCC
 public interface StorageService {
@@ -97,6 +96,7 @@ public interface StorageService {
     boolean rollback(BusinessActionContext actionContext);
 }
 ```
+
 By using the `@LocalTCC` annotation, when the RM is initialized, it registers a branch transaction with the TC. The `try` phase method (e.g., `decrease` method) is annotated with `@TwoPhaseBusinessAction`, which defines the branch transaction's `resourceId`, `commit` method, `cancel` method, and the `useTCCFence` property, which will be explained in the next section.
 
 ## 4 Issues with TCC
@@ -157,6 +157,7 @@ public BranchStatus branchCommit(BranchType branchType, String xid, long branchI
 	}
 }
 ```
+
 The above code shows that when executing the commit method of the branch transaction, it first checks if the `useTCCFence` property is `true`. If it is `true`, it follows the `commitFence` logic in the `TCCFenceHandler` class; otherwise, it follows the normal commit logic.
 
 The `commitFence` method in the `TCCFenceHandler` class calls the `commitFence` method of the same class. The code is as follows:
@@ -190,6 +191,7 @@ public static boolean commitFence(Method commitMethod, Object targetTCCBean,
 	});
 }
 ```
+
 From the code, we can see that when committing the transaction, it first checks if there is a record in the `tcc_fence_log` table. If a record exists, it checks the transaction execution status and returns. This ensures idempotence by avoiding duplicate commits if the transaction status is already `STATUS_COMMITTED`. If there is no record in the `tcc_fence_log` table, a new record is inserted for later retry detection.
 
 The rollback logic is similar to the commit logic and is implemented in the `rollbackFence` method of the `TCCFenceHandler` class.
@@ -222,6 +224,7 @@ public static Object prepareFence(String xid, Long branchId, String actionName, 
 	});
 }
 ```
+
 The processing logic in the Rollback phase is as follows:
 
 ```Java
@@ -256,15 +259,18 @@ public static boolean rollbackFence(Method rollbackMethod, Object targetTCCBean,
 	});
 }
 ```
+
 updateStatusAndInvokeTargetMethod method executes the following SQL:
 
 ```sql
 update tcc_fence_log set status = ?, gmt_modified = ?
     where xid = ? and  branch_id = ? and status = ? ;
 ```
+
 As we can see, it updates the value of the status field in the tcc_fence_log table from STATUS_TRIED to STATUS_ROLLBACKED. If the update is successful, the rollback logic is executed.
 
 ### 4.3 Hanging
+
 Hanging refers to a situation where, due to network issues, the RM did not receive the try instruction initially, but after executing the rollback, the RM receives the try instruction and successfully reserves resources. This leads to the inability to release the reserved resources, as shown in the following diagram:
 
 ![fence-suspend](/img/blog/fence-suspend.png)
@@ -290,7 +296,9 @@ public static boolean rollbackFence(Method rollbackMethod, Object targetTCCBean,
 	});
 }
 ```
+
 When executing the try phase method, a record for the current xid is first inserted into the tcc_fence_log table, which causes a primary key conflict. The code is as follows:
+
 ```Java
 //TCCFenceHandler 
 public static Object prepareFence(String xid, Long branchId, String actionName, Callback<Object> targetCallback) {
@@ -310,9 +318,11 @@ public static Object prepareFence(String xid, Long branchId, String actionName, 
 	});
 }
 ```
+
 Note: The queryTCCFenceDO method in the SQL statement uses for update, so there is no need to worry about not being able to determine the execution result of the local transaction in the rollback method due to the inability to obtain records from the tcc_fence_log table.
 
 ### 5 Summary
-TCC mode is a very important transaction mode in distributed transactions. However, idempotence, hanging, and empty rollback have always been issues that need to be considered in TCC mode. The Seata framework perfectly solves these problems in version 1.5.1.
-The operations on the tcc_fence_log table also need to consider transaction control. Seata uses a proxy data source to execute the operations on the tcc_fence_log table and the RM business operations in the same local transaction. This ensures that the local operations and the operations on the tcc_fence_log table succeed or fail together.
 
+TCC mode is a very important transaction mode in distributed transactions. However, idempotence, hanging, and empty rollback have always been issues that need to be considered in TCC mode. The Seata framework perfectly solves these problems in version 1.5.1.
+
+The operations on the tcc_fence_log table also need to consider transaction control. Seata uses a proxy data source to execute the operations on the tcc_fence_log table and the RM business operations in the same local transaction. This ensures that the local operations and the operations on the tcc_fence_log table succeed or fail together.

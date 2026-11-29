@@ -13,6 +13,7 @@ date: 2024-10-15
 Seata 作为一款开源的分布式事务解决方案，提供了对 RocketMQ 的支持，可以很方便的在分布式事务中发送消息。
 
 ## 方案设计
+
 ![img.png](/img/blog/how-to-send-message-with-rocketmq-in-seata/tcc-mode.png)
 
 通过上图我们先回顾一下tcc的整体流程
@@ -44,6 +45,7 @@ public class SeataMQProducerFactory {
   }
 }
 ```
+
 通过上述代码，我们可以看到 SeataMQProducerFactory 提供了创建 SeataMQProducer 的方法，通过调用 createSingle 方法，我们可以创建一个 SeataMQProducer 实例。
 
 ```java
@@ -64,6 +66,7 @@ public SendResult send(Message msg, long timeout) throws MQClientException, MQBr
   }
 }
 ```
+
 通过上述代码，我们可以看到 SeataMQProducer 重写了 RocketMQ 的 send 方法，通过判断当前是否处于全局事务中，来决定是调用 RocketMQ 的 send 方法还是调用 TccRocketMQ 的 prepare 方法。
 如果发送消息时，未参与全局事务，则降级为调用 RocketMQ 的 send 方法发送消息。
 
@@ -112,10 +115,12 @@ public class TCCRocketMQImpl implements TCCRocketMQ {
   }
 }
 ```
+
 可以看到TCCRocketMQImpl实现了TCCRocketMQ接口，同时使用了@LocalTCC和@TwoPhaseBusinessAction注解，
 这表明了TCCRocketMQImpl也是一个TCC的分支事务，并通过prepare、commit、rollback方法实现了TCC事务的三个场景。
 
 ### prepare 方法
+
 ```java
 @TwoPhaseBusinessAction(name = SeataMQProducerFactory.ROCKET_TCC_NAME)
 public SendResult prepare(Message message, long timeout) throws MQClientException {
@@ -130,9 +135,11 @@ public SendResult prepare(Message message, long timeout) throws MQClientExceptio
   return sendResult;
 }
 ```
+
 在 prepare 方法中，我们通过调用 producer.doSendMessageInTransaction 方法发送半事务消息，并将消息和发送结果保存到 BusinessActionContext 中。
 
 ### commit 方法
+
 ```java
 @Override
 public boolean commit(BusinessActionContext context)
@@ -147,9 +154,11 @@ public boolean commit(BusinessActionContext context)
   return true;
 }
 ```
+
 在 commit 方法中，我们通过调用 producerImpl.endTransaction 方法提交事务消息。
 
 ### rollback 方法
+
 ```java
 @Override
 public boolean rollback(BusinessActionContext context)
@@ -164,8 +173,5 @@ public boolean rollback(BusinessActionContext context)
   return true;
 }
 ```
+
 在 rollback 方法中，我们通过调用 producerImpl.endTransaction 方法回滚事务消息。
-
-
-
-

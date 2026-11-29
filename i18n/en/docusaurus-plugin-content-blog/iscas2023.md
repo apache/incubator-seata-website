@@ -8,19 +8,23 @@ keywords: [open source summer, seata, distributed transaction]
 # 6 Major Topics Now Open for Selection | Welcome to Register for Seata Open Source Summer
 
 ### Welcome everyone to register for Seata Open Source Summer 2023 topics
+
 The registration period for Open Source Summer 2023 runs from **April 29th to June 4th**, and we welcome registration for Seata 2023 topics! Here, you will have the opportunity to delve into the theory and application of distributed transactions, and collaborate with students from different backgrounds to complete practical projects. We look forward to your active participation and contribution, jointly promoting the development of the distributed transaction field.
 
 ![summer2023-1](/img/blog/summer2023-1.jpg)
 
 ### Seata Open Source Summer 2023
+
 Open Source Summer is a summer open source activity initiated and long-term supported by the Institute of Software, Chinese Academy of Sciences, as part of the "Open Source Software Supply Chain Lighting Program", aimed at encouraging students to actively participate in the development and maintenance of open source software, cultivating and discovering more outstanding developers, promoting the vigorous development of excellent open source software communities, and assisting in the construction of the open source software supply chain.
 
 Participating students will collaborate remotely online with senior mentors to participate in the development of various organizational projects in the open source community and receive bonuses, gifts, and certificates. **These gains are not only a highlight on future graduation resumes but also a brilliant starting point towards becoming top developers.** Each project is divided into two difficulty levels: basic and advanced, with corresponding project completion bonuses of RMB 8,000 and RMB 12,000 before tax, respectively.
 
 ### Introduction to the Seata Community
+
 **Seata** is an open-source distributed transaction solution, with over 23K+ stars on GitHub, dedicated to providing high-performance and easy-to-use distributed transaction services under the microservices architecture. Before being open-sourced, Seata played a role as a middleware for distributed data consistency within Alibaba, where almost every transaction needed to use Seata. After undergoing the baptism of Double 11's massive traffic, it provided strong technical support for business.
 
 ### Summary of Seata Community Open Source Summer 2023 Project Topics
+
 The Seata community recommends 6 selected project topics for the Open Source Summer 2023 organizing committee. You can visit the following link to make your selection:  
 https://summer-ospp.ac.cn/org/orgdetail/064c15df-705c-483a-8fc8-02831370db14?lang=zh  
 Please communicate promptly with the respective mentors and prepare project application materials, and register through the official channels (the following topics are not listed in any particular order):
@@ -48,6 +52,7 @@ https://summer-ospp.ac.cn/org/prodetail/230640380?list=org&navpage=org
 ...
 
 ### How to Participate in Seata Open Source Summer 2023 and Quickly Select a Project?
+
 **Welcome to communicate with each mentor through the above contact information and prepare project application materials.**
 
 During the project participation period, students can work online from anywhere in the world. The completion of Seata-related projects needs to be submitted to the Seata community repository as a PR by **September 30th**, so please prepare early.
@@ -59,6 +64,7 @@ During the project participation period, students can work online from anywhere 
 ![summer2023-4](/img/blog/summer2023-4.jpg)
 
 #### Reference Materials:
+
 **Seata Website:** https://seata.apache.org/
 
 **Seata GitHub:** https://github.com/seata

@@ -7,6 +7,7 @@ date: 2025-08-24
 ---
 
 ## 引言
+
 在互联网应用中，系统配置信息是软件运行的基石，也是上层业务逻辑赖以运行的核心。因此，项目启动生命周期的早期阶段往往就会加载配置信息，以便后续的业务流程顺利运行。
 Seata 作为一款分布式事务协调器，同样遵循这一规律。在 Seata 的配置加载流程中，可以大致分为两个阶段：
 
@@ -20,7 +21,9 @@ Seata 作为一款分布式事务协调器，同样遵循这一规律。在 Seat
 + 配置的**动态更新机制**。
 
 ## 一、加载步骤
+
 ### 1.1 加载入口
+
 在Seata中，无论是 `TC` 端还是`Client`端，都依赖了`autoconfigure-core`模块，该模块中定义了一个核心类 `SeataPropertiesLoader`，它实现了 `ApplicationContextInitializer<ConfigurableApplicationContext>` 接口。
 
 实现这个接口的类会在 **Spring 加载 Bean 定义之前**执行，非常适合在此阶段对 `Environment` 进行调整、注册额外的 `PropertySource` 或修改配置。
@@ -81,6 +84,7 @@ public class SeataPropertiesLoader implements ApplicationContextInitializer<Conf
 + 同时设置一些全局系统属性（`sessionMode`、`lockMode`）。
 
 ### 1.2 `ConfigurationFactory` 初始化逻辑
+
 `ConfigurationFactory` 是 Seata 配置加载的核心工厂类，它的静态代码块定义了三大步骤：
 
 ```java
@@ -94,6 +98,7 @@ static {
 这三个方法互相关联，串起了 Seata 配置加载的完整流程,接下来让我们逐一对其进行分析
 
 #### 1.2.1 `initOriginConfiguration()`
+>
 > 这段代码是 **Seata 配置系统初始化的关键逻辑**，主要负责找到并加载 `registry.conf`（或者带环境后缀的 `registry-{env}.conf`）配置文件，并用它构造一个 `FileConfiguration` 实例。
 >
 
@@ -165,6 +170,7 @@ public FileConfiguration(String name, boolean allowDynamicRefresh) {
 `ORIGIN_FILE_INSTANCE_REGISTRY` 是 Seata 启动时的“原始配置中心”，保存了最初加载的配置数据。
 
 #### 1.2.2 `load()`
+
 在原始配置基础上，`load()` 会通过 SPI 机制增强配置获取能力，支持更多兜底逻辑：
 
 ```java
@@ -202,8 +208,6 @@ private static void load() {
 load Configuration from :FileConfiguration$$EnhancerByCGLIB$$6e15d955
 
 ```
-
-
 
 接下来我们再细看ExtConfigurationProvider的provide方法：
 
@@ -277,6 +281,7 @@ public static volatile FileConfiguration ORIGIN_FILE_INSTANCE_REGISTRY;
 `CURRENT_FILE_INSTANCE` 成为后续统一的配置入口。
 
 #### 1.2.3 `maybeNeedOriginFileInstance()`
+
 该方法根据配置类型动态初始化 `file.conf` 配置
 
 ```java
@@ -298,8 +303,6 @@ private static void maybeNeedOriginFileInstance() {
 
 这是一个按需初始化逻辑，只有当配置类型是 `file` 时，才会加载 `file.conf` 作为额外配置，在这一步中其实是懒加载或按需，然后再决定是否初始化file.conf的逻辑。（file.conf文件多用于指定file模式为配置中心时的一些基本配置属性，这一点在seata内部的集成测试中大量使用）
 
-
-
 我们简单来看下getConfigType的逻辑，此时已经使用的CURRENT_FILE_INSTANCE对象来处理的了，那么对于config.type的获取就会走上一步中代理的逻辑。config.type是需要我们自己在本地配置文件进行指定的，用于决定对接的配置中心的类型。
 
 ```java
@@ -315,6 +318,7 @@ private static String getConfigType() {
 ```
 
 ## 二、最后
+
 通过本文的分析，我们梳理了 **Seata 配置加载的第一个阶段——本地配置加载流程**：
 
 + 以 `SeataPropertiesLoader` 为入口，在 Spring Bean 初始化前介入，动态注入配置；
@@ -333,8 +337,3 @@ private static String getConfigType() {
 + 如何优雅实现配置变更的实时生效。
 
 敬请期待下一篇：**「Seata 配置中心加载与动态刷新机制详解」**。
-
-
-
-
-

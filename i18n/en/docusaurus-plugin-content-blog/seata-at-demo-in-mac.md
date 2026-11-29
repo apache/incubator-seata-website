@@ -18,7 +18,7 @@ Recently, because of work needs, research and study Seata distributed transactio
 
 First look at the seata project cloc code statistics (as of 2020-07-20)
 
-! [cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/cloc-seata.png?raw=true)
+![cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/cloc-seata.png?raw=true)
 
 The number of Java code lines is about 97K
 
@@ -26,7 +26,7 @@ The number of Java code lines is about 97K
 
 Unit test coverage 50%
 
-! [cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/coverage.png?raw=true)
+![cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/coverage.png?raw=true)
 
 ### Demo code
 
@@ -50,7 +50,7 @@ The AT pattern Demo example gives a typical distributed transaction scenario:
 
 Here is the scenario for distributed transactions.
 
-! [Design diagram](/img/architecture.png)
+![Design diagram](/img/architecture.png)
 
 ## Solution
 
@@ -131,7 +131,7 @@ $ tree -C -I 'target' .
 
 ### Timing diagram
 
-! [cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/timing-diagram.png?raw=true)
+![cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/timing-diagram.png?raw=true)
 
 Ok, get going, Make It Happen!
 
@@ -157,7 +157,6 @@ mysql> show tables;
 ```
 
 After execution, there should be 4 tables in the database
-
 
 Modify the seata-samples/dubbo/src/main/resources/jdbc.properties file
 
@@ -230,6 +229,7 @@ Observe the startup log for error messages, if everything is fine and you see th
 3. Start the Account, Order and Storage services before Business can invoke them, the corresponding startup classes are:
 
 The corresponding startup classes are:
+
 ```java
 io.seata.samples.dubbo.starter.DubboStorageServiceStarter
 io.seata.samples.dubbo.starter.DubboOrderServiceStarter
@@ -242,7 +242,7 @@ After each service is started, you see this message indicating that the service 
 Application is keep running ...
 ```
 
-! [cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/service-boot.png?raw=true)
+![cloc-seata](https://github.com/iportman/p/blob/master/blog/seata-at-demo-in-mac/service-boot.png?raw=true)
 
 After successful startup, the account_tbl, storage_tbl tables will have two initialised data, the account balance and the product inventory respectively
 

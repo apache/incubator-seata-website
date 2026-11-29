@@ -16,9 +16,11 @@ The video and PPT are at the end of this article.
 ![3 Distributed Transaction Seata Three Modes Explained-Eiyuan.jpg](/img/saga/sofameetup3_img/1.jpeg)
 
 <a name="Ad95d"></a>
+
 ## I. Background of the emergence of distributed transactions
 
 <a name="Q2ayF"></a>
+
 ### 1.1 Distributed Architecture Evolution - Horizontal Splitting of Database
 
 AntGold's business database was initially a single database with a single table, but with the rapid development of the business data scale, the data volume is getting bigger and bigger, and the single database with a single table is gradually becoming a bottleneck. So we split the database horizontally, splitting the original single database and single table into database slices.
@@ -27,8 +29,8 @@ As shown in the figure below, after splitting the database and table, the origin
 
 ![image.png](/img/saga/sofameetup3_img/2.png)
 
-
 <a name="WBQbC"></a>
+
 ### 1.2 Distributed Architecture Evolution - Business Service Splitting
 
 In the early stage of business development, the single business system architecture of "one piece of cake" can meet the basic business needs. However, with the rapid development of the business, the system's access and business complexity are growing rapidly, single-system architecture has gradually become the bottleneck of business development, to solve the problem of high coupling and scalability of the business system demand is becoming stronger and stronger.
@@ -39,11 +41,12 @@ As shown in the figure below, Ant Financial Services splits the single business 
 
 After the business system is split according to services, a complete business often needs to call multiple services, how to ensure data consistency between multiple services becomes a difficult problem.
 
-
 <a name="3oIxE"></a>
+
 ## II. Theoretical foundation of distributed transaction
 
 <a name="akRiW"></a>
+
 ### 2.1 Two-stage commit protocols
 
 ![16_16_18__08_13_2019.jpg](/img/saga/sofameetup3_img/4.jpeg)
@@ -51,6 +54,7 @@ After the business system is split according to services, a complete business of
 Two phase commit protocol: transaction manager coordinates resource manager in two phases, the first phase prepares resources, that is, reserve the resources needed for the transaction, if every resource manager resource reservation succeeds, the second phase resource commit is performed, otherwise the coordinated resource manager rolls back the resources.
 
 <a name="8tfKI"></a>
+
 ### 2.2 TCC
 
 ![16_16_51__08_13_2019.jpg](/img/saga/sofameetup3_img/5.jpeg)
@@ -58,6 +62,7 @@ Two phase commit protocol: transaction manager coordinates resource manager in t
 TCC (Try-Confirm-Cancel) is actually a two-phase commit protocol for servitisation, business developers need to implement these three service interfaces, the first phase of the service is choreographed by the business code to call the Try interface for resource reservation, the Try interface for all participants is successful, the transaction manager will commit the transaction and call the Confirm interface for each participant The transaction manager will commit the transaction and call the Confirm interface of each participant to actually commit the business operation, otherwise the Cancel interface of each participant will be called to rollback the transaction.
 
 <a name="IXxpF"></a>
+
 ### 2.3 Saga
 
 ![3 Distributed Transactions Seata Three Patterns Explained - Yi Yuan-9.jpg](/img/saga/sofameetup3_img/6.jpeg)
@@ -70,9 +75,11 @@ Saga theory is from the paper Sagas published by Hector & Kenneth in 1987.<br />
 <br />Saga Positive Service and Compensation Service also need to be implemented by business developers.
 
 <a name="fZPaN"></a>
+
 ## III. Seata and its three patterns explained in detail
 
 <a name="IgVM7"></a>
+
 ### 3.1 Distributed transaction Seata introduction
 
 Seata (Simple Extensible Autonomous Transaction Architecture) is a distributed transaction solution jointly open-sourced by Ant Financial Services and Alibaba in January 2019.Seata has been open-sourced for about half a year, and currently has more than 11,000 stars. Seata has been open source for about half a year, and now has more than 11,000 stars and a very active community. We warmly welcome you to participate in the Seata community construction, together will Seata become the open source distributed transaction benchmark product.
@@ -81,6 +88,7 @@ Seata: [https://](https://github.com/apache/incubator-seata)[github.com/apache/i
 <br />![image.png](/img/saga/sofameetup3_img/7.png)
 
 <a name="zyy0l"></a>
+
 ### 3.2 Distributed Transactions Seata Product Module
 
 As shown in the figure below, there are three major modules in Seata, namely TM, RM and TC. TM and RM are integrated with the business system as clients of Seata, and TC is deployed independently as the server of Seata.
@@ -96,6 +104,7 @@ The execution flow of a distributed transaction in Seata:
 - TC notifies all RMs to commit/rollback resources, transaction phase 2 ends;
 
 <a name="1QKqI"></a>
+
 ### 3.3 Distributed Transactions Seata Solution
 
 Seata has four distributed transaction solutions, AT mode, TCC mode, Saga mode and XA mode.
@@ -103,6 +112,7 @@ Seata has four distributed transaction solutions, AT mode, TCC mode, Saga mode a
 ![15_49_23__08_13_2019.jpg](/img/saga/sofameetup3_img/9.jpeg)<br />
 
 <a name="784n4"></a>
+
 #### 2.3.1 AT Mode
 
 In January, Seata open sourced AT Mode, a non-intrusive distributed transaction solution. In AT mode, users only need to focus on their own "business SQL", the user's "business SQL" as a phase, Seata framework will automatically generate the transaction of the two-phase commit and rollback operations.
@@ -110,6 +120,7 @@ In January, Seata open sourced AT Mode, a non-intrusive distributed transaction 
 ![image.png](/img/saga/sofameetup3_img/10.png)<br />
 
 <a name="Acfeo"></a>
+
 ##### How the AT model is non-intrusive to business :
 
 - Phase I:
@@ -133,6 +144,7 @@ If the second phase is a rollback, Seata needs to rollback the "business SQL" th
 AT mode one phase, two phase commit and rollback are automatically generated by Seata framework, user only need to write "business SQL", then can easily access distributed transaction, AT mode is a kind of distributed transaction solution without any intrusion to business.
 
 <a name="FnD1S"></a>
+
 #### 2.3.2 TCC Mode
 
 In March 2019, Seata open-sourced the TCC pattern, which is contributed by Ant Gold. the TCC pattern requires users to implement Try, Confirm and Cancel operations according to their business scenarios; the transaction initiator executes the Try method in the first stage, the Confirm method in the second-stage commit, and the Cancel method in the second-stage rollback.
@@ -178,6 +190,7 @@ The implication of the suspension is that the Cancel is executed before the Try 
 Idempotence means that for the same system, using the same conditions, a single request and repeated multiple requests have the same impact on system resources. Because network jitter or congestion may timeout, transaction manager will retry operation on resources, so it is very likely that a business operation will be called repeatedly, in order not to occupy resources many times because of repeated calls, it is necessary to control idempotency when designing the service, usually we can use the transaction xid or the business primary key to judge the weight to control.
 
 <a name="dsMch"></a>
+
 #### 2.3.3 Saga Patterns
 
 Saga mode is Seata's upcoming open source solution for long transactions, which will be mainly contributed by Ant Gold. In Saga mode, there are multiple participants within a distributed transaction, and each participant is an offsetting compensation service that requires users to implement its forward and reverse rollback operations according to business scenarios.
@@ -185,7 +198,6 @@ Saga mode is Seata's upcoming open source solution for long transactions, which 
 During the execution of a distributed transaction, the forward operations of each participant are executed sequentially, and if all forward operations are executed successfully, the distributed transaction commits. If any of the forward operations fails, the distributed transaction will go back and execute the reverse rollback operations of the previous participants to roll back the committed participants and bring the distributed transaction back to the initial state.
 
 ![image 8.png](/img/saga/sofameetup3_img/20.png)
-
 
 Saga Pattern Distributed transactions are usually event-driven and executed asynchronously between the various participants, Saga Pattern is a long transaction solution.
 
@@ -248,6 +260,7 @@ The following table compares the advantages and disadvantages of the two Saga im
 The biggest advantage of the state machine engine is that it can be executed asynchronously through an event-driven approach to improve system throughput, service scheduling requirements can be achieved, and in the absence of isolation in the Saga model, there can be an additional "retry forward" strategy to recover from things. The biggest advantage of annotations and interceptors is that they are easy to develop and low cost to learn.
 
 <a name="Gpkrf"></a>
+
 ## Summary
 
 This article first reviewed the background and theoretical basis of distributed transactions, and then focused on the principles of Seata distributed transactions and three patterns (AT, TCC, Saga) of distributed transaction implementation.

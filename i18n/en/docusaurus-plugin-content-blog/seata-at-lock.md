@@ -39,7 +39,6 @@ In AT mode, Seata uses the internal data source proxy DataSourceProxy, and the i
 
 The execution process is in the StatementProxy class. During execution, if the executed SQL is `select for update`, the SelectForUpdateExecutor class is used. If the executed method is annotated with `@GlobalTransactional` or `@GlobalLock`, it checks if there is a global lock. If a global lock exists, it rolls back the local transaction and continuously competes to obtain local and global locks through a while loop.
 
-
 io.seata.rm.datasource.exec.SelectForUpdateExecutor#doExecute
 
 ```java
@@ -166,7 +165,6 @@ Similar to the effect of `@GlobalTransactional` annotation, but without the need
 If a `select for update` statement is added, it checks the existence of the global lock before the update operation. Business Two can only execute the updateA operation after the global lock is released.
 
 If only `@Transactional` is used, there is a possibility of dirty writes. The fundamental reason is that without the GlobalLock annotation, the global lock is not checked, which may lead to another global transaction finding that a branch transaction has been modified when rolling back. Therefore, adding `select for update` also has a benefit, which is that it allows for retries.
-
 
 # How to Prevent Dirty Reads
 

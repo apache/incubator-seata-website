@@ -1443,4 +1443,3 @@ Display rollback success, transaction id is also consistent, this is our distrib
 seata's integration is still relatively simple and easy to start, a little more attentive you must write better than me!
 
 Welcome to read more seata, dubbo and other source code, can solve the business encountered a lot of pit oh!
-

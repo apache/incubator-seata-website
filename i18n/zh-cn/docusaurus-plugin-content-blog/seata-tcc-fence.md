@@ -25,13 +25,11 @@ try 阶段首先进行预留资源，然后在 commit 阶段扣除资源。如�
 
 ![fence-try-commit](/img/blog/fence-try-commit.png)
 
-
 ### 1.2 try-cancel
 
 try 阶段首先进行预留资源，预留资源时扣减库存失败导致全局事务回滚，在 cancel 阶段释放资源。如下图：
 
 ![fence-try-cancel](/img/blog/fence-try-cancel.png)
-
 
 ## 2 TCC 优势
 
@@ -61,7 +59,6 @@ TM 开启全局事务时，RM 需要向 TC 发送注册消息，TC 保存分支�
 
 ![fence-same-db](/img/blog/fence-same-db.png)
 
-
 TC 保存全局事务的状态。TM 开启全局事务时，RM 不再需要向 TC 发送注册消息，而是把分支事务状态保存在了本地。TM 向 TC 发送提交或回滚消息后，RM 异步线程首先查出本地保存的未提交分支事务，然后向 TC 发送消息获取（本地分支事务）所在的全局事务状态，以决定是提交还是回滚本地事务。
 
 这样优化后，RPC 次数减少了 50%，性能大幅提升。
@@ -69,6 +66,7 @@ TC 保存全局事务的状态。TM 开启全局事务时，RM 不再需要向 T
 ## 3 RM 代码示例
 
 以库存服务为例，RM 库存服务接口代码如下：
+
 ```Java
 @LocalTCC
 public interface StorageService {
@@ -106,6 +104,7 @@ public interface StorageService {
 TCC 模式中存在的三大问题是幂等、悬挂和空回滚。在 Seata1.5.1 版本中，增加了一张事务控制表，表名是 tcc_fence_log 来解决这个问题。而在上一节 @TwoPhaseBusinessAction 注解中提到的属性 useTCCFence 就是来指定是否开启这个机制，这个属性值默认是 false。
 
 tcc_fence_log 建表语句如下（MySQL 语法）：
+
 ```SQL
 CREATE TABLE IF NOT EXISTS `tcc_fence_log`
 (
@@ -127,6 +126,7 @@ DEFAULT CHARSET = utf8mb4;
 在 commit/cancel 阶段，因为 TC 没有收到分支事务的响应，需要进行重试，这就要分支事务支持幂等。
 
 我们看一下新版本是怎么解决的。下面的代码在 TCCResourceManager 类：
+
 ```Java
 @Override
 public BranchStatus branchCommit(BranchType branchType, String xid, long branchId, String resourceId,
@@ -161,9 +161,11 @@ public BranchStatus branchCommit(BranchType branchType, String xid, long branchI
 	}
 }
 ```
+
 上面的代码可以看到，执行分支事务提交方法时，首先判断 useTCCFence 属性是否为 true，如果为 true，则走 TCCFenceHandler 类中的 commitFence 逻辑，否则走普通提交逻辑。
 
 TCCFenceHandler 类中的 commitFence 方法调用了 TCCFenceHandler 类的 commitFence 方法，代码如下：
+
 ```Java
 public static boolean commitFence(Method commitMethod, Object targetTCCBean,
 								  String xid, Long branchId, Object[] args) {
@@ -204,8 +206,8 @@ Rollback 的逻辑跟 commit 类似，逻辑在类 TCCFenceHandler 的 rollbackF
 
 ![fence-empty-rollback](/img/blog/fence-empty-rollback.png)
 
-
 Seata 的解决方案是在 try 阶段 往 tcc_fence_log  表插入一条记录，status 字段值是 STATUS_TRIED，在 Rollback 阶段判断记录是否存在，如果不存在，则不执行回滚操作。代码如下：
+
 ```Java
 //TCCFenceHandler 类
 public static Object prepareFence(String xid, Long branchId, String actionName, Callback<Object> targetCallback) {
@@ -228,7 +230,9 @@ public static Object prepareFence(String xid, Long branchId, String actionName, 
 	});
 }
 ```
+
 在 Rollback 阶段的处理逻辑如下:
+
 ```Java
 //TCCFenceHandler 类
 public static boolean rollbackFence(Method rollbackMethod, Object targetTCCBean,
@@ -263,21 +267,22 @@ public static boolean rollbackFence(Method rollbackMethod, Object targetTCCBean,
 ```
 
 updateStatusAndInvokeTargetMethod 方法执行的 sql 如下：
+
 ```sql
 update tcc_fence_log set status = ?, gmt_modified = ?
     where xid = ? and  branch_id = ? and status = ? ;
 ```
+
 可见就是把 tcc_fence_log 表记录的  status  字段值从 STATUS_TRIED 改为 STATUS_ROLLBACKED，如果更新成功，就执行回滚逻辑。
 
 ### 4.3 悬挂
 
 悬挂是指因为网络问题，RM 开始没有收到 try 指令，但是执行了 Rollback 后 RM 又收到了 try 指令并且预留资源成功，这时全局事务已经结束，最终导致预留的资源不能释放。如下图：
 
-
 ![fence-suspend](/img/blog/fence-suspend.png)
 
-
 Seata 解决这个问题的方法是执行 Rollback 方法时先判断 tcc_fence_log 是否存在当前 xid 的记录，如果没有则向 tcc_fence_log 表插入一条记录，状态是 STATUS_SUSPENDED，并且不再执行回滚操作。代码如下：
+
 ```Java
 public static boolean rollbackFence(Method rollbackMethod, Object targetTCCBean,
 									String xid, Long branchId, Object[] args, String actionName) {
@@ -303,6 +308,7 @@ public static boolean rollbackFence(Method rollbackMethod, Object targetTCCBean,
 ```
 
 而后面执行 try 阶段方法时首先会向 tcc_fence_log 表插入一条当前 xid 的记录，这样就造成了主键冲突。代码如下：
+
 ```Java
 //TCCFenceHandler 类
 public static Object prepareFence(String xid, Long branchId, String actionName, Callback<Object> targetCallback) {
@@ -332,5 +338,3 @@ public static Object prepareFence(String xid, Long branchId, String actionName, 
 TCC 模式是分布式事务中非常重要的事务模式，但是幂等、悬挂和空回滚一直是 TCC 模式需要考虑的问题，Seata 框架在 1.5.1 版本完美解决了这些问题。
 
 对 tcc_fence_log 表的操作也需要考虑事务的控制，Seata 使用了代理数据源，使 tcc_fence_log 表操作和 RM 业务操作在同一个本地事务中执行，这样就能保证本地操作和对 tcc_fence_log 的操作同时成功或失败。
-
-

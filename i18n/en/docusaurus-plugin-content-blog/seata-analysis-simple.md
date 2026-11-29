@@ -22,9 +22,9 @@ The code discussed in this blog post is from the 0.1.2-SNAPSHOT version of Fesca
 
 The above image is an official schematic of the TXC model created by Fescar. The quality of visuals produced by large companies is indeed impressive. From the schematic, we can see the overall implementation of TXC. TXC is implemented through three components, as depicted in the three dark yellow sections in the image, with the following roles:
 
-1.  TM: Global Transaction Manager, which starts the Fescar distributed transaction on the server side and sends the global transaction to the TC (Transaction Coordinator) for management.
-2.  TC: Transaction Coordinator, which controls the global transaction's commit or rollback. This component requires independent deployment and maintenance, currently only supporting a single-machine version. Future iterations plan to include a clustered version.
-3.  RM: Resource Manager, mainly responsible for reporting branch transactions and managing local transactions.
+1. TM: Global Transaction Manager, which starts the Fescar distributed transaction on the server side and sends the global transaction to the TC (Transaction Coordinator) for management.
+2. TC: Transaction Coordinator, which controls the global transaction's commit or rollback. This component requires independent deployment and maintenance, currently only supporting a single-machine version. Future iterations plan to include a clustered version.
+3. RM: Resource Manager, mainly responsible for reporting branch transactions and managing local transactions.
 
 A brief description of its implementation process: The initiating service starts a global transaction and registers it with the TC. When calling a cooperating service, the branch transaction of the cooperating service completes the first phase of transaction commit or rollback and generates an undo_log for transaction rollback, then registers the current cooperating service with the TC and reports its transaction status, merging it into the global transaction of the same business. If no issues arise, it proceeds to the next cooperating service call. If any branch transaction of the cooperating service rolls back, it will notify the TC, which then notifies all branch transactions of the global transaction that have completed the first phase to roll back. If all branch transactions proceed normally, it will notify the TC when returning to the global transaction initiator, and the TC will notify all branches of the global transaction to delete the rollback logs. To solve write isolation and degree isolation issues during this process, global locks managed by the TC will be involved.
 
@@ -36,15 +36,15 @@ After pulling the project and opening it with an IDE, the directory structure is
 
 ![](/img/blog/a88cf147f489f913886ef1785d94183bf09.jpg)
 
--   common: Common components, providing commonly used utility classes, static variables, extension mechanism class loaders, and defining global exceptions, etc.
--   config: Configuration loading and parsing module, providing basic interfaces for configuration. Currently, only file configuration is implemented, with plans for implementations of configuration centers like Nacos.
--   core: The core module mainly encapsulating RPC-related content for communication between TM, RM, and TC.
--   dubbo: The Dubbo module mainly adapts the Dubbo communication framework, using Dubbo's filter mechanism to pass global transaction information to branches.
--   examples: A simple example module that we will explore to understand the implementation.
--   rm-datasource: The resource management module, a core module that proxies some JDBC classes to parse SQL, generate rollback logs, and coordinate local transactions. Personally, I think naming this module "core" would be more appropriate.
--   server: The TC component, mainly coordinating and managing global transactions, responsible for committing or rolling back global transactions, and maintaining global locks.
--   spring: The module integrated with Spring, mainly consisting of AOP logic, serving as the entry point for the entire distributed transaction, and the breakthrough point for studying Fescar.
--   tm: The global transaction management module, managing the boundaries of global transactions, and controlling the initiation and rollback points of global transactions.
+- common: Common components, providing commonly used utility classes, static variables, extension mechanism class loaders, and defining global exceptions, etc.
+- config: Configuration loading and parsing module, providing basic interfaces for configuration. Currently, only file configuration is implemented, with plans for implementations of configuration centers like Nacos.
+- core: The core module mainly encapsulating RPC-related content for communication between TM, RM, and TC.
+- dubbo: The Dubbo module mainly adapts the Dubbo communication framework, using Dubbo's filter mechanism to pass global transaction information to branches.
+- examples: A simple example module that we will explore to understand the implementation.
+- rm-datasource: The resource management module, a core module that proxies some JDBC classes to parse SQL, generate rollback logs, and coordinate local transactions. Personally, I think naming this module "core" would be more appropriate.
+- server: The TC component, mainly coordinating and managing global transactions, responsible for committing or rolling back global transactions, and maintaining global locks.
+- spring: The module integrated with Spring, mainly consisting of AOP logic, serving as the entry point for the entire distributed transaction, and the breakthrough point for studying Fescar.
+- tm: The global transaction management module, managing the boundaries of global transactions, and controlling the initiation and rollback points of global transactions.
 
 # Viewing the Effects through the [examples] Module
 
@@ -88,6 +88,7 @@ This instance scans all instances when the project starts. The specific implemen
 ## [TM] Module Starts Global Transactions
 
 The opening, committing, and rolling back of global transactions are encapsulated in the TransactionalTemplate. The code is as follows:
+
 ```java
 
 public Object execute(TransactionalExecutor business) throws TransactionalExecutor.ExecutionException {
@@ -188,7 +189,6 @@ public class TransactionPropagationFilter implements Filter {
 }
 ```
 
-
 When rpcXid is not null, it is added to the ContextCore of RootContext. Let's delve into this a bit. ContextCore is an extensible interface, and the default implementation is ThreadLocalContextCore, which maintains the current xid based on ThreadLocal. Fescar provides an extensible mechanism implemented in the [common] module. Through a custom class loader, EnhancedServiceLoader, it loads the service classes that need to be extended. By adding the @LoadLevel annotation with a high order attribute to the extension class, the purpose of extension implementation can be achieved.
 
 ## Intervention of Local Resource Management in the [RM] Module
@@ -230,6 +230,7 @@ During this process, the undo_log for rollback operation is generated by analyzi
 ![](/img/blog/fd5c423815d3b84bdbc70d7efeb9cd16757.jpg)
 
 The rollback_info column contains the detailed information of the undo_log, which is of type longblob. The structure is as follows:
+
 ```json
 {
     "branchId":3958194,
@@ -296,6 +297,7 @@ update storage_tbl set count = 100 where id = 10;
 ### SelectForUpdateExecutor:
 
 In Fescar's AT mode, the default isolation level above the local transaction is read uncommitted. However, through the SelectForUpdateExecutor, it can support the read committed isolation level. The code is as follows:
+
 ```java
 @Override
 public Object doExecute(Object... args) throws Throwable {
@@ -392,6 +394,7 @@ By operating on the selectPKRows table records, lockKeys are obtained, and then 
 ## Registration and Reporting of Branch Transactions
 
 Before the local transaction is committed, Fescar registers and reports information related to the branch transaction. This can be seen in the commit part of the ConnectionProxy class code:
+
 ```java
 @Override
 public void commit() throws SQLException {
@@ -524,4 +527,3 @@ If you've made it this far, thank you very much for patiently taking the time to
 ### About the Author:
 
 Chen Kailing joined Kaijing Technology in May 2016. Formerly a senior developer and project manager, currently the head of the Architecture & Operations Department of Kaijing Technology's R&D Center. PMP project management certification, Alibaba Cloud MVP. Enthusiastic about open source, having open-sourced several popular projects. Passionate about sharing technical insights, and author of the independent blog KL Blog ([http://www.kailing.pub](http://www.kailing.pub/)).
-

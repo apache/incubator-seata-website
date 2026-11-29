@@ -22,21 +22,21 @@ We then go on the basis of the previous article to configure nacos to do configu
 
 1. First of all, go to the nacos github to download [the latest version](https://github.com/alibaba/nacos/releases/tag/1.1.4)
 
-! [](/img/blog/20191202203649.png)
+![](/img/blog/20191202203649.png)
 
 2. after the download, very simple, unzip to the bin directory to start on it, see as shown in the picture on it:
 
-! [](/img/blog/20191202203943.png)
+![](/img/blog/20191202203943.png)
 
 3. start finished visit:http://127.0.0.1:8848/nacos/#/login
 
-! [](/img/blog/20191202204101.png)
+![](/img/blog/20191202204101.png)
 
 Did you see this interface? Enter nacos (account password is the same), go in and take a look.
 
 At this time you can find that there is no service registration
 
-! [20191202204147](/img/blog/20191202204147.png)
+![20191202204147](/img/blog/20191202204147.png)
 
 Don't worry, let's get the seata service connected.
 
@@ -48,13 +48,13 @@ See this folder? [](/img/blog/20191202204259.png)
 
 That's it, edit it: !
 
-! [20191202204353](/img/blog/20191202204353.png)
+![20191202204353](/img/blog/20191202204353.png)
 
-! [20191202204437](/img/blog/20191202204437.png)
+![20191202204437](/img/blog/20191202204437.png)
 
 2. Then remember to save it! Next we open the registry.conf file to edit it:
 
-```
+```text
 registry {
   # file 、nacos 、eureka、redis、zk、consul、etcd3、sofa
   type = "nacos"
@@ -133,11 +133,11 @@ config {
 
  After all the editing, we run nacos-config.sh, and the content of our configured nacos-config.txt is sent to nacos as shown in the figure:
 
- ! [20191202205743](/img/blog/20191202205743.png)
+ ![20191202205743](/img/blog/20191202205743.png)
 
  The appearance of the above similar code is an indication of success, then we log in to the nacos configuration centre to view the configuration list, the appearance of the list as shown in the figure shows that the configuration is successful:
 
- ! [20191202205912](/img/blog/20191202205912.png)
+ ![20191202205912](/img/blog/20191202205912.png)
 
  see it, your configuration has all been committed, if then git tool run sh does not work, try to edit the sh file, try to change the operation to the following
 
@@ -179,7 +179,7 @@ fi
 
  3. At present, our preparations are all complete, we go to seata-service/bin to run the seata service it, as shown in the figure on the success!
 
- ! [20191202210112](/img/blog/20191202210112.png)
+ ![20191202210112](/img/blog/20191202210112.png)
 
  # Debugging
 
@@ -402,7 +402,7 @@ mybatis-plus:
 
 4. Next, we run provideApplication
 
-! [20191202212000](/img/blog/20191202212000.png)
+![20191202212000](/img/blog/20191202212000.png)
 
 The startup is successful, and we look at the seata logs: !
 
@@ -412,15 +412,15 @@ Success, this time we are the same, to modify the contents of the test-client, f
 
 Then we can run clientApplication: !
 
-! [20191202212114](/img/blog/20191202212114.png)
+![20191202212114](/img/blog/20191202212114.png)
 
 5. Confirm that the service has been published and test that the transaction is running correctly
 
-! [20191202212203](/img/blog/20191202212203.png)
+![20191202212203](/img/blog/20191202212203.png)
 
 The service is successfully published and consumed. Now let's go back to swagger and test the rollback to see if everything is ok, visit http://127.0.0.1:28888/swagger-ui.html
 
-! [20191202212240](/img/blog/20191202212240.png)
+![20191202212240](/img/blog/20191202212240.png)
 
 Congratulations, see this must be as successful as me!
 

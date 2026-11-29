@@ -16,6 +16,7 @@ High performance is self-explanatory, and global uniqueness is crucial to preven
 In the older version of Seata (prior to 1.4), the implementation of this generator was based on the standard version of the Snowflake algorithm. The standard Snowflake algorithm has been well-documented online, so we won't delve into it here. If you're unfamiliar with it, consider referring to existing resources before continuing with this article.
 
 Here, we discuss some drawbacks of the standard Snowflake algorithm:
+
 1. **Clock Sensitivity:** Since ID generation is always tied to the current operating system's timestamp (leveraging the monotonicity of time), a clock rollback may result in repeated IDs. Seata's strategy to handle this is by recording the last timestamp and rejecting service if the current timestamp is less than the recorded value (indicating a clock rollback). The service waits until the timestamp catches up with the recorded value. However, this means the TC will be in an unavailable state during this period.
 
 2. **Burst Performance Limit:** The standard Snowflake algorithm claims a high QPS, approximately 4 million/s. However, strictly speaking, this is a bit misleading. The timestamp unit of the algorithm is milliseconds, and the bit length allocated to the sequence number is 12, allowing for 4096 sequence spaces per millisecond. So, a more accurate description would be 4096/ms. The distinction between 4 million/s and 4096/ms lies in the fact that the former doesn't require every millisecond's concurrency to be below 4096. Seata also adheres to this limitation. If the sequence space for the current timestamp is exhausted, it will spin-wait for the next timestamp.
@@ -30,7 +31,7 @@ Modified Bit Allocation Strategy (swapping timestamp and node ID):
 
 This arrangement allows the timestamp and sequence number to be contiguous in memory, making it easy to use an `AtomicLong` to simultaneously store them.
 
-```
+```text
 /**
  * timestamp and sequence mix in one Long
  * highest 11 bit: not used
@@ -39,8 +40,10 @@ This arrangement allows the timestamp and sequence number to be contiguous in me
  */
 private AtomicLong timestampAndSequence;
 ```
+
 The highest 11 bits can be determined during initialization and remain unchanged thereafter:
-```
+
+```text
 /**
  * business meaning: machine ID (0 ~ 1023)
  * actual layout in memory:
@@ -50,8 +53,10 @@ The highest 11 bits can be determined during initialization and remain unchanged
  */
 private long workerId;
 ```
+
 Producing an ID is then straightforward：
-```
+
+```text
 public long nextId() {
    // Obtain the incremented timestamp and sequence number
    long next = timestampAndSequence.incrementAndGet();
@@ -71,6 +76,7 @@ At this point, we can observe the following:
 3. Will continuous "advance consumption" cause the generator's timestamps to be significantly ahead of the system timestamps, resulting in ID duplicates upon restart? In theory, yes, but practically almost impossible. To achieve this effect, it would mean that the generator's QPS received must be consistently stable at over 400w/s~ To be honest, even TC can't handle such high traffic, so, the bottleneck is definitely not in the generator.
 
 In addition, we also adjusted the strategy for generating node IDs. In the original version, when the user did not manually specify a node ID, it would take the low 10 bits of the local IPv4 address as the node ID. In practical production, it was found that there were occasional occurrences of duplicate node IDs (mostly users deploying with k8s). For example, the following IPs would result in duplicates:
+
 - 192.168.4.10
 - 192.168.8.10
 
@@ -80,4 +86,3 @@ The above is a brief analysis of Seata's distributed UUID generator. If you find
 `io.seata.common.util.IdWorker`
 
 Of course, if you have better ideas, you are also welcome to discuss them with the Seata community.
-

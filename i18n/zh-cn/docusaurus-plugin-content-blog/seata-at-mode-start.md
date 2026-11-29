@@ -11,8 +11,6 @@ date: 2019/11/27
 
 从上一篇文章「[分布式事务中间件Seata的设计原理](https://mp.weixin.qq.com/s/Pypkm5C9aLPJHYwcM6tAtA)」讲了下 Seata AT 模式的一些设计原理，从中也知道了 AT 模式的三个角色（RM、TM、TC），接下来我会更新 Seata 源码分析系列文章。今天就来分析 Seata AT 模式在启动的时候都做了哪些操作。
 
-
-
 # 客户端启动逻辑
 
 TM 是负责整个全局事务的管理器，因此一个全局事务是由 TM 开启的，TM 有个全局管理类 GlobalTransaction，结构如下：
@@ -220,7 +218,6 @@ protected Object wrapIfNecessary(Object bean, String beanName, Object cacheKey) 
 }
 ```
 
-
 GlobalTransactionScanner 继承了 AbstractAutoProxyCreator，用于对 Spring AOP 支持，从代码中可看出，用GlobalTransactionalInterceptor 代替了被 GlobalTransactional 和 GlobalLock 注解的方法。
 
 GlobalTransactionalInterceptor 实现了 MethodInterceptor：
@@ -316,8 +313,6 @@ public Object execute(TransactionalExecutor business) throws Throwable {
 ```
 
 以上是不是有一种似曾相识的感觉？没错，以上就是我们使用 API 时经常写的冗余代码，现在 Spring 通过代理模式，把这些冗余代码都封装带模版里面了，它将那些冗余代码统统封装起来统一流程处理，并不需要你显示写出来了，有兴趣的也可以去看看 Mybatis-spring 的源码，也是写得非常精彩。
-
-
 
 # 服务端处理逻辑
 
@@ -450,11 +445,6 @@ TM client 的注册大体类似，把本次注册的信息放入对应的缓存�
 
 以上源码分析基于 0.9.0 版本。
 
-
 # 作者简介
 
 张乘辉，目前就职于中通科技信息中心技术平台部，担任 Java 工程师，主要负责中通消息平台与全链路压测项目的研发，热爱分享技术，微信公众号「后端进阶」作者，技术博客（[https://objcoding.com/](https://objcoding.com/)）博主，Seata Contributor，GitHub ID：objcoding。
-
-
-
-

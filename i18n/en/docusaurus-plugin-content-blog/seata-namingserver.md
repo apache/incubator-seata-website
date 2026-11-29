@@ -7,6 +7,7 @@ keywords: [seata,distributed transaction,registry center,namingserver]
 ---
 
 # 1. Project Background
+
 Seata currently supports multiple registry center implementations. To provide complete end-to-end functionality, Seata has designed and launched its native registry center called namingserver.
 
 # 2. Domain Model
@@ -105,6 +106,7 @@ For namingserver, we prefer to use the AP model, emphasizing availability and pa
 For NamingServer, we consider this temporary inconsistency tolerable. Since service registration and discovery don't require strong consistency, even if some nodes have lagged or inconsistent registration data at a given moment, it won't immediately affect the normal service of the entire system. Through heartbeat mechanisms and periodic synchronization, eventual consistency can be gradually guaranteed.
 
 ### 3.2 Application of Quorum NWR Mechanism in NamingServer
+
 Quorum NWR (Quorum Read-Write) is a mechanism used in distributed systems to ensure data consistency. This mechanism coordinates data consistency by setting the total number of replicas (N), the number of replicas required for successful write operations (W), and the number of replicas to access for read operations (R). In NamingServer's design, a multi-write + compensation mechanism is adopted to ensure information consistency among multiple NamingServer nodes, while clients interact with a single NamingServer node to obtain registration information.
 
 1. Write Operations (W-Write Quorum):

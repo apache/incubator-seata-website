@@ -11,6 +11,7 @@ keywords: [fescar、seata、分布式事务]
 本文从源码的角度分析一下AT模式下Client端启动流程，所谓的Client端，即业务应用方。分布式事务分为三个模块：TC、TM、RM。其中TC位于seata-server端，而TM、RM通过SDK的方式运行在client端。
 
 下图展示了Seata官方Demo的一个分布式事务场景，分为如下几个微服务，共同实现了一个下订单、扣库存、扣余额的分布式事务。
+
 * **BusinessService：** 业务服务，下单服务的入口
 * **StorageService：** 库存微服务，用于扣减商品库存
 * **OrderService：** 订单微服务，创建订单
@@ -19,27 +20,33 @@ keywords: [fescar、seata、分布式事务]
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/20200820184156758.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NTE0NTg0OA==,size_16,color_FFFFFF,t_70#pic_center)
 
 从上图也可以看出，在AT模式下Seata Client端主要通过如下三个模块来实现分布式事务：
+
 * **GlobalTransactionScanner：**  GlobalTransactionScanner负责初始TM、RM模块，并为添加分布式事务注解的方法添加拦截器，拦截器负责全局事务的开启、提交或回滚
 * **DatasourceProxy：** DatasourceProxy为DataSource添加拦截，拦截器会拦截所有SQL执行，并作为RM事务参与方的角色参与分布式事务执行。
-*  **Rpc Interceptor：** 在上一篇[分布式事务Seata源码解读一](https://blog.csdn.net/weixin_45145848/article/details/106930538)中有提到分布式事务的几个核心要点，其中有一个是分布式事务的跨服务实例传播。Rpc Interceptor的职责就是负责在多个微服务之间传播事务。
+* **Rpc Interceptor：** 在上一篇[分布式事务Seata源码解读一](https://blog.csdn.net/weixin_45145848/article/details/106930538)中有提到分布式事务的几个核心要点，其中有一个是分布式事务的跨服务实例传播。Rpc Interceptor的职责就是负责在多个微服务之间传播事务。
 
 ## seata-spring-boot-starter
+
 引用seata分布式事务SDK有两种方式，依赖seata-all或者seata-spring-boot-starter，推荐使用seata-spring-boot-starter，因为该starter已经自动注入了上面提到的三个模块，用户只要添加相应的配置，在业务代码添加全局分布式事务注解即可。下面从seata-spring-boot-starter项目中的代码入手：
 
 如下图所示是seata-spring-boot-starter的项目结构：
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/20200810204518853.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NTE0NTg0OA==,size_16,color_FFFFFF,t_70)
 主要分为以下几个模块：
+
 * **properties：** properties目录下都是Springboot 适配seata的相关配置类，即可以通过SpringBoot的配置方式来Seata的相关参数
 * **provider：** provider目录下的类负责把Springboot、SpringCloud的配置适配到Seata配置中
 * **resources：** resources目录下主要有两个文件，spring.factories用于注册Springboot的自动装配类，ExtConfigurationProvider用于注册SpringbootConfigurationProvider类，该Provider类负责把SpringBoot的相关配置类适配到Seata中。
 
 对于springboot-starter项目，我们先查看resources/META-INF/spring.factories文件：
+
 ```properties
 # Auto Configure
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=
 io.seata.spring.boot.autoconfigure.SeataAutoConfiguration
 ```
+
 可以看到在spring.factories中配置了自动装配类：SeataAutoConfiguration，在该装配类中主要注入了GlobalTransactionScanner和seataAutoDataSourceProxyCreator两个实例。代码如下：
+
 ```java
 @ComponentScan(basePackages = "io.seata.spring.boot.autoconfigure.properties")
 @ConditionalOnProperty(prefix = StarterConstants.SEATA_PREFIX, name = "enabled",
@@ -81,7 +88,9 @@ public class SeataAutoConfiguration {
 ```
 
 ### GlobalTransactionScanner
+
 GlobalTransactionScanner继承于AutoProxyCreator，AutoProxyCreator是Spring中实现AOP的一种方式，可以拦截Spring中的所有实例，判断是否需要进行代理。下面列出了GlobalTransactionScanner中一些比较重要的字段和拦截代理的核心方法：
+
 ```java
 public class GlobalTransactionScanner extends AbstractAutoProxyCreator
         implements InitializingBean, ApplicationContextAware,
@@ -195,6 +204,7 @@ public class GlobalTransactionScanner extends AbstractAutoProxyCreator
 上面介绍了GlobalTransactionScanner是如何通过注解拦截全局事务的，具体拦截器实现为TccActionInterceptor和GlobalTransactionalInterceptor，对于AT模式来说我们主要关心GlobalTransactionalInterceptor，在后续的文章中会介绍GlobalTransactionalInterceptor的具体实现。
 
 另外GloabalTransactionScanner还负责TM、RM的初始化工作，是在initClient方法中实现的：
+
 ```java
 private void initClient() {
     ...
@@ -214,6 +224,7 @@ private void initClient() {
 ```
 
 TMClient、RMClient都是Seata基于Netty实现的Rpc框架的客户端类，只是业务逻辑不同，由于TMClient相对来说更简单一些，我们以RMClient为例看一下源码：
+
 ```java
 public class RMClient {
   // RMClient的init是一个static方法，创建了一个RmNettyRemotingClient实例，并调用init方法
@@ -228,6 +239,7 @@ public class RMClient {
 ```
 
 RmNettyRemotingClient的实现如下：
+
 ```java
 @Sharable
 public final class RmNettyRemotingClient extends AbstractNettyRemotingClient {
@@ -297,6 +309,7 @@ public final class RmNettyRemotingClient extends AbstractNettyRemotingClient {
 ```
 
 上面的逻辑看起来比较复杂，相关类也比较多，如：各种Processor、各种MessageType、TransactionMessageHandler、ResourceManager。其实本质上就是Rpc调用，分为Rm主动调用和Seata主动调用。
+
 * **Rm主动调用方法：** 如：注册分支、汇报分支状态、申请全局锁等。Rm主动调用的方法都需要在ClientOnResponseProcessor中处理Seata-Server返回的Response
 * **Seata-Server主动调用方法：** 如：提交分支事务、回滚分支事务、删除undolog日志。Seata-Server主动调用的方法，Client端分别对应不同的Processor来处理，并且处理结束后要返回给Seata-Server处理结果Response。而事务提交、回滚的核心实现逻辑都在TransactionMessageHandler、ResourceManager中。
 

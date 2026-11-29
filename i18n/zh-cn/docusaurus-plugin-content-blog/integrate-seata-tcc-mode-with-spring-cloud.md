@@ -35,9 +35,8 @@ AT 模式基于**支持本地 ACID 事务** 的 **关系型数据库**（目前�
 
 # 二、前提准备
 
-- 注册中心 [nacos](https://nacos.io/zh-cn/ "nacos") 
+- 注册中心 [nacos](https://nacos.io/zh-cn/ "nacos")
 - [seata服务端(TC）](/docs/ops/deploy-guide-beginner/ "seata服务端(TC）")
-
 
 # 三、TM与TCC-RM的搭建
 
@@ -59,10 +58,10 @@ AT 模式基于**支持本地 ACID 事务** 的 **关系型数据库**（目前�
 
 由于我们使用的是 SpringCloud + Feign，Feign的调用基于http，因此此处我们使用`@LocalTCC`便可。值得注意的是，`@LocalTCC`一定需要注解在接口上，此接口可以是寻常的业务接口，只要实现了TCC的两阶段提交对应方法便可，TCC相关注解如下：
 
--  `@LocalTCC` 适用于SpringCloud+Feign模式下的TCC
--  `@TwoPhaseBusinessAction` 注解try方法，其中name为当前tcc方法的bean名称，写方法名便可（全局唯一），commitMethod指向提交方法，rollbackMethod指向事务回滚方法。指定好三个方法之后，seata会根据全局事务的成功或失败，去帮我们自动调用提交方法或者回滚方法。
--  `@BusinessActionContextParameter` 注解可以将参数传递到二阶段（commitMethod/rollbackMethod）的方法。
--  `BusinessActionContext` 便是指TCC事务上下文
+- `@LocalTCC` 适用于SpringCloud+Feign模式下的TCC
+- `@TwoPhaseBusinessAction` 注解try方法，其中name为当前tcc方法的bean名称，写方法名便可（全局唯一），commitMethod指向提交方法，rollbackMethod指向事务回滚方法。指定好三个方法之后，seata会根据全局事务的成功或失败，去帮我们自动调用提交方法或者回滚方法。
+- `@BusinessActionContextParameter` 注解可以将参数传递到二阶段（commitMethod/rollbackMethod）的方法。
+- `BusinessActionContext` 便是指TCC事务上下文
 
 实例如下：
 
@@ -183,4 +182,3 @@ public class TccServiceImpl implements  TccService {
 
 ---
 至此，Spring Cloud整合TCC模式完成
-

@@ -75,7 +75,6 @@ protected boolean needCompress(byte[] undoLogContent) {
 
 Initiating Compression for Undo_Log After Determining the Need
 
-
 ```java
 // If you need to compress, compress undo_log
 if (needCompress(undoLogContent)) {
@@ -116,8 +115,6 @@ protected byte[] getRollbackInfo(ResultSet rs) throws SQLException  {
         .decompress(rollbackInfo);
 }
 ```
-
-
 
 ### peroration
 

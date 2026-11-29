@@ -302,7 +302,7 @@ XA 模式总体的演进规划如下：
 
 在样例中，上层编程模型与 AT 模式完全相同。只需要修改数据源代理，即可实现 XA 模式与 AT 模式之间的切换。
 
-```
+```text
     @Bean("dataSource")
     public DataSource dataSource(DruidDataSource druidDataSource) {
         // DataSourceProxy for AT mode

@@ -1,7 +1,7 @@
 ---
-title: Seata RPC 模块的重构之路 
+title: Seata RPC 模块的重构之路
 description: "介绍 Seata RPC 模块重构的背景、设计思路和实现过程。"
-author: 张乘辉 
+author: 张乘辉
 keywords: [Seata、RPC模块、重构 ]
 date: 2020/07/13
 ---
@@ -88,6 +88,7 @@ RPC 通信代码**” 的初衷，我开始了 RPC 模块的重构之路。
 
 1. RegisterRMResponse、BranchRegisterResponse、BranchReportResponse、GlobalLockQueryResponse
 2.
+
 RegisterTMResponse、GlobalBeginResponse、GlobalCommitResponse、GlobalRollbackResponse、GlobalStatusResponse、GlobalReportResponse
 3. HeartbeatMessage(PONG)
 
@@ -97,6 +98,7 @@ RegisterTMResponse、GlobalBeginResponse、GlobalCommitResponse、GlobalRollback
 
 1. RegisterRMRequest、BranchRegisterRequest、BranchReportRequest、GlobalLockQueryRequest
 2.
+
 RegisterTMRequest、GlobalBeginRequest、GlobalCommitRequest、GlobalRollbackRequest、GlobalStatusRequest、GlobalReportRequest
 3. HeartbeatMessage(PING)
 

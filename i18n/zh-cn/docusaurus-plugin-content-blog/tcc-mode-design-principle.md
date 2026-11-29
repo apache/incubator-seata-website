@@ -56,7 +56,6 @@ TCC 的 Try 操作作为一阶段，负责资源的检查和预留；Confirm 操
 
 ![image.png](/img/blog/tow_step.png)
 
-
 <a name="bce861f1"></a>
 
 #### 2、**并发控制**
@@ -89,7 +88,6 @@ TCC 服务在未收到 Try 请求的情况下收到 Cancel 请求，这种场景
 
 ![image.png](/img/blog/susp.png)
 
-
 <a name="5322a3d5"></a>
 
 #### 5、幂等控制
@@ -101,6 +99,5 @@ TCC 服务在未收到 Try 请求的情况下收到 Cancel 请求，这种场景
 ### Roadmap
 
 当前已经发布到 0.4.0 版本，后续我们会发布 0.5 ~ 1.0 版本，继续对 AT、TCC 模式进行功能完善和和丰富，并解决服务端高可用问题，在 1.0 版本之后，本开源产品将达到生产环境使用的标准。
-
 
 ![图片1.png](/img/blog/roadmap.png)

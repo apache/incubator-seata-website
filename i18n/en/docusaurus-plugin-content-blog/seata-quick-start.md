@@ -6,16 +6,16 @@ author: yudaoyuanma
 date: 2020/04/19
 ---
 
-- [1. Overview](#)
-- [2. Deploying Standalone TC Server](#)
-- [3. Deploying Cluster TC Server](#)
-- [4. Accessing Java Applications](#)
+- [1. Overview](#overview)
+- [2. Deploying Standalone TC Server](#2-deploying-a-standalone-tc-server)
+- [3. Deploying Cluster TC Server](#3-deploying-a-clustered-tc-server)
+- [4. Accessing Java Applications](#4-accessing-java-applications)
 
-# 1. Overview
+## 1. Overview {#overview}
 
 [Seata](https://github.com/apache/incubator-seata) is an open source **Ali** open source **distributed transaction **solution , is committed to providing high-performance and easy-to-use distributed transaction services .
 
-## 1.1 Four transaction patterns
+### 1.1 Four transaction patterns {#11-four-transaction-patterns}
 
 Seata aims to create a **one-stop** solution for distributed transactions, and will eventually provide four transaction modes:
 
@@ -28,11 +28,11 @@ Currently used **popularity** situation is: AT > TCC > Saga. therefore, when we 
 
 > Friendly note: specific popularity, friends can choose to look at [Wanted: who's using Seata](https://github.com/apache/incubator-seata/issues/1246) each company registered use.
 
-## 1.2 Three roles
+### 1.2 Three roles {#12-three-roles}
 
 There are three roles in the architecture of Seata:
 
-! [Three Roles](http://www.iocoder.cn/images/Seata/2017-01-01/02.png)
+![Three Roles](http://www.iocoder.cn/images/Seata/2017-01-01/02.png)
 
 - **TC** (Transaction Coordinator) - Transaction Coordinator: maintains the state of global and branch transactions, drives **global transactions** commit or rollback.
 - **TM** (Transaction Manager) - Transaction Manager: defines the scope of a **global transaction**, starts the global transaction, commits or rolls back the global transaction.
@@ -42,7 +42,7 @@ The TC is a separately deployed **Server** server and the TM and RM are **Client
 
 In Seata, the **Lifecycle** of a distributed transaction is as follows:
 
-! [Architecture diagram](http://www.iocoder.cn/images/Seata/2017-01-01/01.png)
+![Architecture diagram](http://www.iocoder.cn/images/Seata/2017-01-01/01.png)
 
 > Friendly reminder: look at the red ticks added by the carrots.
 
@@ -54,7 +54,7 @@ In Seata, the **Lifecycle** of a distributed transaction is as follows:
 - The TM requests the TC to tell the **XID** whether the corresponding global transaction is to be committed or rolled back.
 - TC drives RMs to commit or rollback their own local transactions corresponding to **XID**.
 
-## 1.3 Framework Support
+### 1.3 Framework Support {#13-framework-support}
 
 Seata currently provides support for the major **microservices frameworks**:
 
@@ -83,7 +83,6 @@ Seata currently provides support for the major **microservices frameworks**:
 - Spring RestTemplate
   > via [`spring-cloud-starter-alibaba-seata`](https://github.com/alibaba/spring-cloud-alibaba/blob/master/spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-seata/src/main/java/com/alibaba/cloud/seata/feign/SeataBeanPostProcessor.java) of [`rest`](https://github.com/alibaba/spring-cloud-alibaba/blob/master/spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-seata/src/main/java/com/alibaba/cloud/seata/rest/) module
 
-
 Seata also provides a Starter library for easy integration into Java projects:
 
 - [`seata-spring-boot-starter`](https://mvnrepository.com/artifact/io.seata/seata-spring-boot-starter)
@@ -94,17 +93,17 @@ Because Seata is based on the [DataSource](https://docs.oracle.com/javase/7/docs
 - MyBatis, MyBatis-Plus
 - JPA, Hibernate
 
-## 1.4 Case Scenarios
+### 1.4 Case Scenarios {#14-case-scenarios}
 
 From the registration of [Wanted: who's using Seata](https://github.com/apache/incubator-seata/issues/1246), Seata has started to land in many teams in China, including many large companies such as DDT and Rhyme. This can be summarised in the figure below:
 
-! [summary chart](http://www.iocoder.cn/images/Seata/2017-01-01/03.png)
+![summary chart](http://www.iocoder.cn/images/Seata/2017-01-01/03.png)
 
-In addition, in the [awesome-seata](https://github.com/seata/awesome-seata) warehouse, carrots carrots see the drop and so on the company's landing when the technology to share, or very real and reliable. As shown in the picture below:! [awesome-seata 滴滴](http://www.iocoder.cn/images/Seata/2017-01-01/04.png)
+In addition, in the [awesome-seata](https://github.com/seata/awesome-seata) warehouse, carrots carrots see the drop and so on the company's landing when the technology to share, or very real and reliable. As shown in the picture below:![awesome-seata 滴滴](http://www.iocoder.cn/images/Seata/2017-01-01/04.png)
 
 In terms of the case, Seata is probably the most reliable distributed transaction solution known to date, or at least it is a very good choice to invest in it technically.
 
-# 2. Deploying a Standalone TC Server
+## 2. Deploying a Standalone TC Server {#2-deploying-a-standalone-tc-server}
 
 In this subsection, we will learn to deploy a **standalone** Seata **TC** Server, which is commonly used for learning or testing purposes, and is not recommended to be deployed in a production environment.
 
@@ -113,11 +112,11 @@ Because TC needs to record global and branch transactions, it needs correspondin
 - file mode: suitable for **standalone** mode, global transaction session information is read/written in **memory** and persisted to local file `root.data`, with high performance.
 - db mode: suitable for **cluster** mode, global transaction session information is shared via **db**, relatively low performance.
 
-Obviously, we will adopt the file mode, and finally we deploy the standalone TC Server as shown below: ! [Standalone TC Server](http://www.iocoder.cn/images/Seata/2017-01-01/11.png)
+Obviously, we will adopt the file mode, and finally we deploy the standalone TC Server as shown below: ![Standalone TC Server](http://www.iocoder.cn/images/Seata/2017-01-01/11.png)
 
 After so much beeping, we start to formally deploy the standalone TC Server, here carrots carrots use macOS system, and Linux, Windows is similar to the friend of the brain to translate.
 
-## 2.1 Download Seata Package
+### 2.1 Download Seata Package {#21-download-seata-package}
 
 Open the [Seata download page](https://github.com/apache/incubator-seata/releases), and select the version of Seata you want. Here, we choose [v1.1.0](https://github.com/apache/incubator-seata/releases/tag/v1.1.0), the latest version.
 
@@ -141,7 +140,7 @@ Open the [Seata download page](https://github.com/apache/incubator-seata/release
  0 drwxr-xr-x 138 yunai staff 4416 Apr 2 07:46 lib # seata-*.jar + dependency library
  ```
 
-## 2.2 Starting TC Server
+### 2.2 Starting TC Server {#22-starting-tc-server}
 
 Execute the `nohup sh bin/seata-server.sh &` command to start TC Server in the background. In the `nohup.out` file, we see the following log, which indicates that the startup was successful:
 
@@ -163,13 +162,13 @@ Execute the `nohup sh bin/seata-server.sh &` command to start TC Server in the b
  0 -rw-r--r-- 1 yunai staff 0 Apr 2 08:36 root.data
  ```
 
-As a follow-up, you can read the ["4. Getting Started with Java Applications"](#) subsection to get started with distributed transactions using Seata.
+As a follow-up, you can read the ["4. Getting Started with Java Applications"](#4-accessing-java-applications) subsection to get started with distributed transactions using Seata.
 
-# 3. Deploying a Clustered TC Server
+## 3. Deploying a Clustered TC Server {#3-deploying-a-clustered-tc-server}
 
 In this subsection, we will learn to deploy **Cluster** Seata **TC** Server to achieve high availability, a must for production environments. In clustering, multiple Seata TC Servers share global transaction session information through the **db** database.
 
-At the same time, each Seata TC Server can register itself to the registry so that applications can get them from the registry. Eventually we deploy the Clustered TC Server as shown below: ! [Cluster TC Server](http://www.iocoder.cn/images/Seata/2017-01-01/21.png)
+At the same time, each Seata TC Server can register itself to the registry so that applications can get them from the registry. Eventually we deploy the Clustered TC Server as shown below: ![Cluster TC Server](http://www.iocoder.cn/images/Seata/2017-01-01/21.png)
 
 Seata TC Server provides integration with all major registries, as shown in the [discovery](https://github.com/apache/incubator-seata/tree/develop/discovery) directory. Considering the increasing popularity of using Nacos as a registry in China, we will use it here.
 
@@ -177,7 +176,7 @@ Seata TC Server provides integration with all major registries, as shown in the 
 
 After beeping so much, we start to deploy standalone TC Server formally, here carrots carrots use macOS system, and Linux, Windows is similar to the friend of the brain to translate.
 
-## 3.1 Downloading the Seata package
+### 3.1 Downloading the Seata package {#31-downloading-the-seata-package}
 
 Open the Seata download page (https://github.com/apache/incubator-seata/releases), and select the version of Seata you want. Here, we choose [v1.1.0](https://github.com/apache/incubator-seata/releases/tag/v1.1.0), the latest version.
 
@@ -201,7 +200,7 @@ Open the Seata download page (https://github.com/apache/incubator-seata/releases
  0 drwxr-xr-x 138 yunai staff 4416 Apr 2 07:46 lib # seata-*.jar + dependency library
  ```
 
-## 3.2 Initialising the database
+### 3.2 Initialising the database {#32-initialising-the-database}
 
 ① Use the [``mysql.sql``](https://github.com/apache/incubator-seata/blob/develop/script/server/db/mysql.sql) script to initialise the db database of Seata TC Server. The contents of the script are as follows:
 
@@ -264,9 +263,9 @@ Open the Seata download page (https://github.com/apache/incubator-seata/releases
   DEFAULT CHARSET = utf8.
  ```
 
-In MySQL, create `seata` database and execute the script under it. The final result is as follows: ! [`seata` Database - MySQL 5.X](http://www.iocoder.cn/images/Seata/2017-01-01/22.png)
+In MySQL, create `seata` database and execute the script under it. The final result is as follows: ![`seata` Database - MySQL 5.X](http://www.iocoder.cn/images/Seata/2017-01-01/22.png)
 
-② Modify the `conf/file` configuration file to use the db database to share the global transaction session information of Seata TC Server. As shown in the following figure: ! [`conf/file` configuration file](http://www.iocoder.cn/images/Seata/2017-01-01/23.png)
+② Modify the `conf/file` configuration file to use the db database to share the global transaction session information of Seata TC Server. As shown in the following figure: ![`conf/file` configuration file](http://www.iocoder.cn/images/Seata/2017-01-01/23.png)
 
 ③ MySQL8 support
 
@@ -279,13 +278,13 @@ Firstly, you need to download the MySQL 8.X JDBC driver, the command line operat
  $ wget https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.19/mysql-connector-java-8.0.19.jar
  ```
 
-Then, modify the `conf/file` configuration file to use the MySQL 8.X JDBC driver. As shown below: ! [`seata` database - MySQL 8.X](http://www.iocoder.cn/images/Seata/2017-01-01/24.png)
+Then, modify the `conf/file` configuration file to use the MySQL 8.X JDBC driver. As shown below: ![`seata` database - MySQL 8.X](http://www.iocoder.cn/images/Seata/2017-01-01/24.png)
 
-## 3.3 Setting up to use the Nacos Registry
+### 3.3 Setting up to use the Nacos Registry {#33-setting-up-to-use-the-nacos-registry}
 
-Modify the `conf/registry.conf` configuration file to set up the Nacos registry. As shown in the following figure: ! [`conf/registry.conf` configuration file](http://www.iocoder.cn/images/Seata/2017-01-01/25.png)
+Modify the `conf/registry.conf` configuration file to set up the Nacos registry. As shown in the following figure: ![`conf/registry.conf` configuration file](http://www.iocoder.cn/images/Seata/2017-01-01/25.png)
 
-## 3.4 Starting TC Server
+### 3.4 Starting TC Server {#34-starting-tc-server}
 
 ① Execute `nohup sh bin/seata-server.sh -p 18091 -n 1 &` command to start **the first** TC Server in the background.
 
@@ -309,44 +308,44 @@ Loading class `com.mysql.jdbc.Driver'. This is deprecated. The new driver class 
 
  ② Execute the `nohup sh bin/seata-server.sh -p 28091 -n 2 &` command to start the **second** TC Server in the background.
 
- ③ Open the Nacos Registry console and we can see that there are **two** Seata TC Server examples. As shown in the following figure: ! [Nacos console](http://www.iocoder.cn/images/Seata/2017-01-01/26.png)
+ ③ Open the Nacos Registry console and we can see that there are **two** Seata TC Server examples. As shown in the following figure: ![Nacos console](http://www.iocoder.cn/images/Seata/2017-01-01/26.png)
 
- # 4. Accessing Java Applications
+## 4. Accessing Java Applications {#4-accessing-java-applications}
 
- ## 4.1 AT mode
+### 4.1 AT mode {#41-at-mode}
 
  **① Spring Boot**.
 
- 1. ["2. AT Mode + Multiple Data Sources"](#) subsection of ["Getting Started with Taro Road Spring Boot Distributed Transaction Seata"](http://www.iocoder.cn/Spring-Boot/Seata/?self) implements distributed transactions for a single Spring Boot project under multiple data sources.
+ 1. "2. AT Mode + Multiple Data Sources" subsection of ["Getting Started with Taro Road Spring Boot Distributed Transaction Seata"](http://www.iocoder.cn/Spring-Boot/Seata/?self) implements distributed transactions for a single Spring Boot project under multiple data sources.
 
- ! [Overall diagram](http://www.iocoder.cn/images/Spring-Boot/2020-10-01/01.png)
+ ![Overall diagram](http://www.iocoder.cn/images/Spring-Boot/2020-10-01/01.png)
 
- 2. ["AT Pattern + HttpClient Remote Call"](#) subsection of ["Getting Started with Taro Road Spring Boot Distributed Transaction Seata"](http://www.iocoder.cn/Spring-Boot/Seata/?self), to implement distributed transactions for multiple Spring Boot projects.
+ 2. "AT Pattern + HttpClient Remote Call" subsection of ["Getting Started with Taro Road Spring Boot Distributed Transaction Seata"](http://www.iocoder.cn/Spring-Boot/Seata/?self), to implement distributed transactions for multiple Spring Boot projects.
 
- ! [Overall diagram](http://www.iocoder.cn/images/Spring-Boot/2020-10-01/21.png)
+ ![Overall diagram](http://www.iocoder.cn/images/Spring-Boot/2020-10-01/21.png)
 
  **② Dubbo**
 
- Subsection ["2. AT Patterns"](#) of ["Getting Started with Dubbo Distributed Transaction Seata"](http://www.iocoder.cn/Dubbo/Seata/?sef) implements distributed transactions under multiple Dubbo services.
+ Subsection "2. AT Patterns" of ["Getting Started with Dubbo Distributed Transaction Seata"](http://www.iocoder.cn/Dubbo/Seata/?sef) implements distributed transactions under multiple Dubbo services.
 
- ! [Overall Diagram](http://www.iocoder.cn/images/Dubbo/2020-04-15/01.png)
+ ![Overall Diagram](http://www.iocoder.cn/images/Dubbo/2020-04-15/01.png)
 
  **③ Spring Cloud**
 
- The ["3. AT Patterns + Feign"](#) subsection of ["Getting Started with Alibaba Distributed Transaction Seata for Taro Road Spring Cloud"](http://www.iocoder.cn/Spring-Cloud-Alibaba/Seata/?self) implements multiple Spring Cloud services.
+ The "3. AT Patterns + Feign" subsection of ["Getting Started with Alibaba Distributed Transaction Seata for Taro Road Spring Cloud"](http://www.iocoder.cn/Spring-Cloud-Alibaba/Seata/?self) implements multiple Spring Cloud services.
 
- ! [Overall diagram](http://www.iocoder.cn/images/Spring-Cloud/2020-07-15/01.png)
+ ![Overall diagram](http://www.iocoder.cn/images/Spring-Cloud/2020-07-15/01.png)
 
- ## 4.2 TCC Pattern
+### 4.2 TCC Pattern {#42-tcc-pattern}
 
  - Documentation: ["Seata Documentation -- TCC Mode"](/docs/dev/mode/tcc-mode/)
  - Example: https://github.com/apache/incubator-seata-samples/blob/master/tcc
 
- ## 4.3 Saga mode
+### 4.3 Saga mode {#43-saga-mode}
 
  - Documentation: ["Seata Documentation -- Saga Mode"](/docs/dev/mode/saga-mode/)
  - Example: https://github.com/apache/incubator-seata-samples/tree/master/saga
 
- ## 4.4 XA mode
+### 4.4 XA mode {#44-xa-mode}
 
  Seata is under development...

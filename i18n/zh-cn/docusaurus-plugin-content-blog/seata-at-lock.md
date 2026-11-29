@@ -130,8 +130,6 @@ private void processLocalCommitWithGlobalLocks() throws SQLException {
 
 因为并不是所有的数据库操作都需要开启全局事务，而开启全局事务是一个比较重的操作，需要向 TC 发起开启全局事务等 RPC 过程，而`@GlobalLock`注解只会在执行过程中查询全局锁是否存在，不会去开启全局事务，因此在不需要全局事务，而又需要检查全局锁避免脏读脏写时，使用`@GlobalLock`注解是一个更加轻量的操作。
 
-
-
 # 如何防止脏写
 
 先来看一下使用 Seata AT 模式是怎么产生脏写的：
@@ -179,7 +177,6 @@ Seata AT 模式的脏读是指在全局事务未提交前，被其它业务读�
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20211226210633.png)
 
 加`select for update`语句会在执行 SQL 前检查全局锁是否存在，只有当全局锁完成之后，才能继续执行 SQL，这样就防止了脏读。
-
 
 # 作者简介：
 

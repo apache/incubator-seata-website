@@ -301,19 +301,19 @@ Let's go back to the basics of the previous posts to configure nacos as a config
 
 1. Since there is no built-in vim in the seata container, we can directly cp the folder to the host and then cp it to go back.
 
-```
+```text
 docker cp container id:seata-server/resources The directory you want to place the folder in.
  ```
 
  2. Get the ip addresses of the two containers using the following code
 
- ```
+ ```text
 docker inspect --format='{{.NetworkSettings.IPAddress}}' ID/NAMES
  ```
 
  3. nacos-config.txt is edited as follows
 
- ```
+ ```text
 transport.type=TCP
 transport.server=NIO
 transport.heartbeat=true
@@ -398,7 +398,7 @@ metrics.exporterPrometheusPort=9898
 
  4. registry.conf is edited as follows
 
- ```
+ ```text
 registry {
 # file, nacos, eureka, redis, zk, consul, etcd3, sofa
 type = "nacos"
@@ -437,7 +437,7 @@ namespace = ""
 
  7. Log in to the nacos control centre to see
 
- ! [20191202205912](/img/blog/20191202205912.png)
+ ![20191202205912](/img/blog/20191202205912.png)
 
  As shown in the picture is successful.
 
@@ -445,7 +445,7 @@ namespace = ""
 
  1. Pull the project shown in the blog post and modify the application.yml and registry.conf of test-service.
 
- ```
+ ```text
 registry {
 type = "nacos"
 nacos {
@@ -465,7 +465,7 @@ cluster = "default"
 
  ```
 
- ```
+ ```text
 server.
 port: 38888
 spring.
@@ -505,7 +505,7 @@ auto-mapping-unknown-column-behavior: none
 
  2. Copy the modified registry.conf to test-client-resources, and modify the application
 
- ```
+ ```text
 spring: application.
 application: name: test
 name: test
@@ -562,7 +562,7 @@ max-http-post-size: 104857600
 
  6. See if the list of services in nacos is as shown below.
 
- ! [20191203132351](/img/blog/20191203132351.png)
+ ![20191203132351](/img/blog/20191203132351.png)
 
  # Summary
 

@@ -6,14 +6,14 @@ description: Seata supports multiple third-party configuration centers, but how 
 date: 2019/12/12
 ---
 # Preface.
-Seata can support multiple third-party configuration centres, so how is Seata compatible with so many configuration centres at the same time? Below I will give you a detailed introduction to the principle of Seata Configuration Centre implementation.
 
+Seata can support multiple third-party configuration centres, so how is Seata compatible with so many configuration centres at the same time? Below I will give you a detailed introduction to the principle of Seata Configuration Centre implementation.
 
 # Configuration Centre Property Loading
 
 In Seata Configuration Centre, there are two default configuration files:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211193041.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211193041.png)
 
 file.conf is the default configuration properties, and registry.conf mainly stores third-party registry and configuration centre information, and has two main blocks:
 
@@ -41,7 +41,7 @@ name = "file.conf"
 
  In the core directory of the config module, there is a configuration factory class ConfigurationFactory, which has the following structure:
 
- ! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191210211022.png)
+ ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191210211022.png)
 
  You can see that there are some static constants for configuration:
 
@@ -53,13 +53,11 @@ name = "file.conf"
 
  io.seata.config.ConfigurationFactory
 
- io.seata.config.ConfigurationFactory ! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211102702.png)
+ io.seata.config.ConfigurationFactory ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211102702.png)
 
  According to the custom file name configuration variable to find out the name and type of configuration file, if not configured, the default use registry.conf, FileConfiguration is the default configuration implementation class of Seata, if the default value, it will be more registry.conf configuration file to generate the FileConfiguration default configuration object, here you can also use the SPP configuration centre. Configuration object, here you can also use the SPI mechanism to support third-party extended configuration implementation, the specific implementation is to inherit the ExtConfigurationProvider interface, create a file in `META-INF/services/` and fill in the full path name of the implementation class, as shown below:
 
- ! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211194643.png)
-
-
+ ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211194643.png)
 
  # Third-party configuration centre implementation class loading
 
@@ -78,7 +76,7 @@ name = "file.conf"
 
  First, the third-party configuration centre needs to implement a Provider class:
 
- ! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211200155.png)
+ ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211200155.png)
 
  The provider method, as its name suggests, mainly outputs a specific Configuration implementation class.
 
@@ -94,11 +92,11 @@ In the getInstance() method the singleton pattern is mainly used to construct th
 
 io.seata.configuration.ConfigurationFactory#buildConfiguration:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211102905.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211102905.png)
 
 First of all, the static code block in ConfigurationFactory gets the configuration centre used by the current environment from the CURRENT_FILE_INSTANCE created by registry.conf, which is of type File by default. We can also configure other third-party configuration centres in registry.conf. We can also configure other third-party configuration centers in registry.conf. Here, we also use the SPI mechanism to load the implementation class of the third-party configuration centre, the specific implementation is as follows:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211205127.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211205127.png)
 
 As above, that is what I just said ZookeeperConfigurationProvider configuration implementation output class, let's take a look at this line of code:
 
@@ -118,11 +116,11 @@ When loading multiple Configuration Centre implementation classes, they are sort
 
 io.seata.common.loader.EnhancedServiceLoader#findAllExtensionClass:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211210438.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211210438.png)
 
 io.seata.common.loader.EnhancedServiceLoader#loadFile:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211210347.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211210347.png)
 
 In this way, there is no conflict.
 
@@ -142,17 +140,15 @@ ConfigType is the configuration centre type, which is an enumerated class:
 
 We notice that there is also a name attribute on the LoadLevel annotation, which Seata also does when filtering implementation classes:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211211210.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211211210.png)
 
 If the name is equal to LoadLevel's name attribute, then it is the currently configured third-party configuration centre implementation class.
-
-
 
 # Third-party configuration centre implementation class
 
 ZookeeperConfiguration inherits AbstractConfiguration and has the following constructor:
 
-! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211202510.png)
+![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211202510.png)
 
 The constructor creates a zkClient object, what is FILE_CONFIG here?
 
@@ -162,11 +158,9 @@ private static final Configuration FILE_CONFIG = ConfigurationFactory.CURRENT_FI
 
  It turns out to be the registry.conf configuration implementation class created in the static code block, from which you get the properties of the third-party Configuration Centre, construct the third-party Configuration Centre client, and then implement the Configuration interface:
 
- ! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211203735.png)
+ ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211203735.png)
 
  Then you can use the relevant methods of the client to get the corresponding parameter values from the third-party configuration.
-
-
 
  # Third-party configuration centre configuration synchronization script
 
@@ -174,10 +168,9 @@ private static final Configuration FILE_CONFIG = ConfigurationFactory.CURRENT_FI
 
  It's located in the script directory of the Seata project:
 
- ! [](https://gitee.com/objcoding/md-picture/raw/master/img/20191211212141.png)
+ ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211212141.png)
 
  config.txt is a locally configured value, after setting up the third-party configuration centre, running the script will sync the config.txt configuration to the third-party configuration centre.
-
 
  # Author's Bio
 

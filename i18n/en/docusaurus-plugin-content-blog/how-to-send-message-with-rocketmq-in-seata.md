@@ -9,10 +9,13 @@ date: 2024-10-15
 ## Background
 
 In distributed transactions, we often encounter scenarios where messages need to be sent, such as notifying the inventory service to reduce inventory after an order is successfully paid.
+
 But how to ensure the consistency between local transactions and message sending? This requires using a distributed transaction solution to solve this problem.
+
 Seata, as an open-source distributed transaction solution, provides support for RocketMQ, making it easy to send messages in distributed transactions.
 
 ## Solution Design
+
 ![img.png](/img/blog/how-to-send-message-with-rocketmq-in-seata/tcc-mode.png)
 
 Let's first review the overall process of TCC through the above diagram:
@@ -43,6 +46,7 @@ public class SeataMQProducerFactory {
   }
 }
 ```
+
 From the above code, we can see that SeataMQProducerFactory provides methods to create SeataMQProducer. By calling the createSingle method, we can create a SeataMQProducer instance.
 
 ```java
@@ -63,6 +67,7 @@ public SendResult send(Message msg, long timeout) throws MQClientException, MQBr
   }
 }
 ```
+
 From the above code, we can see that SeataMQProducer overrides the send method of RocketMQ. By determining whether it is in a global transaction, it decides whether to call the send method of RocketMQ or the prepare method of TccRocketMQ. If the message is sent without participating in a global transaction, it degrades to calling the send method of RocketMQ to send the message.
 
 ```java
@@ -110,9 +115,11 @@ public class TCCRocketMQImpl implements TCCRocketMQ {
   }
 }
 ```
+
 We can see that TCCRocketMQImpl implements the TCCRocketMQ interface and uses the @LocalTCC and @TwoPhaseBusinessAction annotations, indicating that TCCRocketMQImpl is also a TCC branch transaction, and implements the three scenarios of TCC transactions through the prepare, commit, and rollback methods.
 
 ### prepare Method
+
 ```java
 @TwoPhaseBusinessAction(name = SeataMQProducerFactory.ROCKET_TCC_NAME)
 public SendResult prepare(Message message, long timeout) throws MQClientException {
@@ -127,9 +134,11 @@ public SendResult prepare(Message message, long timeout) throws MQClientExceptio
   return sendResult;
 }
 ```
+
 In the prepare method, we send a half-transaction message by calling the producer.doSendMessageInTransaction method and save the message and send result to the BusinessActionContext.
 
 ### commit Method
+
 ```java
 @Override
 public boolean commit(BusinessActionContext context)
@@ -144,9 +153,11 @@ public boolean commit(BusinessActionContext context)
   return true;
 }
 ```
+
 In the commit method, we commit the transaction message by calling the producerImpl.endTransaction method.
 
 ### rollback Method
+
 ```java
 @Override
 public boolean rollback(BusinessActionContext context)
@@ -161,8 +172,5 @@ public boolean rollback(BusinessActionContext context)
   return true;
 }
 ```
+
 In the rollback method, we roll back the transaction message by calling the producerImpl.endTransaction method.
-
-
-
-

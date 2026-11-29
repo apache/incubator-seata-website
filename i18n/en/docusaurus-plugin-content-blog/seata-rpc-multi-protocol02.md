@@ -14,7 +14,9 @@ In the previous article,[Seata's RPC Communication Source Code Analysis 01(Trans
 <img src="/img/blog/rpc_multi-protocol/00-netty-layer.png" width="700px" />
 
 Similarly, we will delve into the topic using a question-driven approach. In this article, we aim not only to understand how binary data is parsed into the rpcMsg type but also to explore how different protocol versions are supported. So, the first question is: What does the protocol look like?
+
 ## Structure of Protocol
+
 <img src="/img/blog/rpc_multi-protocol/04-protocol.jpg" width="900px" />
 
 The diagram illustrates the changes in the protocol before and after version 0.7.1 (you can also refer to the comments in ProtocolDecoderV1, and for older versions, check ProtocolV1Decoder). In the new version, the protocol consists of the following components:
@@ -28,15 +30,18 @@ The diagram illustrates the changes in the protocol before and after version 0.7
 - compress: Compression method
 - requestid: Request ID
 
-
 Here, we will explain the differences in protocol handling across various versions of Seata's server:
+
 - version`<`0.7.1 : Can only handle the v0 version of the protocol (the upper part of the diagram, which includes the flag section) and cannot recognize other protocol versions.
 - 0.7.1`<=`version`<`2.2.0 : Can only handle the v1 version of the protocol (the lower part of the diagram) and cannot recognize other protocol versions.
 - version`>=`2.2.0 : Can recognize and process both v0 and v1 versions of the protocol.
 
 So, how does version 2.2.0 achieve compatibility? Let's keep that a mystery for now. Before explaining this, let's first take a look at how the v1 encoder and decoder operate. It is important to note that, just like the transmission mechanism we discussed earlier, protocol handling is also shared between the client and server. Therefore, the logic we will discuss below applies to both.
+
 ## From ByteBuf to RpcMessage (What the Encoder/Decoder Does)
+
 First`ProtocolDecoderV1`
+
 ```java
     public RpcMessage decodeFrame(ByteBuf frame) {
         byte b0 = frame.readByte();
@@ -90,8 +95,10 @@ First`ProtocolDecoderV1`
         return rpcMessage.protocolMsg2RpcMsg();
     }
 ```
+
 Since the encode operation is the exact reverse of the decode operation, we won’t go over it again. Let’s continue by examining the serialize operation.
 the serialize comes from `SerializerServiceLoader`
+
 ```java
     public static Serializer load(SerializerType type, byte version) throws EnhancedServiceNotFoundException {
         // PROTOBUF
@@ -130,8 +137,10 @@ the serialize comes from `SerializerServiceLoader`
         }
     }
 ```
+
 With this, the decoder obtains a Serializer. When the program reaches`rpcMessage.setBody(serializer.deserialize(bs))`,
 let's take a look at how the deserialize method processes the data.
+
 ```java
     public <T> T deserialize(byte[] bytes) {
             return deserializeByVersion(bytes, ProtocolConstants.VERSION_0);
@@ -149,10 +158,12 @@ let's take a look at how the deserialize method processes the data.
         return (T) abstractMessage;
     }
 ```
+
 This serialize does not contain much logic, the key components is in the MessageCodecFactory and Codec, let's delve deeper.
 You can see that `MessageCodecFactory` has quite a lot of content, but in a single form, they all return message and codec according to MessageType,
 so we won't show the content of factory here, we will directly look at message and codec, that is, `messageCodec.decode( abstractMessage, in)`,
 although there are still a lot of codec types, but we can see that their structure is similar, parsing each field:
+
 ```java
     // BranchRegisterRequestCodec decode
     public <T> void decode(T t, ByteBuffer in) {
@@ -189,9 +200,11 @@ although there are still a lot of codec types, but we can see that their structu
         }
     }
 ```
+
 Well, by this point, we've got the branchRegisterRequest, which can be handed off to the TCInboundHandler for processing.
 
 But the problem is again, we only see the client (RM/TM) has the following kind of code to add encoder/decoder, that is, we know the client are using the current version of encoder/decoder processing:
+
 ```java
         bootstrap.handler(
             new ChannelInitializer<SocketChannel>() {
@@ -207,9 +220,11 @@ But the problem is again, we only see the client (RM/TM) has the following kind 
                 }
             });
 ```
+
 But how does server handle it? And what about the promised multi-version protocol?
 
 ## Multi-version protocol (version recognition and binding)
+
 Let's start by looking at a class diagram for encoder/decoder:
 
 <img src="/img/blog/rpc_multi-protocol/05-encode-decode-class.jpg" width="800px" />
@@ -295,11 +310,6 @@ ProtocolDecoderV1 we have analyzed, ProtocolEncoderV1 is the reverse operation, 
         return -1;
     }
 ```
+
 With the above analysis, v0 finally comes in handy (when a client with an older version registers,
 the server assigns it a lower version of encoder/decoder), and we've figured out how multi-version protocols are recognized and bound.
-
-
-
-
-
-

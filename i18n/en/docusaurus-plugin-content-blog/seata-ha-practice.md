@@ -45,7 +45,7 @@ docker run --name nacos -p 8848:8848 -e MODE=standalone nacos/nacos-server
 
  Add the following configuration to the Nacos Configuration Centre, as described in [script/config-center](https://github.com/apache/incubator-seata/tree/develop/script/config-center)
 
- ```
+ ```text
  service.vgroupMapping.my_test_tx_group=default
  store.mode=db
  store.db.datasource=druid
@@ -178,8 +178,7 @@ where `{dataSource-1} ` indicates that the database is used and initialised prop
 
 - Looking at the registry, there are three instances of the seata-serve service at this point
 
-! [seata-ha-nacos-list.png](/img/blog/seata-ha-nacos-list.png)
-
+![seata-ha-nacos-list.png](/img/blog/seata-ha-nacos-list.png)
 
 ## Deploying the business service
 
@@ -191,7 +190,7 @@ You can refer to [cloud-seata-nacos/README.md](https://github.com/helloworlde/sp
 
 Under the public namespace, create the configurations with data-id `order-service.properties`, `pay-service.properties`, `storage-service.properties`, with the same content. password
 
-```
+```text
 # MySQL
 spring.datasource.url=jdbc:mysql://192.168.199.2:30060/seata?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true &useSSL=false
 spring.datasource.username=root
@@ -329,7 +328,7 @@ Then look at the pods that were created, there are three pods under the seata-ha
 
  Once the application is up and running, in the Nacos service list, there will be the corresponding service
 
- ! [seata-ha-service-list.png](/img/blog/seata-ha-service-list.png)
+ ![seata-ha-service-list.png](/img/blog/seata-ha-service-list.png)
 
  At this point, if you look at the service's logs, you will see that the service has registered with each of the TC's
 
@@ -337,7 +336,7 @@ Then look at the pods that were created, there are three pods under the seata-ha
  kubectl logs -f seata-ha-service-7dbdc6894b-5r8q4 seata-ha-order-service
  ```
 
- ! [seata-ha-service-register.png](/img/blog/seata-ha-service-register.png)
+ ![seata-ha-service-register.png](/img/blog/seata-ha-service-register.png)
 
  Looking at any TC log, you'll see that each service is registered with the TC
 
@@ -345,11 +344,9 @@ Then look at the pods that were created, there are three pods under the seata-ha
  kubelet logs -f seata-ha-server-645844b8b6-9qh5j
  ```
 
-! [seata-ha-tc-register.png](/img/blog/seata-ha-tc-register.png)
-
+![seata-ha-tc-register.png](/img/blog/seata-ha-tc-register.png)
 
 ## Test
-
 
 ### Test Success Scenario
 
@@ -374,11 +371,10 @@ http://192.168.199.2:30081/order/placeOrder \
 
 Checking the TC logs, the transaction was successfully committed:
 
-! [seata-ha-commit-tc-success.png](/img/blog/seata-ha-commit-tc-success.png)
+![seata-ha-commit-tc-success.png](/img/blog/seata-ha-commit-tc-success.png)
 
 View the order-service service log
-! [seata-ha-commit-success.png](/img/blog/seata-ha-commit-service-success.png)
-
+![seata-ha-commit-success.png](/img/blog/seata-ha-commit-service-success.png)
 
 ### Test failure scenario
 
@@ -396,9 +392,9 @@ http://192.168.199.2:30081/order/placeOrder \
  ```
 
  View the logs for TC:
- ! [seata-ha-commit-tc-rollback.png](/img/blog/seata-ha-commit-tc-rollback.png)
+ ![seata-ha-commit-tc-rollback.png](/img/blog/seata-ha-commit-tc-rollback.png)
 
  View the logs of the service :
- ! [seata-ha-commit-service-rollback.png](/img/blog/seata-ha-commit-service-rollback.png)
+ ![seata-ha-commit-service-rollback.png](/img/blog/seata-ha-commit-service-rollback.png)
 
  Multiple calls to view the service logs reveal that transaction registration is randomly initiated to one of the T Cs, and when capacity is expanded or scaled down, the corresponding TC participates or withdraws, proving that the high availability deployment is in effect.
