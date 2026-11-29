@@ -210,3 +210,7 @@ The React, React DOM, React Router DOM, Moment.js and Ant Design files in
 static/saga-designer-legacy/dist/ are licensed under the MIT license. See
 static/saga-designer-legacy/dist/THIRD-PARTY-LICENSES.txt for their notices
 and license terms.
+
+For the JavaScript, styles and fonts under static/saga-designer, see
+static/saga-designer/THIRD-PARTY-LICENSES.txt for the corresponding license
+texts and third-party notices.
