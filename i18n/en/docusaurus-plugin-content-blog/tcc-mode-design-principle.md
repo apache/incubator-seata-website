@@ -56,7 +56,6 @@ In a debit scenario, the debit is cancelled and the Cancel operation performs th
 
 ![image.png](/img/blog/tow_step.png)
 
-
 <a name="bce861f1"></a>
 
 #### 2, **Concurrency Control**
@@ -89,7 +88,6 @@ When you implement TCC service, you should allow empty rollback, but refuse to e
 
 ![image.png](/img/blog/susp.png)
 
-
 <a name="5322a3d5"></a>
 
 #### 5. Idempotent control
@@ -101,6 +99,5 @@ Whether it is network packet retransmission or compensation execution of abnorma
 ### Roadmap
 
 Currently we have released version 0.4.0, we will release version 0.5 ~ 1.0, continue to improve and enrich the functions of AT, TCC mode, and solve the problem of high availability of the server side, after version 1.0, this open source product will reach the standard of production environment.
-
 
 ![image1.png](/img/blog/roadmap.png)

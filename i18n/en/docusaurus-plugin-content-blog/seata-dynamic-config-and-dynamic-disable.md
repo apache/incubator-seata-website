@@ -7,11 +7,10 @@ date: 2019/12/17
 ---
 
 # Preface.
+
 Seata's dynamic degradation needs to be combined with the dynamic configuration subscription feature of the configuration centre. Dynamic configuration subscription, that is, through the configuration centre to listen to the subscription, according to the need to read the updated cache value, ZK, Apollo, Nacos and other third-party configuration centre have ready-made listener can be achieved dynamic refresh configuration; dynamic degradation, that is, by dynamically updating the value of the specified configuration parameter, so that Seata can be dynamically controlled in the running process of the global transaction invalidated (at present, only the AT mode has). (currently only AT mode has this feature).
 
 So how do the multiple configuration centres supported by Seata adapt to different dynamic configuration subscriptions and how do they achieve degradation? Here is a detailed explanation from the source code level.
-
-
 
 # Dynamic Configuration Subscriptions
 
@@ -67,8 +66,6 @@ ConfigurationChangeEvent The event class used to save configuration changes, it 
 
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191215175232.png)
 
-
-
 How does the getConfig method sense changes to the file configuration? We click into it and find that it ends up with the following logic:
 
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191215162713.png)
@@ -98,8 +95,6 @@ configListenersMap is a configuration listener cache for FileConfiguration with 
 As you can see from the data structure, each configuration property can be associated with multiple event listeners.
 
 Eventually the onProcessEvent method is executed, which is the default method in the listener's base interface, and it calls the onChangeEvent method, which means that it will eventually call the implementation in the FileListener.
-
-
 
 # Dynamic Degradation
 
@@ -145,4 +140,3 @@ The current Configuration Centre will subscribe to the demotion event listener d
 # Author Bio
 
 Zhang Chenghui, currently working in the technology platform department of Zhongtong Technology Information Centre as a Java engineer, mainly responsible for the development of Zhongtong messaging platform and all-links pressure testing project, love to share technology, WeChat public number "back-end advanced" author, technology blog ([https://objcoding.com/](https://objcoding.com/)) Blogger, Seata Contributor, GitHub ID: objcoding.
-

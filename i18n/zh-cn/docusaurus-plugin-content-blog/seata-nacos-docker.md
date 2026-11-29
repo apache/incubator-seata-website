@@ -301,19 +301,19 @@ docker run -d --name seata -p 8091:8091 -e SEATA_IP=你想指定的ip -e SEATA_P
 
   1.由于 seata 容器内没有内置 vim,我们可以直接将要文件夹 cp 到宿主机外来编辑好了,再 cp 回去
 
-```
+```text
 docker cp 容器id:seata-server/resources 你想放置的目录
 ```
 
   2.使用如下代码获取两个容器的 ip 地址
 
-```
+```text
 docker inspect --format='{{.NetworkSettings.IPAddress}}' ID/NAMES
 ```
 
   3.nacos-config.txt 编辑为如下内容
 
-```
+```text
 transport.type=TCP
 transport.server=NIO
 transport.heartbeat=true
@@ -398,7 +398,7 @@ metrics.exporterPrometheusPort=9898
 
   4.registry.conf 编辑为如下内容
 
-```
+```text
 registry {
   # file 、nacos 、eureka、redis、zk、consul、etcd3、sofa
   type = "nacos"
@@ -445,7 +445,7 @@ eg: sh $\{SEATAPATH}/script/config-center/nacos/nacos-config.sh -h localhost -p 
 
   1.拉取博文中所示的项目,修改 test-service 的 application.yml 与 registry.conf
 
-```
+```text
 registry {
   type = "nacos"
   nacos {
@@ -465,7 +465,7 @@ config {
 
 ```
 
-```
+```text
 server:
   port: 38888
 spring:
@@ -505,7 +505,7 @@ mybatis-plus:
 
   2.把修改完成的 registry.conf 复制到 test-client-resources 中,并修改 application
 
-```
+```text
 spring:
   application:
      name: test

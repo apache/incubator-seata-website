@@ -48,4 +48,3 @@ description: Seata Community Meetup·Hangzhou Station was successfully held at Z
 ### Special Awards
 
 ![](/img/doc/TB1khDVw.z1gK0jSZLeXXb9kVXa-6720-4480.jpg)
-

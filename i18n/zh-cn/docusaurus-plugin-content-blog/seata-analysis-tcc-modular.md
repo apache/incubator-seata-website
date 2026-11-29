@@ -189,6 +189,7 @@ TCCResourceManager 负责管理 TCC 模式下资源的注册、分支的注册�
         }
     }
 ```
+
 通过参数 xid、branchId、resourceId、applicationData 恢复业务的上下文 businessActionContext。
 
 根据获取到的上下文通过反射执行 commit 方法，并返回执行结果。回滚方法类似。
@@ -239,12 +240,13 @@ spring 模块中的 TccActionInterceptor 的 invoke() 方法在被代理的 rpc 
 
 1.doTccActionLogStore() 这个方法中，调用了两个比较重要的方法：
 fetchActionRequestContext(method, arguments)，这个方法把被 @BusinessActionContextParam 注解的参数取出来，在下面的 init 方法中塞入 BusinessActionComtext ，同时塞入的还有事务相关参数。
+
 DefaultResourceManager.get().branchRegister(BranchType.TCC, actionName, null, xid,applicationContextStr, null)，这个方法执行 TCC 模式下事务参与者事务分支的注册。
 
 2.回调执行 targetCallback.execute() ，被代理的 bean 具体的业务，即 prepare() 方法。
 
-
 ## 五  .总结
+
 tcc模块，主要提供以下功能 ：
 
 1. 定义两阶段协议注解，提供 tcc 模式下事务流程需要的属性。
@@ -253,4 +255,5 @@ tcc模块，主要提供以下功能 ：
 4. 提供 TCC 模式下事务流程的处理类，让 MethodInterceptor 代理类不执行具体模式的事务流程，而是下放到 tcc 模块。
 
 ## 五  .相关
+
 作者：赵润泽，[系列地址](https://blog.csdn.net/qq_37804737/category_9530078.html)。

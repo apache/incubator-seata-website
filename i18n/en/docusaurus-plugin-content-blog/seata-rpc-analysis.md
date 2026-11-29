@@ -742,7 +742,7 @@ During the startup process of Seata Server, a multitude of processors are regist
 
 If there is a thread pool, the processor's method is executed within that thread pool; otherwise, it is handed over to the EventLoop thread for execution.
 
-Of course, the same approach applies to the Client. 
+Of course, the same approach applies to the Client.
 
 ### Batch Sending
 

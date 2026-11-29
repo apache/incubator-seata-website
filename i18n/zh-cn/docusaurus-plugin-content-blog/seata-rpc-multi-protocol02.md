@@ -16,9 +16,11 @@ date: 2024/08/15
 同样的，我们以提问来深入的方式去探究它。在本文中，我们不仅要了解二进制如何解析成rpcMsg类型，还要知道如何兼容不同版本的协议，那么第一个问题：协议长什么样？
 
 ## 协议结构
+
 <img src="/img/blog/rpc_multi-protocol/04-protocol.jpg" width="900px" />
 
 上图展示了协议在0.7.1之前和之后的变化，（在ProtocolDecoderV1的注释也可以看到，更旧版本的要看ProtocolV1Decoder），可以看到新版本的有以下这些构成部分
+
 - magic-code：0xdada
 - protocal-verson：版本号
 - full-length：总长度
@@ -29,6 +31,7 @@ date: 2024/08/15
 - requestid：请求id
 
 这里我们说明一下seata各版本的server之间对协议的处理差异
+
 - version`<`0.7.1 : 只能处理v0版本的协议（上图中的上半部分，带有flag段的），无法识别其他版本协议
 - 0.7.1`<=`version`<`2.2.0 : 只能处理v1版本的协议（上图中的下半部分），无法识别其他版本协议
 - version`>=`2.2.0 : 可以同时识别v0和v1版本的协议，并处理
@@ -36,7 +39,9 @@ date: 2024/08/15
 那么2.2.0是怎样做到兼容的呢？先卖个关子，在说明这个之前我们先看看v1的encoder和decoder分别都是怎样运作的。需要注意的是，和之前提到的传输机制一样，协议处理也是client和server共用的，所以下面提到的都是通用逻辑。
 
 ## 从ByteBuf到RpcMessage（Encoder/Decoder做了什么）
+
 先来看`ProtocolDecoderV1`
+
 ```java
     public RpcMessage decodeFrame(ByteBuf frame) {
         byte b0 = frame.readByte();
@@ -91,7 +96,9 @@ date: 2024/08/15
         return rpcMessage.protocolMsg2RpcMsg();
     }
 ```
+
 由于encode操作正好和decode操作相反，这里不再重复介绍，我们继续看里面的serialize操作。上面的serialize类来自`SerializerServiceLoader`
+
 ```java
     public static Serializer load(SerializerType type, byte version) throws EnhancedServiceNotFoundException {
         // 先处理PROTOBUF方式的序列化，通过反射工具取得
@@ -131,7 +138,9 @@ date: 2024/08/15
         }
     }
 ```
+
 这样，decoder就得到了一个Serializer，程序运行到`rpcMessage.setBody(serializer.deserialize(bs))`，我们来看看deserialize是怎样处理的
+
 ```java
     public <T> T deserialize(byte[] bytes) {
             return deserializeByVersion(bytes, ProtocolConstants.VERSION_0);
@@ -149,7 +158,9 @@ date: 2024/08/15
         return (T) abstractMessage;
     }
 ```
+
 很遗憾，这个serialize并没有太多逻辑，关键还是在MessageCodecFactory和Codec，我们继续往里看。可以看到`MessageCodecFactory`内容不少，但形式单一，都是根据MessageType返回message和codec，所以这里不再展示factory的内容，我们直接看message和codec，也就是`messageCodec.decode(abstractMessage, in)`，虽然codec类型还是很多，但我们可以看到他们的结构都是相似的，逐个字段解析：
+
 ```java
     // BranchRegisterRequestCodec的decode，这个请求是注册一个事务分支
     public <T> void decode(T t, ByteBuffer in) {
@@ -186,9 +197,11 @@ date: 2024/08/15
         }
     }
 ```
+
 好了，到这里，我们已经得到了branchRegisterRequest，可以愉快地交给TCInboundHandler处理了。
 
 但是问题又来了，我们只看到client（RM/TM）有以下这种添加encoder/decoder的代码，也就是我们知道client都使用当前版本的encoder/decoder处理：
+
 ```java
         bootstrap.handler(
             new ChannelInitializer<SocketChannel>() {
@@ -204,14 +217,17 @@ date: 2024/08/15
                 }
             });
 ```
+
 但server如何处理？还有说好的多版本协议呢？
 
 ## 多版本协议（版本识别和绑定）
+
 我们先来看encoder/decoder的一个类图：
 
 <img src="/img/blog/rpc_multi-protocol/05-encode-decode-class.jpg" width="800px" />
 
 ProtocolDecoderV1我们已经分析完了，ProtocolEncoderV1是反向操作，应该比较好理解，至于ProtocolDecoderV0和ProtocolEncoderV0，从图上也可以看到他们和v1是平行关系，除了v0的操作（虽然目前为止我们还没让他派上用场），他们都是netty里典型的encode和decode的子类，但MultiProtocolDecoder又是什么？他是多版本协议的主角，而且在启动的时候已经注册进server的bootstrap。
+
 ```java
     protected boolean isV0(ByteBuf in) {
         boolean isV0 = false;
@@ -292,10 +308,5 @@ ProtocolDecoderV1我们已经分析完了，ProtocolEncoderV1是反向操作，�
         return -1;
     }
 ```
+
 通过上面的分析，v0终于派上用场（当有旧版本的client注册时，server就会为其分配低版本的encoder/decoder），我们也摸清了多版本协议如何识别、如何绑定。
-
-
-
-
-
-

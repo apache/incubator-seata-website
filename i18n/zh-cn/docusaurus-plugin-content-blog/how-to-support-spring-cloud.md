@@ -18,7 +18,7 @@ keywords: [fescar、seata、分布式事务]
 
 ![Fescar事务过程](/img/blog/fescar-microservices.png)
 
-```
+```text
 1. TM 向 TC 申请开启一个全局事务，全局事务创建成功并生成一个全局唯一的 XID。
 2. XID 在微服务调用链路的上下文中传播。
 3. RM 向 TC 注册分支事务，将其纳入 XID 对应全局事务的管辖。
@@ -345,6 +345,7 @@ public class FescarFeignClient implements Client {
 上面的过程中我们可以看到，FescarFeignClient 对原来的 Request 做了修改，它首先将 XID 从当前的事务上下文中取出，在 XID 不为空的情况下，将 XID 放到了 Header 中。
 
 FeignBeanPostProcessorConfiguration 定义了 3 个 bean：FescarContextBeanPostProcessor、FescarBeanPostProcessor 和 FescarFeignObjectWrapper。其中 FescarContextBeanPostProcessor FescarBeanPostProcessor 实现了 Spring BeanPostProcessor 接口。
+
 以下为 FescarContextBeanPostProcessor 实现。
 
 ```java
@@ -450,7 +451,7 @@ wrap 方法中，如果 bean 是 LoadBalancerFeignClient 的实例对象，那�
 
 下面我们再来看下 Hystrix 部分，为什么要单独把 Hystrix 拆出来看呢，而且 Fescar 代码也单独实现了个策略类。目前事务上下文 RootContext 的默认实现是基于 ThreadLocal 方式的 ThreadLocalContextCore，也就是上下文其实是和线程绑定的。Hystrix 本身有两种隔离状态的模式，基于信号量或者基于线程池进行隔离。Hystrix 官方建议是采取线程池的方式来充分隔离，也是一般情况下在采用的模式：
 
-```
+```text
 Thread or Semaphore
 The default, and the recommended setting, is to run HystrixCommands using thread isolation (THREAD) and HystrixObservableCommands using semaphore isolation (SEMAPHORE).
 

@@ -17,8 +17,7 @@ date: 2019-03-07
 
 ### 业务结构图
 
-![Architecture](/img/blog/seata/seata-1.png) 
-
+![Architecture](/img/blog/seata/seata-1.png)
 
 ### StorageService
 
@@ -118,9 +117,9 @@ public class OrderServiceImpl implements OrderService {
 
 ## Seata 分布式事务解决方案
 
-![undefined](/img/blog/seata/seata-2.png) 
+![undefined](/img/blog/seata/seata-2.png)
 
-此处仅仅需要一行注解 `@GlobalTransactional` 写在业务发起方的方法上: 
+此处仅仅需要一行注解 `@GlobalTransactional` 写在业务发起方的方法上:
 
 ```java
 
@@ -136,7 +135,7 @@ public class OrderServiceImpl implements OrderService {
 
 - 要求: MySQL (InnoDB 存储引擎)。
 
-**提示:** 事实上例子中3个微服务需要3个独立的数据库，但为了方便我们使用同一物理库并配置3个逻辑连接串。 
+**提示:** 事实上例子中3个微服务需要3个独立的数据库，但为了方便我们使用同一物理库并配置3个逻辑连接串。
 
 更改以下xml文件中的数据库url、username和password
 
@@ -149,6 +148,7 @@ dubbo-storage-service.xml
     <property name="username" value="xxx" />
     <property name="password" value="xxx" />
 ```
+
 ### Step 2: 为 Seata 创建 UNDO_LOG 表
 
 `UNDO_LOG` 此表用于 Seata 的AT模式。
@@ -201,6 +201,7 @@ CREATE TABLE `account_tbl` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
+
 ### Step 4: 启动 Seata-Server 服务
 
 - 下载Server [package](https://github.com/apache/incubator-seata/releases), 并解压。
@@ -222,5 +223,6 @@ sh seata-server.sh 8091 /home/admin/seata/data/
 - 运行BusinessService入口 ([DubboBusinessTester](https://github.com/apache/incubator-seata-samples/blob/master/dubbo/src/main/java/com/seata/seata/samples/dubbo/starter/DubboBusinessTester.java))。
 
 ### 相关项目
+
 * seata:          https://github.com/apache/incubator-seata/
 * seata-samples : https://github.com/apache/incubator-seata-samples  

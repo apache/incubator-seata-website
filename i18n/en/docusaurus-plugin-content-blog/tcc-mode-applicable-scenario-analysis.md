@@ -12,11 +12,11 @@ Fescar 0.4.0 version released the TCC model, contributed by the ant gold service
 <a name="2143093f"></a>
 
 ## Preface: Application scenarios based on TCC model
+
  <br />
 ![1.png](/img/blog/TCC1.png)<br />
 
 The TCC distributed transaction model acts directly on the service layer. It is not coupled with the specific service framework, has nothing to do with the underlying RPC protocol, has nothing to do with the underlying storage media, can flexibly choose the locking granularity of the business resources, reduces the resource locking holding time, has good scalability, and can be said to be designed for independently deployed SOA services.
-
 
 <a name="d9b462de"></a>
 
@@ -148,4 +148,3 @@ TCC model in addition to the role of cross-service distributed transactions this
 ## Roadmap
 
 Currently, we have released 0.4.0, and we will release 0.5 ~ 1.0 to continue to improve and enrich the functionality of AT and TCC modes, and to solve the problem of high availability of the server side. After 1.0, this open source product will reach the standard of production environment. <br /><br /><br />![image1.png](/img/blog/roadmap.png)<br />
-

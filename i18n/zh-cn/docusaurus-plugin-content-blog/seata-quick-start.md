@@ -6,16 +6,16 @@ author: 芋道源码
 date: 2020/04/19
 ---
 
-- [1. 概述](#)
-- [2. 部署单机 TC Server](#)
-- [3. 部署集群 TC Server](#)
-- [4. 接入 Java 应用](#)
+- [1. 概述](#overview)
+- [2. 部署单机 TC Server](#2-部署单机-tc-server)
+- [3. 部署集群 TC Server](#3-部署集群-tc-server)
+- [4. 接入 Java 应用](#4-接入-java-应用)
 
-# 1. 概述
+## 1. 概述 {#overview}
 
 [Seata](https://github.com/apache/incubator-seata) 是**阿里**开源的一款开源的**分布式事务**解决方案，致力于提供高性能和简单易用的分布式事务服务。
 
-## 1.1 四种事务模式
+### 1.1 四种事务模式 {#11-四种事务模式}
 
 Seata 目标打造**一站式**的分布事务的解决方案，最终会提供四种事务模式：
 
@@ -28,7 +28,7 @@ Seata 目标打造**一站式**的分布事务的解决方案，最终会提供�
 
 > 友情提示：具体的流行度，朋友可以选择看看 [Wanted: who's using Seata](https://github.com/apache/incubator-seata/issues/1246) 每个公司登记的使用方式。
 
-## 1.2 三种角色
+### 1.2 三种角色 {#12-三种角色}
 
 在 Seata 的架构中，一共有三个角色：
 
@@ -54,7 +54,7 @@ Seata 目标打造**一站式**的分布事务的解决方案，最终会提供�
 - TM 请求 TC 告诉 **XID** 对应的全局事务是进行提交还是回滚。
 - TC 驱动 RM 们将 **XID** 对应的自己的本地事务进行提交还是回滚。
 
-## 1.3 框架支持情况
+### 1.3 框架支持情况 {#13-框架支持情况}
 
 Seata 目前提供了对主流的**微服务框架**的支持：
 
@@ -93,7 +93,7 @@ Seata 目前提供了对主流的**微服务框架**的支持：
 - MyBatis、MyBatis-Plus
 - JPA、Hibernate
 
-## 1.4 案例情况
+### 1.4 案例情况 {#14-案例情况}
 
 从 [Wanted: who's using Seata](https://github.com/apache/incubator-seata/issues/1246) 的登记情况，Seata 已经在国内很多团队开始落地，其中不乏有滴滴、韵达等大型公司。可汇总如下图：
 
@@ -103,7 +103,7 @@ Seata 目前提供了对主流的**微服务框架**的支持：
 
 从案例的情况来说，Seata 可能给是目前已知最可靠的分布式事务解决方案，至少对它进行技术投入是非常不错的选择。
 
-# 2. 部署单机 TC Server
+## 2. 部署单机 TC Server {#2-部署单机-tc-server}
 
 本小节，我们来学习部署**单机** Seata **TC** Server，常用于学习或测试使用，不建议在生产环境中部署单机。
 
@@ -116,7 +116,7 @@ Seata 目前提供了对主流的**微服务框架**的支持：
 
 哔哔完这么多，我们开始正式部署单机 TC Server，这里艿艿使用 macOS 系统，和 Linux、Windows 是差不多的，朋友脑补翻译。
 
-## 2.1 下载 Seata 软件包
+### 2.1 下载 Seata 软件包 {#21-下载-seata-软件包}
 
 打开 [Seata 下载页面](https://github.com/apache/incubator-seata/releases)，选择想要的 Seata 版本。这里，我们选择 [v1.1.0](https://github.com/apache/incubator-seata/releases/tag/v1.1.0) 最新版本。
 
@@ -140,7 +140,7 @@ $ ls -ls
  0 drwxr-xr-x  138 yunai  staff   4416 Apr  2 07:46 lib #  seata-*.jar + 依赖库
 ```
 
-## 2.2 启动 TC Server
+### 2.2 启动 TC Server {#22-启动-tc-server}
 
 执行 `nohup sh bin/seata-server.sh &` 命令，启动 TC Server 在后台。在 `nohup.out` 文件中，我们看到如下日志，说明启动成功：
 
@@ -162,9 +162,9 @@ total 0
 0 -rw-r--r--  1 yunai  staff  0 Apr  2 08:36 root.data
 ```
 
-后续，朋友可以阅读[「4. 接入 Java 应用」](#)小节，开始使用 Seata 实现分布式事务。
+后续，朋友可以阅读[「4. 接入 Java 应用」](#4-接入-java-应用)小节，开始使用 Seata 实现分布式事务。
 
-# 3. 部署集群 TC Server
+## 3. 部署集群 TC Server {#3-部署集群-tc-server}
 
 本小节，我们来学习部署**集群** Seata **TC** Server，实现高可用，生产环境下必备。在集群时，多个 Seata TC Server 通过 **db** 数据库，实现全局事务会话信息的共享。
 
@@ -176,7 +176,7 @@ Seata TC Server 对主流的注册中心都提供了集成，具体可见 [disco
 
 哔哔完这么多，我们开始正式部署单机 TC Server，这里艿艿使用 macOS 系统，和 Linux、Windows 是差不多的，朋友脑补翻译。
 
-## 3.1 下载 Seata 软件包
+### 3.1 下载 Seata 软件包 {#31-下载-seata-软件包}
 
 打开 [Seata 下载页面](https://github.com/apache/incubator-seata/releases)，选择想要的 Seata 版本。这里，我们选择 [v1.1.0](https://github.com/apache/incubator-seata/releases/tag/v1.1.0) 最新版本。
 
@@ -200,7 +200,7 @@ $ ls -ls
  0 drwxr-xr-x  138 yunai  staff   4416 Apr  2 07:46 lib #  seata-*.jar + 依赖库
 ```
 
-## 3.2 初始化数据库
+### 3.2 初始化数据库 {#32-初始化数据库}
 
 ① 使用 [`mysql.sql`](https://github.com/apache/incubator-seata/blob/develop/script/server/db/mysql.sql) 脚本，初始化 Seata TC Server 的 db 数据库。脚本内容如下：
 
@@ -280,11 +280,11 @@ $ wget https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.19/mysql-co
 
 然后，修改 `conf/file` 配置文件，使用该 MySQL 8.X JDBC 驱动。如下图所示：![`seata` 数据库 - MySQL 8.X](http://www.iocoder.cn/images/Seata/2017-01-01/24.png)
 
-## 3.3 设置使用 Nacos 注册中心
+### 3.3 设置使用 Nacos 注册中心 {#33-设置使用-nacos-注册中心}
 
 修改 `conf/registry.conf` 配置文件，设置使用 Nacos 注册中心。如下图所示：![`conf/registry.conf` 配置文件](http://www.iocoder.cn/images/Seata/2017-01-01/25.png)
 
-## 3.4 启动 TC Server
+### 3.4 启动 TC Server {#34-启动-tc-server}
 
 ① 执行 `nohup sh bin/seata-server.sh -p 18091 -n 1 &` 命令，启动**第一个** TC Server 在后台。
 
@@ -310,42 +310,42 @@ Loading class `com.mysql.jdbc.Driver'. This is deprecated. The new driver class 
 
 ③ 打开 Nacos 注册中心的控制台，我们可以看到有**两个** Seata TC Server 示例。如下图所示：![Nacos 控制台](http://www.iocoder.cn/images/Seata/2017-01-01/26.png)
 
-# 4. 接入 Java 应用
+## 4. 接入 Java 应用 {#4-接入-java-应用}
 
-## 4.1 AT 模式
+### 4.1 AT 模式 {#41-at-模式}
 
 **① Spring Boot**
 
-1、[《芋道 Spring Boot 分布式事务 Seata 入门》](http://www.iocoder.cn/Spring-Boot/Seata/?self)的[「2. AT 模式 + 多数据源」](#)小节，实现单体 Spring Boot 项目在多数据源下的分布式事务。
+1、[《芋道 Spring Boot 分布式事务 Seata 入门》](http://www.iocoder.cn/Spring-Boot/Seata/?self)的「2. AT 模式 + 多数据源」小节，实现单体 Spring Boot 项目在多数据源下的分布式事务。
 
 ![整体图](http://www.iocoder.cn/images/Spring-Boot/2020-10-01/01.png)
 
-2、[《芋道 Spring Boot 分布式事务 Seata 入门》](http://www.iocoder.cn/Spring-Boot/Seata/?self)的[「AT 模式 + HttpClient 远程调用」](#)小节，实现多个 Spring Boot 项目的分布事务。
+2、[《芋道 Spring Boot 分布式事务 Seata 入门》](http://www.iocoder.cn/Spring-Boot/Seata/?self)的「AT 模式 + HttpClient 远程调用」小节，实现多个 Spring Boot 项目的分布事务。
 
 ![整体图](http://www.iocoder.cn/images/Spring-Boot/2020-10-01/21.png)
 
 **② Dubbo**
 
-[《Dubbo 分布式事务 Seata 入门》](http://www.iocoder.cn/Dubbo/Seata/?sef)的[「2. AT 模式」](#)小节，实现多个 Dubbo 服务下的分布式事务。
+[《Dubbo 分布式事务 Seata 入门》](http://www.iocoder.cn/Dubbo/Seata/?sef)的「2. AT 模式」小节，实现多个 Dubbo 服务下的分布式事务。
 
 ![整体图](http://www.iocoder.cn/images/Dubbo/2020-04-15/01.png)
 
 **③ Spring Cloud**
 
-[《芋道 Spring Cloud Alibaba 分布式事务 Seata 入门》](http://www.iocoder.cn/Spring-Cloud-Alibaba/Seata/?self)的[「3. AT 模式 + Feign」](#)小节，实现多个 Spring Cloud 服务下的分布式事务。
+[《芋道 Spring Cloud Alibaba 分布式事务 Seata 入门》](http://www.iocoder.cn/Spring-Cloud-Alibaba/Seata/?self)的「3. AT 模式 + Feign」小节，实现多个 Spring Cloud 服务下的分布式事务。
 
 ![整体图](http://www.iocoder.cn/images/Spring-Cloud/2020-07-15/01.png)
 
-## 4.2 TCC 模式
+### 4.2 TCC 模式 {#42-tcc-模式}
 
 - 文档：[《Seata 文档 —— TCC 模式》](/docs/dev/mode/tcc-mode/)
 - 示例：https://github.com/apache/incubator-seata-samples/blob/master/tcc-sample
 
-## 4.3 Saga 模式
+### 4.3 Saga 模式 {#43-saga-模式}
 
 - 文档：[《Seata 文档 —— Saga 模式》](/docs/dev/mode/saga-mode/)
 - 示例：https://github.com/apache/incubator-seata-samples/tree/master/saga-sample
 
-## 4.4 XA 模式
+### 4.4 XA 模式 {#44-xa-模式}
 
 Seata 正在开发中...

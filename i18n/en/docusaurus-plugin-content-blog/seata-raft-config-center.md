@@ -7,10 +7,11 @@ keywords: [seata, distributed transactions, configuration center, Raft, RocksDB]
 ---
 
 # 1. Backgroud
+
 Currently seata supports rich third-party configuration center, but consider the convenience of using at the same time in order to reduce the threshold of using seata, in seata-server using the existing sofa-jraft+rocksdb to build a configuration center function, seata-client directly communicate with the seata-server to obtain the seata-related configuration. seata-related configuration , do not need to go to the third-party configuration center to read , to achieve the configuration center since the closed loop .
 
-
 # 2. Design Description
+
 ## 2.1 Configuration Center
 
 In the current third-party configuration center implementation, the Client and Server are decoupled when it comes to configuration centers. Both the Client and Server access configuration items through the Configuration instance. The initialization behavior for Configuration is consistent on both the Client and Server sides, involving connecting to the configuration center middleware to fetch configurations and add listeners, etc.
@@ -20,8 +21,6 @@ When the configuration center is implemented using Raft, the configuration data 
 
 To ensure consistency with the original configuration center logic, both the Client and Server still access configuration items through the `RaftConfiguration` instance without directly interacting with RocksDB.
 ![img](/img/blog/seata-raft-config-center2.png)
-
-
 
 ![img](/img/blog/seata-raft-config-center3.png)
 
@@ -50,9 +49,10 @@ public class ServerApplication {
 }
 ```
 
-
 ## 2.2 Configuration Storage Module
+
 ![img](/img/blog/seata-raft-config-center4.png)
+
 ### Abstract Design
 
 To support and extend more KV in-memory key-value pair databases in the future (such as LevelDB, Caffeine), an abstract `ConfigStoreManager` interface and an abstract class `AbstractConfigStoreManager` have been defined, providing the following common methods:
@@ -68,8 +68,6 @@ To support and extend more KV in-memory key-value pair databases in the future (
 - ...
 
 `ConfigStoreManagerFactory` and `ConfigStoreManagerProvider`: Configuration storage factory class and provider implemented using SPI mechanism.
-
-
 
 ### Configuration Listening
 
@@ -94,6 +92,7 @@ Considering that the number of tenants is unknown in advance (and thus we cannot
 ![img](/img/blog/seata-raft-config-center5.png)
 
 # 3. Usage
+
 ## 3.0 Prepare Configuration File
 
 First, prepare the configuration file. You can refer to the example configuration file [here](https://github.com/apache/incubator-seata/blob/2.x/script/config-center/config.txt). Place this configuration file in the resource directory of the Seata server project.
@@ -138,6 +137,7 @@ In Seata-Server, an **initial configuration file** is required as the Server-sid
 > Note: The **initial configuration file** of the nodes in the Raft cluster must be consistent.
 
 ## 3.2 Console Configuration Management Interface
+
 When the **Raft mode** is used as the configuration center on the server side, you can manage the configuration center through the built-in configuration management page in [Seata Console](http://127.0.0.1:7091). Users can perform CRUD operations (create, read, update, delete) on configurations stored in the Seata-Server cluster. Note that these operations affect the entire cluster, so changes can be made on **any node** in the cluster, and all operations will be synchronized across the cluster via Raft.
 
 > Note: This configuration management page is only available when the configuration center is set to **Raft mode** and is not accessible for other configuration center types.
@@ -152,9 +152,7 @@ For example:
 - namespace=dev, dataId=seata-server.properties, dataId=seata-client.yaml
 - namespace=prop, dataId=seata-server.properties, dataId=seata-client.txt
 
-
 ![img](/img/blog/seata-raft-config-center配置隔离.png)
-
 
 ### 3.2.2 Configuration Upload
 
@@ -184,20 +182,15 @@ In the configuration item list, users can **add**, **modify**, or **delete** a s
 
 - **Add:** Add a new configuration item to the current configuration.
 
-
 ![img](/img/blog/seata-raft-config-center配置修改1.png)
 
 - **Update:** Change the value of a specified configuration item.
-
 
 ![img](/img/blog/seata-raft-config-center配置修改2.png)
 
 - **Delete:** Remove a specified configuration item.
 
-
 ![img](/img/blog/seata-raft-config-center配置修改3.png)
-
-
 
 ## 3.3 Client-Side Configuration
 
@@ -225,4 +218,3 @@ Additionally, the client needs to include the **HttpClient** dependency to retri
 ```
 
 After the configuration is complete, when the client application starts, it will subscribe to and retrieve the configuration specified by **namespace** and **dataId** from the server configured in `raft.server-addr`. The client will also automatically fetch the latest configuration when changes are detected through the listener mechanism.
-

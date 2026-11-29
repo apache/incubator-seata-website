@@ -8,39 +8,27 @@ date: 2021/01/04
 
 # The getty-based seata-golang communication model
 
-
-
 Author | Liu Xiaomin Yu Yu
 
 ## I. Introduction
 
-
 In the Java world, netty is a widely used high-performance network communication framework, and many RPC frameworks are based on netty. In the golang world, [getty](https://github.com/AlexStocks/getty) is also a high-performance network communication library similar to netty. getty was originally developed by Yu Yu, the leader of the dubbogo project, and is available in [dubbo-go](https://) as an underlying communication library. github.com/apache/dubbo-go). With the donation of dubbo-go to the apache foundation, getty eventually made its way into the apache family and was renamed [dubbo-getty](https://github.com/apache/dubbo-getty), thanks to the efforts of the community.
-
 
 In '18, I was practicing microservices in my company, and the biggest problem I encountered at that time was distributed transactions. In the same year, Ali open-sourced their distributed transaction solution in the community, and I quickly noticed this project, which was initially called fescar, but later renamed seata. Since I was very interested in open source technology, I added a lot of community groups, and at that time, I also paid attention to the dubbo-go project, and silently dived in it. As I learnt more about seata, the idea of making a go version of a distributed transaction framework gradually emerged.
 
-
 To make a golang version of distributed transaction framework, one of the first problems is how to achieve RPC communication. dubbo-go is a very good example in front of us, so we started to study the underlying getty of dubbo-go.
-
 
 ## How to implement RPC communication based on getty?
 
-
 The overall model of the getty framework is as follows:
 
-
-! [image.png]( /img/doc/O1CN011TIcL01jY4JaweOfV_6000000004559-2-tps-954-853.png)
-
+![image.png]( /img/doc/O1CN011TIcL01jY4JaweOfV_6000000004559-2-tps-954-853.png)
 
 The following is a detailed description of the RPC communication process of seata-golang with related code.
 
-
 ### 1. Establish Connection
 
-
 To implement RPC communication, we need to establish a network connection first, let's start from [client.go](https://github.com/apache/dubbo-getty/blob/master/client.go).
-
 
  ```go
  func (c *client) connect() {
@@ -71,11 +59,9 @@ To implement RPC communication, we need to establish a network connection first,
  }
  ```
 
-
  The `connect()` method gets a session connection via the `dial()` method into the dial() method:
 
-
- ```
+ ```text
 func (c *client) dial() Session {
 switch c.endPointType {
 case TCP_CLIENT.
@@ -92,9 +78,7 @@ return nil
 }
 ```
 
-
 We're concerned with TCP connections, so we continue into the `c.dialTCP()` method:
-
 
  ```go
  func (c *client) dialTCP() Session {
@@ -132,15 +116,11 @@ We're concerned with TCP connections, so we continue into the `c.dialTCP()` meth
  }
  ```
 
-
 At this point, we know how getty establishes a TCP connection and returns a TCPSession.
-
 
 ### 2. Sending and Receiving Messages
 
-
 How does it send and receive messages? Let's go back to the connection method and look at the next line, which is `ss.(*session).run()`. After this line of code, the code is a very simple operation, so we guess that the logic of this line of code must include sending and receiving messages, and then go to the `run()` method:
-
 
 ```go
 func (s *session) run() {
@@ -151,9 +131,7 @@ go s.handlePackage()
 }
  ```
 
-
  There are two goroutines up here, `handleLoop` and `handlePackage`, which literally match our guesses into the `handleLoop()` method:
-
 
  ```go
  func (s *session) handleLoop() {
@@ -204,12 +182,9 @@ go s.handlePackage()
  }
  ```
 
-
 With the above code, it is easy to see that the `handleLoop()` method handles the logic of sending the message, which is encoded into binary bits by `s.writer` and then sent over the established TCP connection. This `s.writer` corresponds to the Writer interface, which is an interface that must be implemented by the RPC framework.
 
-
 Moving on to the `handlePackage()` method:
-
 
 ```go
 func (s *session) handlePackage() {
@@ -233,9 +208,7 @@ panic(fmt.Sprintf("unknown type session{%#v}", s))
 }
 ```
 
-
 Go to the `handleTCPPackage()` method:
-
 
  ```go
  func (s *session) handleTCPPackage() error {
@@ -282,18 +255,13 @@ Go to the `handleTCPPackage()` method:
  }
  ```
 
-
 From the above code logic, we analyse that the RPC consumer needs to decode the binary bits received from the TCP connection into messages that can be consumed by RPC, and this work is implemented by s.reader, so we need to implement the Reader interface corresponding to s.reader in order to build the RPC communication layer.
-
 
 ### 3. How to decouple the underlying network message processing logic from the business logic
 
-
 We all know that netty decouples the underlying network logic from the business logic through the boss thread and the worker thread. So how does getty do it?
 
-
 At the end of the `handlePackage()` method, we see that the incoming message is put into the `s.addTask(pkg)` method, so let's move on:
-
 
 ```go
 func (s *session) addTask(pkg interface{}) {
@@ -309,12 +277,9 @@ f()
 }
  ```
 
-
  The `pkg` argument is passed to an anonymous method that ends up in `taskPool`. This method is critical, and I ran into a pitfall later on when I wrote the seata-golang code, which is analysed later.
 
-
  Next we look at the definition of [taskPool](https://github.com/dubbogo/gost/blob/master/sync/task_pool.go):
-
 
  ```go
  // NewTaskPoolSimple builds a simple task pool.
@@ -330,9 +295,7 @@ f()
  }
  ```
 
-
 Builds a channel `sem` with a buffer size of size (defaults to `runtime.NumCPU() * 100`). Then look at the method ``AddTaskAlways(t task)``:
-
 
 ```go
 func (p *taskPoolSimple) AddTaskAlways(t task) {
@@ -358,15 +321,11 @@ goSafely(t)
 }
  ```
 
-
  When a task is added, it is consumed by len(p.sem) goroutines, and if no goroutine is free, a temporary goroutine is started to run t(). This is equivalent to having len(p.sem) goroutines to form a goroutine pool, and the goroutines in the pool process business logic instead of the goroutines that process network messages to run business logic, thus achieving decoupling. One of the pitfalls I encountered when writing seata-golang was that I forgot to set the taskPool, which resulted in the same goroutine handling the business logic and the underlying network message logic. When I blocked the business logic and waited for a task to complete, I blocked the entire goroutine, and I couldn't receive any messages during the blocking period.
-
 
  ### 4. Implementation
 
-
  The following code is available at [getty.go](https://github.com/apache/dubbo-getty/blob/master/getty.go):
-
 
  ```go
  // Reader is used to unmarshal a complete pkg from buffer
@@ -386,7 +345,6 @@ goSafely(t)
   Writer
  }
  ```
-
 
  ```go
  // EventListener is used to process pkg that received from remote session
@@ -419,19 +377,14 @@ goSafely(t)
  }
  ```
 
-
 By analysing the entire getty code, we only need to implement `ReadWriter` to encode and decode RPC messages, and then implement `EventListener` to handle the corresponding specific logic of RPC messages, and then inject the `ReadWriter` implementation and the `EventLister` implementation into the Client and Server sides of RPC, then we can implement RPC communication. Inject the `ReadWriter` implementation and `EventLister` implementation into the Client and Server side of RPC to achieve RPC communication.
-
 
 #### 4.1 Codec Protocol Implementation
 
-
 The following is the definition of the seata protocol:
-! [image-20201205214556457.png](https://cdn.nlark.com/yuque/0/2020/png/737378/1607180799872-5f96afb6-680d-4e69-8c95-b8fd1ac4c3a7.png #align=left&display=inline&height=209&margin=%5Bobject%20Object%5D&name=image-20201205214556457.png& originHeight=209&originWidth=690&size=18407&status=done&style=none&width=690)
-
+![image-20201205214556457.png](https://cdn.nlark.com/yuque/0/2020/png/737378/1607180799872-5f96afb6-680d-4e69-8c95-b8fd1ac4c3a7.png#align=left&display=inline&height=209&margin=%5Bobject%20Object%5D&name=image-20201205214556457.png&originHeight=209&originWidth=690&size=18407&status=done&style=none&width=690)
 
 In the ReadWriter interface implementation [`RpcPackageHandler`](https://github.com/opentrx/seata-golang), call the Codec method to codec the message body in the above format:
-
 
 ```go
 // Encode the message into binary bits
@@ -457,12 +410,9 @@ return nil, 0
 }
  ```
 
-
  #### 4.2 Client Side Implementation
 
-
  Let's look at the client-side implementation of `EventListener` [`RpcRemotingClient`](https://github.com/opentrx/seata-golang/blob/dev/pkg/client/rpc_remoting_client. go):
-
 
  ```go
  func (client *RpcRemoteClient) OnOpen(session getty.Session) error {
@@ -528,15 +478,11 @@ return nil, 0
  }
  ```
 
-
  The logic of `clientSessionManager.RegisterGettySession(session)` is analysed in subsection 4.4.
-
 
  #### 4.3 Server-side Transaction Coordinator Implementation
 
-
  See [``DefaultCoordinator``](https://github.com/opentrx/seata-golang/blob/dev/tc/server/default_coordinator_event_listener.go) for code:
-
 
  ```go
  func (coordinator *DefaultCoordinator) OnOpen(session getty.Session) error {
@@ -610,10 +556,8 @@ return nil, 0
  }
  ```
 
-
 `coordinator.OnRegTmMessage(rpcMessage, session)` registers the Transaction Manager, `coordinator.OnRegRmMessage(rpcMessage, session)` registers the Resource The logic is analysed in Section 4.4.
 The message enters the `coordinator.OnTrxMessage(rpcMessage, session)` method and is routed to the specific logic according to the message type code:
-
 
 ```go
 switch msg.GetTypeCode() {
@@ -650,10 +594,11 @@ return nil
 }
  ```
 
-
  #### 4.4 Session Manager Analysis
+
  After the Client establishes a connection with the Transaction Coordinator, it saves the connection in the map `serverSessions = sync.Map{}` by using `clientSessionManager.RegisterGettySession(session)`. The key of the map is the RemoteAddress of the Transaction Coordinator obtained from the session, and the value is the session. This allows the Client to register the Transaction Manager and Resource Manager with the Transaction Coordinator through a session in the map. See [`getty_client_session_manager.go`]. (https://github.com/opentrx/seata-golang/blob/dev/pkg/client/getty_client_session_manager.go)
  After the Transaction Manager and Resource Manager are registered with the Transaction Coordinator, a connection can be used to send either TM messages or RM messages. We identify a connection with an RpcContext:
+
  ```go
  type RpcContext struct {
   Version string
@@ -665,7 +610,9 @@ return nil
   Session getty.
  Session }
  ```
+
 When a transaction message is received, we need to construct such an RpcContext to be used by the subsequent transaction logic. So, we will construct the following map to cache the mapping relationships:
+
  ```go
  var (
   // session -> transactionRole
@@ -683,13 +630,13 @@ When a transaction message is received, we need to construct such an RpcContext 
   client_resources = sync.Map{}
  )
  ```
+
 In this way, the Transaction Manager and Resource Manager are registered to the Transaction Coordinator via `coordinator.OnRegTmMessage(rpcMessage, session)` and `coordinator.OnRegRmMessage(rpcMessage, session)` respectively. session)` are registered with the Transaction Coordinator, the relationship between applicationId, ip, port and session is cached in the above client_sessions map, and the relationship between applicationId, ip, port and resourceIds (an application may be able to register with the Transaction Coordinator) is cached in the client_resources map. and resourceIds (there may be multiple Resource Managers for an application) in the client_resources map. When needed, we can construct an RpcContext from these mappings, which is very different from the java version of seata, so if you're interested, you can dig a little deeper. See [`getty_session_manager.go`]. (https://github.com/opentrx/seata-golang/blob/dev/tc/server/getty_session_manager.go)
 At this point, we have analysed [seata-golang](https://github.com/opentrx/seata-golang) the entire mechanism of the RPC communication model.
 
 ## III. The Future of seata-golang
 
-The development of [seata-golang](https://github.com/opentrx/seata-golang) started in April this year, and in August it basically realised the interoperability with the java version of [seata 1.2](https://github.com/apache/incubator-) protocol. seata) protocol, implemented AT mode for mysql database (automatically coordinating the commit rollback of distributed transactions), implemented TCC mode, and used mysql to store data on the TC side, which turned TC into a stateless application to support high-availability deployment. The following figure shows the principle of AT mode: ! [image20201205-232516.png]( /img/doc/O1CN01alqsQS1G2oQecFYIs_6000000000565-2-tps-1025-573.png)
-
+The development of [seata-golang](https://github.com/opentrx/seata-golang) started in April this year, and in August it basically realised the interoperability with the java version of [seata 1.2](https://github.com/apache/incubator-) protocol. seata) protocol, implemented AT mode for mysql database (automatically coordinating the commit rollback of distributed transactions), implemented TCC mode, and used mysql to store data on the TC side, which turned TC into a stateless application to support high-availability deployment. The following figure shows the principle of AT mode: ![image20201205-232516.png]( /img/doc/O1CN01alqsQS1G2oQecFYIs_6000000000565-2-tps-1025-573.png)
 
 There is still a lot of work to be done, such as support for the registry, support for the configuration centre, protocol interoperability with the java version of seata 1.4, support for other databases, implementation of the craft transaction coordinator, etc. We hope that developers interested in the distributed transaction problem can join in to build a perfect golang's distributed transaction framework.
 
@@ -699,18 +646,15 @@ If you have any questions, please feel free to join the group [group number 3306
 ### **Author Bio**
 
 Xiaomin Liu (GitHubID dk-lockdown), currently working at h3c Chengdu, is good at using Java/Go language, and has dabbled in cloud-native and microservices related technologies, currently specialising in distributed transactions.
+
 Yu Yu (github @AlexStocks), dubbo-go project and community leader, a programmer with more than 10 years of frontline experience in server-side infrastructure R&D, has participated in the improvement of Muduo/Pika/Dubbo/Sentinel-go and other well-known projects, and is currently engaged in container orchestration and service mesh work in the Trusted Native Department of ants. Currently, he is working on container orchestration and service mesh in the Trusted Native Department of AntGold.
 
 #### References
 
-
 seata official: [https://seata.apache.org](https://seata.apache.org)
-
 
 java version seata：[https://github.com/apache/incubator-seata](https://github.com/apache/incubator-seata)
 
-
 seata-golang project address: [https://github.com/apache/incubator-seata-go](https://github.com/apache/incubator-seata-go)
-
 
 seata-golang go night reading b站分享：[https://www.bilibili.com/video/BV1oz411e72T](https://www.bilibili.com/video/BV1oz411e72T)

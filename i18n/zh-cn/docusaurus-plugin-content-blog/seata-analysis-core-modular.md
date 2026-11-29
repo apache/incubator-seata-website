@@ -67,6 +67,7 @@ store：定了与数据库打交道的数据模型，和与数据库交互的语
 ```
 
 onSuccess、onTransactionException、onException 在 AbstarctCallback 中已经被实现，execute 则由 AbstractExceptionHandler 子类即负责不同事务模式的 handler 类进行实现。
+
 AbstractExceptionHandler 目前有两个子类：AbstractTCInboundHandler 负责处理全局事务的业务，AbstractRMHandler 负责处理分支事务的业务。
 
 2.使用回调机制，优点是：允许 AbstractExceptionHandler 把需要调用的类 Callback 作为参数传递进来，handler 不需要知道 callback 的具体执行逻辑，只要知道 callback 的特性原型和限制条件(参数、返回值)，就可以使用了。

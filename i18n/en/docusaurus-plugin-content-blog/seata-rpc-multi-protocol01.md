@@ -10,6 +10,7 @@ date: 2024/08/15
 ## Overview
 
 In a distributed system, the design of the communication protocol directly affects the reliability and scalability of the system. apache Seata's RPC communication protocol provides the basis for data transfer between components, and source code analysis in this regard is another good way to gain a deeper understanding of seata. In the recent version 2.2.0, I refactored Seata's communication mechanism to support multi-version protocol compatibility, now that the transformation is complete, I will analyze the source code in the new version from the two aspects of the transport mechanism and communication protocol.
+
 This article is the first one to introduce the Seata transport mechanism.
 
 The main characters of RPC communication in seata are `TC`, `TM` and `RM`, of course, the process may also involve other network interactions such as the registration center and even the configuration center, but these relative contents of the communication mechanism is relatively independent, and will not be discussed in this article.
@@ -17,6 +18,7 @@ The main characters of RPC communication in seata are `TC`, `TM` and `RM`, of co
 I will take you on an exploration following a few intuitive questions I asked when I first learned about the source code.
 
 ## Netty in Seata (who's transmitting)
+
 First question: what is the underlying layer of seata communication responsible for the sending of request messages and receiving of request messages? The answer is Netty, and how does Netty work inside Seata? We will explore the core package org.apache.seata.core.rpc.netty to find out.
 
 <img src="/img/blog/rpc_multi-protocol/01-netty-class.jpg" width="700px" />
@@ -24,6 +26,7 @@ First question: what is the underlying layer of seata communication responsible 
 From this inheritance hierarchy we can see that `AbstractNettyRemoting` acts as the parent class of the core, which is implemented by RM and TM and Server(TC), and in fact the core send and receive are already implemented inside this class.
 
 The synchronous sending logic is implemented in `sendSync`, the logic for asynchronous sending `sendAsync` is similar and simpler, so I won't repeat it here, just get the channel and send it.
+
 ```java
 protected Object sendSync(Channel channel, RpcMessage rpcMessage, long timeoutMillis) throws TimeoutException {
         // Non-critical code omitted here
@@ -58,11 +61,13 @@ protected Object sendSync(Channel channel, RpcMessage rpcMessage, long timeoutMi
         }
     }
 ```
+
 And the way messages are received is mainly in the processMessage method, which is called by the classes `AbstractNettyRemotingClient.ClientHandler` and `AbstractNettyRemotingServer.ServerHandler`. ChannelRead, both of which are subclasses of `ChannelDuplexHandler`, are each registered in the client and server bootstrap (why register to the bootstrap to be able to do the receiving?). You have to move to the netty principle for this one)
 
 <img src="/img/blog/rpc_multi-protocol/03-netty-handler.jpg" width="700px" />
 
 Once the message is received it is called into the `processMessage` method of the parent class, let's take a look at the source code
+
 ```java
 protected void processMessage(ChannelHandlerContext ctx, RpcMessage rpcMessage) throws Exception {
         // Non-critical code
@@ -101,7 +106,9 @@ protected void processMessage(ChannelHandlerContext ctx, RpcMessage rpcMessage) 
         }
     }
 ```
+
 These processors and executors are actually processors registered by the client and server: here are some of the processors, which correspond to different MessageTypes, and here is an example of the registration of some of them (they are registered in the NettyRemotingServer# registerProcessor)
+
 ```java
         super.registerProcessor(MessageType.TYPE_GLOBAL_ROLLBACK, onRequestProcessor, messageExecutor);
         super.registerProcessor(MessageType.TYPE_GLOBAL_STATUS, onRequestProcessor, messageExecutor);
@@ -111,9 +118,11 @@ These processors and executors are actually processors registered by the client 
         super.registerProcessor(MessageType.TYPE_REG_RM, regRmProcessor, messageExecutor);
         super.registerProcessor(MessageType.TYPE_REG_CLT, regTmProcessor, null);
 ```
+
 You can see that these processors are actually the processors for seata's various commit rollbacks and so on.
 
 ##  NettyChannel in Seata (how channels are managed)
+
 So, the second question, since netty relies on a channel to send and receive, how will this channel come about? Will it always be held? If it breaks, how do we reconnect it? The answer can be found in the `ChannelManager` and the `processor` of the two regs above.
 
 When RM/TM gets the address of the server and registers (the first time it communicates), if the server can successfully parse the message and find it is a REG message, it will enter `regRmProcessor`/`regTmProcessor`, take TM as an example here.
@@ -157,19 +166,24 @@ When RM/TM gets the address of the server and registers (the first time it commu
         rpcContext.holdInClientChannels(clientIdentifiedMap);
     }
 ```
+
 The ChannelManager manages `RM_CHANNELS` and `RM_CHANNELS`, two complex maps, especially RM_CHANNELS which has 4 layers (resourceId -> applicationId -> ip -> port -> RpcContext).
 
 Having said that the server manages the channel, what about the client? This map management is a little simpler, that is, after successful registration in the onRegisterMsgSuccess also use a `NettyClientChannelManager` in registerChannel, subsequent interaction with the server as much as possible with this channel.
 
 The third problem is that the client can create a new channel if the channel is not available,
 but what if the server receives it and realizes that it is a new channel?
+
 Or what if the server realizes that the channel is not available when it replies asynchronously?
 The answer is still in the `NettyClientChannelManager`, which is relatively complex, the client side need to use the channel,
 in fact, managed by an object pool `nettyClientKeyPool`, which is an apache object pool,
 so when the channel is unavailable, it will also be managed by this pool.
+
 This is an Apache objectPool, Thus, when the channel is unavailable, it will be created with the help of this pool and then returned to the pool after use.
+
 This object pool actually holds the `RegisterTMRequest` at all times, just as it did when it first came in,
 so every time a channel is created , a registration occurs.
+
 ```java
 // NettyClientChannelManager
     public Channel makeObject(NettyPoolKey key) {
@@ -201,9 +215,9 @@ so every time a channel is created , a registration occurs.
 ```
 
 ## Summarize
+
 In this article we learned how seata transfers data with the help of netty, to better see the full picture of netty processing, I created a hierarchical diagram
 
 <img src="/img/blog/rpc_multi-protocol/00-netty-layer.png" width="700px" />
 
 We have already talked about the processing of serverHandler/clientHandler and NettyRemoting (including RM, TM, TC) when the request is sent, and we know the process from the external to the netty processor and then to the internal DefaultCoordinator, but we are still missing Decoder/Encoder. Didn't talk about it, the parsing/encapsulation of the protocol will be done here, serialization and deserialization will also be done, see [Seata's RPC Communication Source Code Analysis 02(Protocol)](seata-rpc-multi-protocol02.md)
-

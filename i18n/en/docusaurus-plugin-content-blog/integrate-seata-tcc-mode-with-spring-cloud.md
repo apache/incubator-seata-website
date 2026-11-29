@@ -11,7 +11,6 @@ date: 2021-01-23
 
 This article will introduce how to integrate Seata (1.4.0) with Spring Cloud and Feign using the TCC mode. In practice, Seata's AT mode can meet about 80% of our distributed transaction needs. However, when dealing with operations on databases and middleware (such as Redis) that do not support transactions, or when using databases that are not currently supported by the AT mode (currently AT supports MySQL, Oracle, and PostgreSQL), cross-company service invocations, cross-language application invocations, or the need for manual control of the entire two-phase commit process, we need to combine the TCC mode. Moreover, the TCC mode also supports mixed usage with the AT mode.
 
-
 # 一、The concept of TCC mode
 
 In Seata, a distributed global transaction follows a two-phase commit model with a Try-[Confirm/Cancel] pattern. Both the AT (Automatic Transaction) mode and the TCC (Try-Confirm-Cancel) mode in Seata are implementations of the two-phase commit. The main differences between them are as follows:
@@ -19,6 +18,7 @@ In Seata, a distributed global transaction follows a two-phase commit model with
 AT mode is based on relational databases that support local ACID transactions (currently supporting MySQL, Oracle, and PostgreSQL):
 
 The first phase, prepare: In the local transaction, it combines the submission of business data updates and the recording of corresponding rollback logs.
+
 The second phase, commit: It immediately completes successfully and automatically asynchronously cleans up the rollback logs.
 The second phase, rollback: It automatically generates compensation operations through the rollback logs to complete data rollback.
 
@@ -34,9 +34,8 @@ In summary, Seata's TCC mode is a manual implementation of the AT mode that allo
 
 # 二、prepare
 
-- regist center [nacos](https://nacos.io/zh-cn/ "nacos") 
+- regist center [nacos](https://nacos.io/zh-cn/ "nacos")
 - [seata server(TC）](/docs/ops/deploy-guide-beginner/ "seata服务端(TC）")
-
 
 # 三、Building TM and TCC-RM
 
@@ -44,7 +43,7 @@ This chapter focuses on the implementation of TCC using Spring Cloud + Feign. Fo
 
 [DEMO](https://github.com/tanzzj/springcloud-seata-feign "服务端搭建文档")
 
-## 3.1 build seata server 
+## 3.1 build seata server
 
 [build server doc](/docs/ops/deploy-guide-beginner/ "服务端搭建文档")
 
@@ -178,4 +177,3 @@ public class TccServiceImpl implements  TccService {
 Please refer to the project source code in section 3.2.
 
 With this, the integration of TCC mode with Spring Cloud is complete.
-

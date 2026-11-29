@@ -7,6 +7,7 @@
     "start": "docusaurus start",
     "start-zh-cn": "docusaurus start --locale zh-cn",
     "build": "docusaurus build",
+    "test:blog-navigation": "node --test plugins/blog-navigation/index.test.js",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

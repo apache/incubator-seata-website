@@ -54,7 +54,7 @@ date: 2019/12/02
 
  	2.然后记得保存哦!接着我们把registry.conf文件打开编辑：
 
-```
+```text
 registry {
   # file 、nacos 、eureka、redis、zk、consul、etcd3、sofa
   type = "nacos"

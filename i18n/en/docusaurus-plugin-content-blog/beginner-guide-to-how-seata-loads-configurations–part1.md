@@ -7,7 +7,9 @@ date: 2025-08-24
 ---
 
 ## Introduction
+
 In internet applications, system configuration information is the cornerstone of software operation and the core on which upper-layer business logic relies. Therefore, configuration information is often loaded at an early stage of the project startup lifecycle to ensure smooth operation of subsequent business processes.
+
 Seata, as a distributed transaction coordinator, follows this same principle. Seata's configuration loading process can be roughly divided into two stages:
 
 1. **Local configuration file loading**
@@ -24,8 +26,11 @@ This article focuses on the first stage—how Seata reads and initializes releva
 ## I. Loading Steps
 
 ### 1.1 Entry Point
+
 In Seata, both the `TC` side and the `Client` side depend on the `autoconfigure-core` module, which defines a core class `SeataPropertiesLoader` implementing the `ApplicationContextInitializer<ConfigurableApplicationContext>` interface.
+
 Classes implementing this interface are executed **before Spring loads bean definitions**, making it ideal for adjusting the `Environment`, registering additional `PropertySources`, or modifying configurations at this stage.
+
 Seata leverages this feature to complete its initial configuration loading early in the project startup process.
 Here’s the core implementation of `SeataPropertiesLoader`:
 
@@ -344,13 +349,3 @@ Due to space limitations, this article only focuses on the “local configuratio
 * How to gracefully implement real-time configuration changes.
 
 Stay tuned for the next article: **"Detailed Analysis of Seata Configuration Center Loading and Dynamic Refresh Mechanism"**.
-
-
-
-
-
-
-
-
-
-

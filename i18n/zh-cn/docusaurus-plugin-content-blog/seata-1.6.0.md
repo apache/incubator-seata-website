@@ -18,6 +18,7 @@ Seata 是一款开源的分布式事务解决方案，提供高性能和简单�
 此版本更新如下：
 
 ### feature：
+
 - [[#4863](https://github.com/apache/incubator-seata/pull/4863)] 支持 oracle 和 postgresql 多主键
 - [[#4649](https://github.com/apache/incubator-seata/pull/4649)] seata-server支持多注册中心
 - [[#4779](https://github.com/apache/incubator-seata/pull/4779)] 支持 Apache Dubbo3
@@ -28,8 +29,8 @@ Seata 是一款开源的分布式事务解决方案，提供高性能和简单�
 - [[#5111](https://github.com/apache/incubator-seata/pull/5111)] 支持Nacos contextPath 配置
 - [[#4802](https://github.com/apache/incubator-seata/pull/4802)] dockerfile 支持 arm64
 
-
 ### bugfix：
+
 - [[#4780](https://github.com/apache/incubator-seata/pull/4780)] 修复超时回滚成功后无法发送TimeoutRollbacked事件
 - [[#4954](https://github.com/apache/incubator-seata/pull/4954)] 修复output表达式错误时，保存执行结果空指针异常
 - [[#4817](https://github.com/apache/incubator-seata/pull/4817)] 修复高版本springboot配置不标准的问题
@@ -66,6 +67,7 @@ Seata 是一款开源的分布式事务解决方案，提供高性能和简单�
 - [[#5163](https://github.com/apache/incubator-seata/pull/5163)] 修复高版本JDK编译失败的问题
 
 ### optimize：
+
 - [[#4681](https://github.com/apache/incubator-seata/pull/4681)] 优化竞争锁过程
 - [[#4774](https://github.com/apache/incubator-seata/pull/4774)] 优化 seataio/seata-server 镜像中的 mysql8 依赖
 - [[#4750](https://github.com/apache/incubator-seata/pull/4750)] 优化AT分支释放全局锁不使用xid
@@ -104,12 +106,11 @@ Seata 是一款开源的分布式事务解决方案，提供高性能和简单�
 - [[#4963](https://github.com/apache/incubator-seata/pull/4963)] 增加 ARM64 流水线 CI 测试
 - [[#4434](https://github.com/apache/incubator-seata/pull/4434)] 移除 seata-server CMS GC 参数
 
-
 ### test：
+
 - [[#4411](https://github.com/apache/incubator-seata/pull/4411)] 测试Oracle数据库AT模式下类型支持
 - [[#4794](https://github.com/apache/incubator-seata/pull/4794)] 重构代码，尝试修复单元测试 `DataSourceProxyTest.getResourceIdTest()`
 - [[#5101](https://github.com/apache/incubator-seata/pull/5101)] 修复zk注册和配置中心报ClassNotFoundException的问题 `DataSourceProxyTest.getResourceIdTest()`
-
 
 非常感谢以下 contributors 的代码贡献。若有无意遗漏，请报告。
 
@@ -150,7 +151,6 @@ Seata 是一款开源的分布式事务解决方案，提供高性能和简单�
 - [miaoxueyu](https://github.com/miaoxueyu)
 
 同时，我们收到了社区反馈的很多有价值的issue和建议，非常感谢大家。
-
 
 #### Link
 

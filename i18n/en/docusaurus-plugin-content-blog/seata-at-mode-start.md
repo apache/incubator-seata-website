@@ -9,8 +9,6 @@ date: 2019/11/27
 
 From the previous article "[Design Principles of Distributed Transaction Middleware Seata](https://mp.weixin.qq.com/s/Pypkm5C9aLPJHYwcM6tAtA)", we talked about some design principles of Seata AT pattern, from which we also know the three roles of AT pattern (RM, TM, TC). I will update the Seata source code analysis series. Today, we are going to analyse what Seata AT mode does at startup.
 
-
-
 # Client Startup Logic
 
 TM is responsible for the whole global transaction manager, so a global transaction is started by TM, TM has a global management class GlobalTransaction, the structure is as follows:
@@ -67,7 +65,7 @@ public class GlobalTransactionScanner extends AbstractAutoProxyCreator implement
 
 During the startup of a Spring-based project, the following initialisation process occurs for this class:
 
-! [image-20191124155455309](https://gitee.com/objcoding/md-picture/raw/master/img/image-20191124155455309.png)
+![image-20191124155455309](https://gitee.com/objcoding/md-picture/raw/master/img/image-20191124155455309.png)
 
 The afterPropertiesSet() method of InitialisingBean calls the initClient() method:
 
@@ -120,7 +118,6 @@ public void init() {
 Calling the TM client init() method will eventually start the netty client (it's not really started yet, it will be started when the object pool is called); a timed task is started to resend the RegisterTMRequest (the RM client sends the RegisterRMRequest) request to try to connect to the server, the logic for this is The logic is that the client channel is cached in channels in the NettyClientChannelManager, so if the channels don't exist and are out of date, then it will try to connect to the server in order to fetch the channel again and cache it in channels; a separate thread is started to handle asynchronous request sending. This is a very clever use of the network module, which will be analysed later in the analysis.
 
 io.seata.core.rpc.netty.AbstractRpcRemoting#init
-
 
 ```java
 public void init() {
@@ -218,7 +215,6 @@ throw new RuntimeException(exx);
 }
 ```
 
-
 GlobalTransactionScanner inherits AbstractAutoProxyCreator for Spring AOP support, and as you can see from the code, GlobalTransactionalInterceptor is used instead of the methods annotated with GlobalTransactional and GlobalLock annotated methods.
 
 GlobalTransactionalInterceptor implements MethodInterceptor: method interceptor.
@@ -268,6 +264,7 @@ private Object handleGlobalTransaction(final MethodInvocation methodInvocation,
   }
 }
 ```
+
 The handleGlobalTransaction() method executes the execute method of the TransactionalTemplate template class:
 
 io.seata.tm.api.TransactionalTemplate#execute
@@ -313,8 +310,6 @@ cleanUp();
 ```
 
 Doesn't the above give you a sense of déjà vu? That's right, the above is often written when we use the API redundant code, now Spring through the proxy model, the redundant code are encapsulated with the template inside it, it will be those redundant code is encapsulated in a unified process processing, and do not need to show you write out, interested can also go to look at the source code of the Mybatis-spring, is also written very exciting.
-
-
 
 # server-side processing logic
 
@@ -414,6 +409,7 @@ From the above code logic, we can see that the registration of RM client is main
 private static final ConcurrentMap<Channel, RpcContext> IDENTIFIED_CHANNELS
   = new ConcurrentHashMap<>();
 ```
+
 IDENTIFIED_CHANNELS contains all TM and RM registered channels.
 
 The following is the TM registration logic:
@@ -448,9 +444,6 @@ The registration of TM client is similar, the information registered is put into
 
 The above source code analysis is based on version 0.9.0.
 
-
 # About the Author
 
 Zhang Chenghui, currently working in the Information Centre of China Communication Technology, Technology Platform Department, as a Java engineer, mainly responsible for the development of China Communication messaging platform and the whole link pressure test project, love to share technology, WeChat public number "back-end advanced" author, technology blog ([https://objcoding.com/](https://objcoding.com/)) Blogger, Seata Contributor, GitHub ID: objcoding.
-
-

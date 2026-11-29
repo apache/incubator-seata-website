@@ -74,7 +74,7 @@ Looking at the source code of RMClient#init(), we find that RMClient first **con
 The relationship between the above RMClient family classes and the process of calling the constructor and init() initialisation method is illustrated in the following diagram:
 ![Relationship between the simplified version of the RMClient.init process and the main classes](http://booogu.top/img/in-post/rmclient_relation.jpg)
 
-So why did you design RMClient with such a more complex inheritance relationship? In fact, it is in order to divide the responsibilities and boundaries of each layer clearly, so that each layer can focus on specific logic processing, to achieve better scalability, this part of the detailed design ideas, you can refer to the Seata RPC module refactoring PR of the operator by Hui brother's article! [The Road to Seata-RPC Refactoring](https://mp.weixin.qq.com/s/PCSZ4a8cgmyZNhbUrO-BZQ))
+So why did you design RMClient with such a more complex inheritance relationship? In fact, it is in order to divide the responsibilities and boundaries of each layer clearly, so that each layer can focus on specific logic processing, to achieve better scalability, this part of the detailed design ideas, you can refer to the Seata RPC module refactoring PR of the operator by Hui brother's article![The Road to Seata-RPC Refactoring](https://mp.weixin.qq.com/s/PCSZ4a8cgmyZNhbUrO-BZQ))
 
 ### The complete flow of initialisation
 

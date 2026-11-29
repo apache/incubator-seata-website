@@ -18,12 +18,14 @@ Seata is an open-source distributed transaction solution that provides high-perf
 The key updates in this version include:
 
 ### Features:
+
 - [[#4661](https://github.com/apache/incubator-seata/pull/4713)] Added support for XID load balancing algorithm.
 - [[#4676](https://github.com/apache/incubator-seata/pull/4676)] Added support for Seata server to expose services through SLB when using Nacos as the registry center.
 - [[#4642](https://github.com/apache/incubator-seata/pull/4642)] Added support for parallel processing of client batch requests.
 - [[#4567](https://github.com/apache/incubator-seata/pull/4567)] Added support for the `find_in_set` function in the WHERE condition.
 
 ### Bug Fixes:
+
 - [[#4515](https://github.com/apache/incubator-seata/pull/4515)] Fixed an issue where SeataTCCFenceAutoConfiguration on the develop branch throws a ClassNotFoundException when the client does not use a DB.
 - [[#4661](https://github.com/apache/incubator-seata/pull/4661)] Fixed SQL exceptions when using PostgreSQL in the console.
 - [[#4667](https://github.com/apache/incubator-seata/pull/4682)] Fixed an exception when updating the map in RedisTransactionStoreManager on the develop branch.
@@ -36,6 +38,7 @@ The key updates in this version include:
 - [[#4653](https://github.com/apache/incubator-seata/pull/4653)] Fixed the exception of non-numeric primary key in INSERT_ON_DUPLICATE.
 
 ### Optimizations:
+
 - [[#4650](https://github.com/apache/incubator-seata/pull/4650)] Fixed a security vulnerability.
 - [[#4670](https://github.com/apache/incubator-seata/pull/4670)] Optimized the number of threads in the `branchResultMessageExecutor` thread pool.
 - [[#4662](https://github.com/apache/incubator-seata/pull/4662)] Optimized the monitoring metrics for rolling back transactions.
@@ -50,11 +53,11 @@ The key updates in this version include:
 - [[#4662](https://github.com/apache/incubator-seata/pull/4662)] Optimized the readability of EnhancedServiceLoader.
 
 ### Tests:
+
 - [[#4544](https://github.com/apache/incubator-seata/pull/4544)] Optimized the jackson package dependency issue in TransactionContextFilterTest.
 - [[#4731](https://github.com/apache/incubator-seata/pull/4731)] Fixed unit test issues in AsyncWorkerTest and LockManagerTest.
 
 A big thanks to the contributors for their valuable code contributions. If inadvertently omitted, please report.
-
 
 <!-- Make sure your GitHub ID is in the list below -->
 - [slievrly](https://github.com/slievrly)

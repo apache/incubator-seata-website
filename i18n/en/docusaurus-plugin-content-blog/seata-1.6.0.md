@@ -17,6 +17,7 @@ Seata is an open-source distributed transaction solution that provides high perf
 Updates in this version:
 
 ### feature：
+
 - [[#4863](https://github.com/apache/incubator-seata/pull/4863)] Support for multiple primary keys in Oracle and PostgreSQL
 - [[#4649](https://github.com/apache/incubator-seata/pull/4649)] Support for multiple registry centers in seata-server
 - [[#4779](https://github.com/apache/incubator-seata/pull/4779)] Support for Apache Dubbo3
@@ -28,6 +29,7 @@ Updates in this version:
 - [[#4802](https://github.com/apache/incubator-seata/pull/4802)] Dockerfile supports arm64
 
 ### Bug Fixes:
+
 - [[#4780](https://github.com/apache/incubator-seata/pull/4780)] Fixed the issue where TimeoutRollbacked event wasn't sent after a successful timeout rollback.
 - [[#4954](https://github.com/apache/incubator-seata/pull/4954)] Fixed NullPointerException when the output expression was incorrect.
 - [[#4817](https://github.com/apache/incubator-seata/pull/4817)] Fixed the problem with non-standard configuration in higher versions of Spring Boot.
@@ -64,6 +66,7 @@ Updates in this version:
 - [[#5163](https://github.com/apache/incubator-seata/pull/5163)] Fixed compilation failure in higher versions of JDK.
 
 ### Optimization:
+
 - [[#4681](https://github.com/apache/incubator-seata/pull/4681)] Optimized the process of competing locks.
 - [[#4774](https://github.com/apache/incubator-seata/pull/4774)] Optimized mysql8 dependency in seataio/seata-server image.
 - [[#4750](https://github.com/apache/incubator-seata/pull/4750)] Optimized the release of global locks in AT branch to not use xid.
@@ -103,6 +106,7 @@ Updates in this version:
 - [[#4434](https://github.com/apache/incubator-seata/pull/4434)] Removed seata-server CMS GC parameters.
 
 ### Testing:
+
 - [[#4411](https://github.com/apache/incubator-seata/pull/4411)] Tested Oracle database AT mode type support.
 - [[#4794](https://github.com/apache/incubator-seata/pull/4794)] Refactored code and attempted to fix unit test `DataSourceProxyTest.getResourceIdTest()`.
 - [[#5101](https://github.com/apache/incubator-seata/pull/5101)] Fixed ClassNotFoundException issue in zk registration and configuration center `DataSourceProxyTest.getResourceIdTest()`.

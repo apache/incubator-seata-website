@@ -27,6 +27,7 @@ In the old version of Seata, the overall structure of the RPC module was a bit c
 In response to the problems identified above, I did the following during the refactoring process:
 
 1) Abstract Netty Handler as an inner class and put it in Remoting class. 2) Put RemotingClient as an inner class and put it in RemotingClass;
+
 2. put RemotingClient as the top-level client interface, define the basic methods of client-server interaction, abstract a layer of AbstractNettyRemotingClient, and the following are respectively
    RmNettyRemotingClient, TmNettyRemotingClient; RemotingServer is the top-level interface of server, defining the basic methods of interaction between the server and the client, and the implementation of NettyRemotingServer;
 3. At the same time, ClientMessageSender, ClientMessageListener, ServerMessageSender and other interface methods are grouped into RemotingClient, RemotingServer, and implemented by Reomting.
@@ -88,6 +89,7 @@ The client receives messages from the server side in total:
 
 1. RegisterRMResponse, BranchRegisterResponse, BranchReportResponse, GlobalLockQueryResponse
 2.
+
 RegisterTMResponse, GlobalBeginResponse, GlobalCommitResponse, GlobalRollbackResponse, GlobalStatusResponse, GlobalReportResponse
 3. HeartbeatMessage(PONG)
 
@@ -97,6 +99,7 @@ The server receives messages from the client in total:
 
 1. RegisterRMRequest, BranchRegisterRequest, BranchReportRequest, GlobalLockQueryRequest
 2.
+
 RegisterTMRequest, GlobalBeginRequest, GlobalCommitRequest, GlobalRollbackRequest, GlobalStatusRequest, GlobalReportRequest
 3. HeartbeatMessage(PING)
 

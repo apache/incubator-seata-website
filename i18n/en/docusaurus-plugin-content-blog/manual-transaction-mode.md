@@ -30,4 +30,3 @@ Accordingly, the MT mode does not rely on transaction support for the underlying
 - Two phase rollback behavior:Call the rollback logic of **custom** .
 
 The so-called MT mode refers to the support of the branch transaction of **custom** into the management of global transactions.
-

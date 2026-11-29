@@ -17,7 +17,7 @@ date: 2020-04-10
 
 需要准备可用的注册中心、配置中心 Nacos 和 MySQL，通常情况下，注册中心、配置中心和数据库都是已有的，不需要特别配置，在这个实践中，为了简单，只部署单机的注册中心、配置中心和数据库，假设他们是可靠的
 
-- 部署 Nacos 
+- 部署 Nacos
 
 在服务器部署 Nacos，开放 8848 端口，用于 seata-server 注册，服务器地址为 `192.168.199.2`
 
@@ -25,7 +25,7 @@ date: 2020-04-10
 docker run --name nacos -p 8848:8848 -e MODE=standalone nacos/nacos-server
 ```
 
-- 部署 MySQL 
+- 部署 MySQL
 
 部署一台MySQL 数据库，用于保存事务数据，服务器地址为 `192.168.199.2`
 
@@ -45,7 +45,7 @@ docker run --name mysql -p 30060:3306-e MYSQL_ROOT_PASSWORD=123456 -d mysql:5.7.
 
 将以下配置添加到 Nacos 配置中心，具体添加方法可以参考 [script/config-center](https://github.com/apache/incubator-seata/tree/develop/script/config-center)
 
-```
+```text
 service.vgroupMapping.my_test_tx_group=default
 store.mode=db
 store.db.datasource=druid
@@ -160,7 +160,7 @@ seata-ha-server-645844b8b6-wkpw8    1/1     Running   0          3m14s
 
 待启动完成后，可以在 Nacos 的服务列表中发现三个 seata-server 的实例，至此，已经完成 seata-server 的高可用部署
 
-- 查看服务日志 
+- 查看服务日志
 
 ```bash
 kubelet logs -f seata-ha-server-645844b8b6-9qh5j
@@ -180,7 +180,6 @@ kubelet logs -f seata-ha-server-645844b8b6-9qh5j
 
 ![seata-ha-nacos-list.png](/img/blog/seata-ha-nacos-list.png)
 
-
 ## 部署业务服务
 
 - 创建业务表并初始化数据
@@ -191,7 +190,7 @@ kubelet logs -f seata-ha-server-645844b8b6-9qh5j
 
 在 public 的命名空间下，分别创建 data-id 为 `order-service.properties`, `pay-service.properties`, `storage-service.properties` 的配置，内容相同，需要修改数据库的地址、用户名和密码
 
-```
+```text
 # MySQL
 spring.datasource.url=jdbc:mysql://192.168.199.2:30060/seata?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&useSSL=false
 spring.datasource.username=root
@@ -347,9 +346,7 @@ kubelet logs -f seata-ha-server-645844b8b6-9qh5j
 
 ![seata-ha-tc-register.png](/img/blog/seata-ha-tc-register.png)
 
-
 ## 测试
-
 
 ### 测试成功场景
 
@@ -379,7 +376,6 @@ curl -X POST \
 查看 order-service 服务日志
 ![seata-ha-commit-success.png](/img/blog/seata-ha-commit-service-success.png)
 
-
 ### 测试失败场景
 
 设置 price 为 100，此时余额不足，会下单失败抛出异常，事务会回滚
@@ -402,4 +398,3 @@ curl -X POST \
 ![seata-ha-commit-service-rollback.png](/img/blog/seata-ha-commit-service-rollback.png)
 
 多次调用查看服务日志，发现会随机的向其中某台TC发起事务注册，当扩容或缩容后，有相应的 TC 参与或退出，证明高可用部署生效
-

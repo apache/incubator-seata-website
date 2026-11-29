@@ -7,8 +7,8 @@ date: 2019/12/12
 ---
 
 # 前言
-Seata 可以支持多个第三方配置中心，那么 Seata 是如何同时兼容那么多个配置中心的呢？下面我给大家详细介绍下 Seata 配置中心的实现原理。
 
+Seata 可以支持多个第三方配置中心，那么 Seata 是如何同时兼容那么多个配置中心的呢？下面我给大家详细介绍下 Seata 配置中心的实现原理。
 
 # 配置中心属性加载
 
@@ -59,8 +59,6 @@ io.seata.config.ConfigurationFactory
 根据自定义文件名配置变量找出配置文件名称与类型，如果没有配置，默认使用 registry.conf，FileConfiguration 是 Seata 默认的配置实现类，如果为默认值，则会更具  registry.conf 配置文件生成 FileConfiguration 默认配置对象，这里也可以利用 SPI 机制支持第三方扩展配置实现，具体实现是继承 ExtConfigurationProvider 接口，在`META-INF/services/`创建一个文件并填写实现类的全路径名，如下所示：
 
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211194643.png)
-
-
 
 # 第三方配置中心实现类加载
 
@@ -147,8 +145,6 @@ public enum ConfigType {
 
 根据当前 configType 来判断是否等于 LoadLevel 的 name 属性，如果相等，那么就是当前配置的第三方配置中心实现类。
 
-
-
 # 第三方配置中心实现类
 
 ZookeeperConfiguration 继承了 AbstractConfiguration，它的构造方法如下：
@@ -167,8 +163,6 @@ private static final Configuration FILE_CONFIG = ConfigurationFactory.CURRENT_FI
 
 就可以利用客户端相关方法去第三方配置获取对应的参数值了。
 
-
-
 # 第三方配置中心配置同步脚本
 
 上周末才写好，已经提交 PR 上去了，还处于 review 中，预估会在 Seata 1.0 版本提供给大家使用，敬请期待。
@@ -178,7 +172,6 @@ private static final Configuration FILE_CONFIG = ConfigurationFactory.CURRENT_FI
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191211212141.png)
 
 config.txt 为本地配置好的值，搭建好第三方配置中心之后，运行脚本会将 config.txt 的配置同步到第三方配置中心。
-
 
 # 作者简介
 

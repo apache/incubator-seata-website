@@ -8,11 +8,10 @@ date: 2019/12/17
 
 
 # 前言
+
 Seata 的动态降级需要结合配置中心的动态配置订阅功能。动态配置订阅，即通过配置中心监听订阅，根据需要读取已更新的缓存值，ZK、Apollo、Nacos 等第三方配置中心都有现成的监听器可实现动态刷新配置；动态降级，即通过动态更新指定配置参数值，使得 Seata 能够在运行过程中动态控制全局事务失效（目前只有 AT 模式有这个功能）。
 
 那么 Seata 支持的多个配置中心是如何适配不同的动态配置订阅以及如何实现降级的呢？下面从源码的层面详细给大家讲解一番。
-
-
 
 # 动态配置订阅
 
@@ -68,8 +67,6 @@ ConfigurationChangeEvent 用于保存配置变更的事件类，它的成员属�
 
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191215175232.png)
 
-
-
 这里的 getConfig 方法是如何感知 file 配置的变更呢？我们点进去，发现它最终的逻辑如下：
 
 ![](https://gitee.com/objcoding/md-picture/raw/master/img/20191215162713.png)
@@ -99,8 +96,6 @@ ConcurrentMap<String/*dataId*/, Set<ConfigurationChangeListener>> configListener
 从数据结构上可看出，每个配置属性可关联多个事件监听器。
 
 最终执行 onProcessEvent 方法，这个是监听器基准接口里面的 default 方法，它会调用 onChangeEvent 方法，即最终会调用 FileListener 中的实现。
-
-
 
 # 动态降级
 

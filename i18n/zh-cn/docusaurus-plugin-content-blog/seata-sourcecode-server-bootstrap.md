@@ -9,6 +9,7 @@ keywords: [fescar、seata、分布式事务]
 ## 【分布式事务Seata源码解读一】Server端启动流程
 
 ### 实现分布式事务的核心要点：
+
 1. 事务的持久化，事务所处的各种状态事务参与方的各种状态都需要持久化，当实例宕机时才能基于持久化的数据对事务回滚或提交，实现最终一致性
 2. 定时对超时未完成事务的处理（继续尝试提交或回滚），即通过重试机制实现事务的最终一致性
 3. 分布式事务的跨服务实例传播，当分布式事务跨多个实例时需要实现事务的传播，一般需要适配不同的rpc框架
@@ -19,9 +20,10 @@ keywords: [fescar、seata、分布式事务]
 
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/20200726213919467.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80NTE0NTg0OA==,size_16,color_FFFFFF,t_70)
 
-
 #### 1. 启动类Server
+
 seata-server的入口类在Server类中，源码如下：
+
 ```java
 public static void main(String[] args) throws IOException {
     // 从环境变量或运行时参数中获取监听端口，默认端口8091
@@ -93,7 +95,9 @@ public static void main(String[] args) throws IOException {
 ```
 
 #### 2. 解析配置
+
 参数解析的实现代码在ParameterParser类中，init方法源码如下：
+
 ```java 
 private void init(String[] args) {
    try {
@@ -140,6 +144,7 @@ private void init(String[] args) {
 在ParameterParser的init方法中第一次调用了ConfigurationFactory.getInstance()，初始化了一个单例的Configuration对象，Configuration负责初始化所有的其他配置参数信息。从Seata Server端的源码中我们能看到两个配置文件file.conf、registry.conf。那么这两个配置文件的区别是什么，两个文件都是必须的吗？我们继续看代码。
 
 ConfigurationFactory.getInstance方法其实就是获取一个单例对象，核心在buildConfiguration方法中，不过在buidlConfiguration方法前，ConfigurationFactory类有一段static代码块会先执行。
+
 ```java
 // 获取Configuration的单例对象
 public static Configuration getInstance() {
@@ -261,7 +266,9 @@ private static Configuration buildConfiguration() {
 ```
 
 #### 3. 初始化UUIDGenerator
+
 UUIDGenertor初始化接收一个serverNode参数，UUIDGenertor当前是使用了雪花算法来生成唯一Id，该serverNode用来保证多个seata-server实例生成的唯一id不重复。
+
 ```java
 public class UUIDGenerator {
 
@@ -286,6 +293,7 @@ public class UUIDGenerator {
 ```
 
 UUIDGenerator是对IdWorker做了封装，唯一id的核心实现逻辑在IdWoker类中，IdWorker是一个雪花算法实现的。此处的IdWorker又是一个单例
+
 ```java
 public class IdWorker
 /**
@@ -331,8 +339,10 @@ public class IdWorker
 ```
 
 #### 4. SessionHolder初始化
+
 SessionHolder负责Session的持久化，一个Session对象对应一个事务，事务分为两种：全局事务（GlobalSession）和分支事务（BranchSession）。
 SessionHolder支持file和db两种持久化方式，其中db支持集群模式，推荐使用db。SessionHolder中最主要的四个字段如下：
+
 ```java
 // ROOT_SESSION_MANAGER用于获取所有的Setssion，以及Session的创建、更新、删除等。
 private static SessionManager ROOT_SESSION_MANAGER;
@@ -345,6 +355,7 @@ private static SessionManager RETRY_ROLLBACKING_SESSION_MANAGER;
 ```
 
 SessionHolder的init方法
+
 ```java
 public static void init(String mode) throws IOException {
     if (StringUtils.isBlank(mode)) {
@@ -374,6 +385,7 @@ public static void init(String mode) throws IOException {
 ```
 
 上面看到SessionHolder中的四个SessionManager本质都是类DataBaseSessionManager的实例，只是给构造函数传参不同，看下DataBaseSessionManager的定义：
+
 ```java
 public DataBaseSessionManager(String name) {
 	super();
@@ -406,7 +418,9 @@ public Collection<GlobalSession> allSessions() {
 ```
 
 #### 5. 初始化DefaultCoordinator
+
 DefaultCoordinator是事务协调器的核心，如：开启、提交、回滚全局事务，注册、提交、回滚分支事务都是由DefaultCoordinator负责协调处理的。DefaultCoordinato通过RpcServer与远程的TM、RM通信来实现分支事务的提交、回滚等。
+
 ```java
 public DefaultCoordinator(ServerMessageSender messageSender) {
 	// 接口messageSender的实现类就是上文提到的RpcServer
@@ -470,7 +484,9 @@ public void init() {
 ```
 
 #### 6. 初始化NettyRemotingServer
+
 NettyRemotingServer是基于Netty实现的简化版的Rpc服务端，NettyRemotingServer初始化时主要做了两件事：
+
 1. **registerProcessor**：注册与Client通信的Processor。
 2. **super.init()**：super.init()方法中负责初始化Netty，并把当前实例的IP端口注册到注册中心中
 
@@ -523,6 +539,7 @@ private void registerProcessor() {
 ```
 
 在NettyRemotingServer中有调用基类AbstractNettyRemotingServer的init方法，代码如下：
+
 ```java
 public void init() {
 	// super.init()方法中启动了一个定时清理超时Rpc请求的定时任务，3S执行一次。

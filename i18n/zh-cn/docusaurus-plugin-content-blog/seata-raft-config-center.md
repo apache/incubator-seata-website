@@ -7,10 +7,11 @@ keywords: [seata,分布式事务,配置中心,Raft,RocksDB]
 ---
 
 # 1. 项目背景
+
 目前seata支持丰富的第三方配置中心，但是考虑使用的便捷性同时为了降低使用seata的门槛，在seata-server利用现有的sofa-jraft+rocksdb构建一个配置中心功能，seata-client直接与seata-server通信,获取seata相关的配置，不需要再去第三方配置中心读取，实现配置中心自闭环。
 
-
 # 2. 设计说明
+
 ## 2.1 配置中心
 
 在现有的第三方配置中心实现中，Client端和Server端对于配置中心是解耦的，Client端和Server端直接通过`Configuration`实例获取配置项，且`Configuration`对于Client端和Server端的初始化行为是一致的，都是先连接到配置中心中间件然后获取配置，以及添加监听器等。
@@ -20,8 +21,6 @@ keywords: [seata,分布式事务,配置中心,Raft,RocksDB]
 
 此外为保证和原来配置中心的逻辑相同，Client端和Server端获取配置项依旧统一从`RaftConfiguration`实例中获取，不直接和RocksDB进行交互。
 ![img](/img/blog/seata-raft-config-center2.png)
-
-
 
 ![img](/img/blog/seata-raft-config-center3.png)
 
@@ -50,9 +49,10 @@ public class ServerApplication {
 }
 ```
 
-
 ## 2.2 配置存储模块
+
 ![img](/img/blog/seata-raft-config-center4.png)
+
 ### 抽象设计
 
 为了未来支持和拓展更多的KV内存键值对数据库（如LevelDB，Caffeine），现抽象一个`ConfigStoreManager`接口以及抽象类`AbstractConfigStoreManager`，提供如下公共方法：
@@ -68,6 +68,7 @@ public class ServerApplication {
 - ...
 
 ConfigStoreManagerFactory、ConfigStoreManagerProvider.java：使用SPI机制实现的配置存储工厂类和提供者。
+
 ### 配置监听
 
 Server端和Client端配置中心需要监听配置项的变化。
@@ -83,14 +84,16 @@ Server端和Client端配置中心需要监听配置项的变化。
 在Seata-Server端存放配置时，需要实现多租户的配置隔离，要求不同租户间的配置是相互独立、物理/逻辑上是隔离的。
 
 首先调研了业内使用RocksDB的开源项目的实现，总结如下。
+
 1. JRaft，单RocksDB实例，两个列族，一个用来存Raft条目，一个用来存元信息。
 2. TiKV，两个RocksDB实例，分别为raftDB，kvDB。kvDB中使用了多个列族存放元数据，用户数据，锁数据等。
 3. Pika，为每个数据结构（String，Hash，List，Set，Zset等）创建了一个RocksDB实例，每个RocksDB实例分别用多个列族存储数据，比如Data、Meta
 
-
 考虑到无法提前知道租户数量（无法在启动时创建指定数量的RocksDB)，因此使用单个RocksDB实例，多列族存储。不同租户使用`namespace`区分，在Rocksdb中通过列族（ColumnFamily）进行逻辑隔离，一个namespace对应一个列族。列族相当于关系型数据库中表的概念。在配置的增删改查时指定namespace操作具体的列族，实现多租户的隔离。此外名为`config_version`的列族是内置的，用于对现有的配置进行版本号跟踪。
 ![img](/img/blog/seata-raft-config-center5.png)
+
 # 3. 使用方式
+
 ## 3.0 准备配置文件
 
 首先准备好配置文件，具体可以参考：[配置文件示例](https://github.com/apache/incubator-seata/blob/2.x/script/config-center/config.txt)。
@@ -136,6 +139,7 @@ server:
 > 注意：Raft集群内节点的**初始配置文件**需要保持一致。
 
 ## 3.2 控制台配置管理界面
+
 当Server端使用**Raft模式**的配置中心后，可通过在[Seata Console](http://127.0.0.1:7091)中内置的配置管理页面，进行配置中心的管理。用户可以通过在该页面对存储于Seata-Server集群的配置进行增删改查，注意该操作是对于集群生效的，因此可以在集群中的**任意节点**进行修改，所有操作会通过Raft在集群内进行同步。
 
 > 注意：该配置管理页面仅在配置中心为**Raft模式**下开启，对其他类型的配置中心不开放。
@@ -152,9 +156,7 @@ Raft配置中心提供了**namespace命名空间**的机制来实现多租户的
 
 - namespace=prop，dataId=seata-server.properties，dataId=seata-client.txt
 
-
 ![img](/img/blog/seata-raft-config-center配置隔离.png)
-
 
 ### 3.2.2 配置上传
 
@@ -187,20 +189,15 @@ Raft配置中心提供了**namespace命名空间**的机制来实现多租户的
 
 - **新增：在当前配置下添加配置项**。
 
-
 ![img](/img/blog/seata-raft-config-center配置修改1.png)
 
 - **修改：修改指定配置项的值。**
-
 
 ![img](/img/blog/seata-raft-config-center配置修改2.png)
 
 - **删除：删除指定的配置项**。
 
-
 ![img](/img/blog/seata-raft-config-center配置修改3.png)
-
-
 
 ## 3.3 Client端配置
 
