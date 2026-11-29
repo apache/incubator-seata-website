@@ -382,7 +382,7 @@ By analysing the entire getty code, we only need to implement `ReadWriter` to en
 #### 4.1 Codec Protocol Implementation
 
 The following is the definition of the seata protocol:
-![image-20201205214556457.png](https://cdn.nlark.com/yuque/0/2020/png/737378/1607180799872-5f96afb6-680d-4e69-8c95-b8fd1ac4c3a7.png #align=left&display=inline&height=209&margin=%5Bobject%20Object%5D&name=image-20201205214556457.png& originHeight=209&originWidth=690&size=18407&status=done&style=none&width=690)
+![image-20201205214556457.png](https://cdn.nlark.com/yuque/0/2020/png/737378/1607180799872-5f96afb6-680d-4e69-8c95-b8fd1ac4c3a7.png#align=left&display=inline&height=209&margin=%5Bobject%20Object%5D&name=image-20201205214556457.png&originHeight=209&originWidth=690&size=18407&status=done&style=none&width=690)
 
 In the ReadWriter interface implementation [`RpcPackageHandler`](https://github.com/opentrx/seata-golang), call the Codec method to codec the message body in the above format:
 
