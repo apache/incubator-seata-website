@@ -88,6 +88,7 @@ const config = {
   plugins: [
     'docusaurus-plugin-sass',
     require.resolve('./plugins/docs-html'),
+    require.resolve('./plugins/blog-navigation'),
     [
       'content-docs',
       /** @type {import('@docusaurus/plugin-content-docs').Options} */

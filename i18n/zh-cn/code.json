@@ -1,4 +1,10 @@
 {
+  "blog.navigation.search": { "message": "搜索文章标题" },
+  "blog.navigation.placeholder": { "message": "例如：TCC、Nacos、RPC" },
+  "blog.navigation.clear": { "message": "清除" },
+  "blog.navigation.count": { "message": "{count} 篇文章" },
+  "blog.navigation.empty": { "message": "没有匹配的文章，请尝试其他标题或关键词。" },
+  "blog.navigation.undated": { "message": "其他文章" },
   "theme.ErrorPageContent.title": {
     "message": "页面已崩溃。",
     "description": "The title of the fallback page when the page crashed"

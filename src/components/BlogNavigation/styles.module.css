@@ -1,0 +1,95 @@
+/**
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+.navigation {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  max-block-size: calc(100vh - var(--ifm-navbar-height) - 2rem);
+  display: flex;
+  flex-direction: column;
+  border-inline-end: 1px solid var(--ifm-color-emphasis-200);
+  padding-inline-end: 1rem;
+}
+.header { flex: 0 0 auto; padding-block-end: 0.75rem; }
+.title { font-size: 1rem; font-weight: 650; margin-block-end: 1rem; }
+.label { display: block; font-size: 0.8125rem; margin-block-end: 0.375rem; color: var(--ifm-color-content-secondary); }
+.search { display: flex; gap: 0.375rem; }
+.search input {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.875rem;
+}
+.search button {
+  min-inline-size: 2.75rem;
+  border: 0;
+  padding-inline: 0.25rem;
+  background: transparent;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+.count { margin: 0.5rem 0 0; color: var(--ifm-color-content-secondary); font-size: 0.75rem; }
+.groups { min-block-size: 0; overflow-y: auto; scrollbar-width: thin; padding-inline-end: 0.375rem; }
+.year { border-block-start: 1px solid var(--ifm-color-emphasis-200); }
+.year summary {
+  min-block-size: 2.75rem;
+  display: list-item;
+  padding: 0.625rem 0.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.yearCount { float: inline-end; color: var(--ifm-color-content-secondary); font-size: 0.75rem; font-weight: 400; }
+.year ul { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+.year li { margin: 0; }
+.link, .active {
+  display: block;
+  padding: 0.5rem 0.625rem;
+  margin-block: 0.125rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0 var(--ifm-global-radius) var(--ifm-global-radius) 0;
+  color: var(--ifm-font-color-base);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.link:hover, .active:hover { background: var(--ifm-color-emphasis-100); text-decoration: none; }
+.active {
+  color: var(--ifm-color-primary);
+  border-inline-start-color: var(--ifm-color-primary);
+  background: var(--ifm-menu-color-background-active);
+  font-weight: 600;
+}
+.navigation :is(a, input, button, summary):focus-visible,
+.mobile :is(a, input, button, summary):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+.empty { padding: 0.5rem; font-size: 0.875rem; line-height: 1.6; }
+.mobile { padding: 0.5rem 0.75rem; }
+.mobile .groups { overflow: visible; }
+.mobile :is(.link, .active) { min-block-size: 2.75rem; }
+@media (max-width: 996px) { .desktop { display: none; } }
