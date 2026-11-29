@@ -406,7 +406,7 @@
     "message": "Apache Seata™ (incubating) 是什么？"
   },
   "homepage.introDesc": {
-    "message": "Seata 是一款面向微服务的开源分布式事务解决方案，帮助应用保持跨服务的数据一致性。\n\nSeata 于 2019 年开源，由社区共同建设，让分布式事务更易于使用。"
+    "message": "Seata 是一款面向微服务的开源分布式事务解决方案，帮助应用保持跨服务的数据一致性。\n\nSeata 起源于阿里巴巴内部，开源前已在交易和支付等关键业务中承担保障数据一致性的重要作用。2019 年开源后，Seata 持续由社区共同建设。"
   },
   "homepage.featureListTitle1": {
     "message": "微服务框架支持"
