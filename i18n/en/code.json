@@ -415,19 +415,19 @@
     "message": "TCC mode"
   },
   "homepage.featureListContent3": {
-    "message": "Support TCC mode and mix with AT for greater flexibility."
+    "message": "Coordinates transactions through custom Try, Confirm, and Cancel operations. Applications implement resource reservation, commit, and rollback, supporting flexible business logic and resources without native transactions."
   },
   "homepage.featureListTitle4": {
-    "message": "SAGA mode"
+    "message": "Saga mode"
   },
   "homepage.featureListContent4": {
-    "message": "Provide an effective solution for long transactions."
+    "message": "Orchestrates long business processes with a state machine engine. Services commit local transactions, and compensation logic supplied by the application undoes completed steps when subsequent steps fail."
   },
   "homepage.featureListTitle5": {
     "message": "XA mode"
   },
   "homepage.featureListContent5": {
-    "message": "Support for XA schemas for databases that have implemented XA interfaces. currently supports MySQL, Oracle and MariaDB"
+    "message": "Coordinates distributed transactions through the XA protocol in supported JDBC databases. Database resources handle branch preparation, commit, and rollback while applications retain the local transaction programming model."
   },
   "homepage.featureListTitle6": {
     "message": "High availability"

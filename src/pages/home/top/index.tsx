@@ -81,7 +81,7 @@ const Top = () => {
     <section className='top-section' aria-labelledby='home-title'>
       <div className='home-container top-body'>
         <div className='vertical-middle'>
-          <h1 id='home-title'>Apache Seata™ <span>(incubating)</span></h1>
+          <h1 id='home-title'>Apache Seata™ (incubating)</h1>
           <p className='product-desc'>{translate({ id: 'homepage.briefIntroduction' })}</p>
           <div className='button-area'>
             <Link className='home-action home-action-primary' to={quickstart}>

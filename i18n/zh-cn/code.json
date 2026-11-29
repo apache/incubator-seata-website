@@ -424,19 +424,19 @@
     "message": "TCC 模式"
   },
   "homepage.featureListContent3": {
-    "message": "支持 TCC 模式并可与 AT 混用，灵活度更高"
+    "message": "通过业务自定义的 Try、Confirm 和 Cancel 操作协调事务。应用实现资源预留、确认提交和取消回滚，可协调不支持本地事务的资源，满足精细控制业务行为的需求。"
   },
   "homepage.featureListTitle4": {
-    "message": "SAGA 模式"
+    "message": "Saga 模式"
   },
   "homepage.featureListContent4": {
-    "message": "为长事务提供有效的解决方案,提供编排式与注解式(开发中)"
+    "message": "基于状态机引擎编排长业务流程，各参与服务独立提交本地事务。后续步骤失败时，由应用定义的补偿逻辑撤销此前已完成步骤的业务影响，适合跨服务、执行时间较长的事务场景。"
   },
   "homepage.featureListTitle5": {
     "message": "XA 模式"
   },
   "homepage.featureListContent5": {
-    "message": "支持已实现 XA 接口的数据库的 XA 模式，目前已支持MySQL、Oracle和MariaDB"
+    "message": "通过支持 XA 协议的 JDBC 数据库协调分布式事务。数据库负责分支的准备、提交和回滚，Seata 在统一的事务框架下协调全局结果，应用可沿用熟悉的本地事务编程模型。"
   },
   "homepage.featureListTitle6": {
     "message": "高可用"
