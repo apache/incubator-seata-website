@@ -15,24 +15,30 @@
  * limitations under the License.
  */
 
-@import '../css/variables.scss';
-@media screen and (max-width: $mobileWidth) {
-  .introduction-section {
-    padding: 0 20px;
-    &::before {
-      left: 20px;
-    }
-    &::after {
-      left: 19px;
-    }
+.home-page {
+  --home-content-width: 1280px;
+  --home-gutter: clamp(1.25rem, 4vw, 3rem);
+  --home-section-space: clamp(3rem, 6vw, 5rem);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  overflow-wrap: anywhere;
+
+  .home-container {
+    max-inline-size: var(--home-content-width);
+    margin-inline: auto;
+    padding-inline: var(--home-gutter);
   }
-  .feature-container {
-    padding-left: 20px;
-    padding-right: 20px;
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 650;
+    line-height: 1.3;
+    text-wrap: balance;
   }
-  .feature-section-body,
-  .users-section {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
+  h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.4; }
+  p { line-height: 1.75; }
+  a:focus-visible { outline: 3px solid var(--ifm-color-primary); outline-offset: 4px; }
+  :is(section, h2)[id] { scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem); }
+  .home-text-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
 }

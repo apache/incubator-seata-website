@@ -15,80 +15,27 @@
  * limitations under the License.
  */
 
-@import '../../../css/variables.scss';
-.introduction-section {
-  background: #fff;
+.home-page .introduction-section {
+  padding-block: var(--home-section-space);
   .introduction-body {
-    max-width: $contentWidth;
-    box-sizing: border-box;
-    margin: 0 auto;
-    min-height: 640px;
-    padding: 40px 40px;
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
-    justify-content: space-between;
-    .introduction {
-      display: inline-block;
-      width: calc(100% - 530px);
-      min-width: 300px;
-      max-width: 590px;
-      h3 {
-        font-family: Avenir-Medium;
-        font-weight: 700;
-        font-size: 36px;
-        color: #000;
-        margin-bottom: 20px;
-        word-break: break-word;
-      }
-      p {
-        font-family: sans-serif;
-        font-size: 19px;
-        color: #333;
-      }
-      ul {
-        list-style: none;
-        margin-top: 25px;
-        li {
-          position: relative;
-          margin-bottom: 25px;
-          &:last-child {
-            margin-bottom: 0;
-          }
-        }
-        li::before {
-          content: '';
-          position: absolute;
-          left: 0;
-          top: 10px;
-          width: 6px;
-          height: 6px;
-          background: #999;
-          border-radius: 50%;
-        }
-        p {
-          display: inline-block;
-          margin-left: 12px;
-        }
-      }
-    }
-    img {
-        width: 530px;
-        // margin: 0 82px;
-        max-width: 100%;
-        box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.05);
-    }
-
-    @media screen and (max-width: 1106px) {
-      .introduction {
-        display: inline-block;
-        width: 100%;
-        max-width: 100%;
-      }
-      img {
-        margin: 0;
-      }
-    }
+  }
+  .introduction p { max-inline-size: 65ch; margin-block: 0 1rem; font-size: 1.0625rem; }
+  .architecture-figure { margin: 0; min-inline-size: 0; }
+  .architecture-figure a {
+    display: block;
+    background: #fff;
+    padding: 1rem;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 0.5rem;
+  }
+  img { display: block; inline-size: 100%; block-size: auto; }
+  figcaption { margin-block-start: 0.75rem; color: var(--ifm-color-content-secondary); font-size: 0.875rem; line-height: 1.6; }
+  @media (max-width: 996px) {
+    .introduction-body { grid-template-columns: minmax(0, 1fr); }
+    .architecture-figure { inline-size: min(100%, 48rem); justify-self: center; }
   }
 }

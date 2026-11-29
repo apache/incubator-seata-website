@@ -15,62 +15,18 @@
  * limitations under the License.
  */
 
-@import '../../../css/variables.scss';
-.feature-section {
-  background: #f9fafa;
-  .feature-container {
-    box-sizing: border-box;
-    max-width: $contentWidth;
-    margin: 0 auto;
-    position: relative;
-    padding: 80px 40px 40px;
-    h3 {
-      font-family: Avenir-Medium;
-      font-weight: 700;
-      font-size: 36px;
-      color: #000;
-      text-align: center;
-      margin: 0 0 60px;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      li {
-        vertical-align: top;
-        display: inline-block;
-        margin-bottom: 40px;
-        width: 50%;
-        .docsite-icon {
-          vertical-align: top;
-          margin-right: 20px;
-          &::before {
-            vertical-align: top;
-          }
-        }
-        div {
-          display: inline-block;
-          width: 80%;
-          h4 {
-            font-family: Avenir-Medium;
-            font-weight: 700;
-            font-size: 22px;
-            color: #333;
-            margin: 10px 0 20px;
-          }
-          p {
-            font-family: sans-serif;
-            font-size: 18px;
-            line-height: 24px;
-            color: #565555;
-          }
-        }
-      }
-      @media screen and (max-width: 768px) {
-        li {
-          width: 100%;
-        }
-      }
-    }
-  }
+.home-page {
+  .feature-section, .ecosystem-section { padding-block: var(--home-section-space); }
+  .feature-section { background: var(--ifm-background-surface-color); border-block: 1px solid var(--ifm-color-emphasis-200); }
+  .mode-grid, .ecosystem-grid { display: grid; gap: 1.5rem 2rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+  .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ecosystem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-feature { min-inline-size: 0; margin: 0; }
+  .home-feature h3 { margin: 0 0 0.75rem; }
+  .home-feature h3 a { display: inline-block; min-block-size: 2.75rem; padding-block: 0.375rem; text-underline-offset: 0.2em; }
+  .home-feature p { margin: 0; color: var(--ifm-color-content-secondary); font-size: 1rem; }
+  .mode-grid .home-feature { padding: 1.5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: 0.5rem; background: var(--ifm-background-color); }
+  .ecosystem-grid .home-feature { border-block-start: 2px solid var(--ifm-color-primary); padding-block-start: 1rem; }
+  @media (max-width: 996px) { .ecosystem-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+  @media (max-width: 640px) { .mode-grid { grid-template-columns: minmax(0, 1fr); } }
 }
