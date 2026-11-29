@@ -137,6 +137,9 @@ const config = {
         },
         blog: {
           showReadingTime: true,
+          beforeDefaultRemarkPlugins: [
+            require('./plugins/remark-blog-headings'),
+          ],
           blogSidebarTitle: '全部博文',
           blogSidebarCount: 'ALL',
           editUrl:

@@ -1,5 +1,6 @@
 ---
 title: TCC适用模型与适用场景分析
+description: "介绍 TCC 事务模型及其适用的业务场景。"
 author:  zhangthen
 date: 2019/03/27
 keywords: [seata、分布式事务、TCC、roadmap]

@@ -1,5 +1,6 @@
 ---
 title: Seata's RPC Communication Source Code Analysis 01(Transport)
+description: "A source-code walkthrough of Seata RPC transport and the communication flow between components."
 author: Xie Minghua
 keywords: [Seata, RPC Module, Protocol ]
 date: 2024/08/15

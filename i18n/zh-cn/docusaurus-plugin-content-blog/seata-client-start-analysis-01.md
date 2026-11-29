@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: Seata应用侧启动过程剖析——RM & TM如何与TC建立连接
+description: "沿应用启动流程分析 Seata 的 RM、TM 客户端如何与 TC 建立连接。"
 date: 2021-02-28 21:08:00
 author: 'booogu'
 catalog: true

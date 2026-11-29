@@ -1,5 +1,6 @@
 ---
 title: Q&A on the New Version of Snowflake Algorithm
+description: "Questions and answers about timestamp handling and bit allocation in the revised Snowflake algorithm."
 author: selfishlover
 keywords: [Seata, snowflake, UUID, page split]
 date: 2021/06/21

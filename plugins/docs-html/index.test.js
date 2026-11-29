@@ -22,7 +22,7 @@ const path = require('node:path');
 const test = require('node:test');
 const docsHtml = require('./index');
 
-test('cleans CJK text and matching anchors only in current and v2.6 document HTML', async (t) => {
+test('cleans CJK text and anchors only in current/v2.6 docs and blog HTML', async (t) => {
   const outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'seata-docs-html-'));
   t.after(() => fs.rm(outDir, { recursive: true, force: true }));
   const content = '<a href="#配置\0参数">配置\0参数</a><h2 id="配置参数">配置参数</h2><pre>\\u0000</pre>';
@@ -30,7 +30,9 @@ test('cleans CJK text and matching anchors only in current and v2.6 document HTM
     ['docs/next/page.html', 'docs-doc-page docs-version-current', true],
     ['zh-cn/docs/page.html', 'docs-version-v2.6 docs-doc-page', true],
     ['docs/v2.5/page.html', 'docs-doc-page docs-version-v2.5', false],
-    ['blog/page.html', 'blog-post-page', false],
+    ['blog/page.html', 'blog-wrapper blog-post-page', true],
+    ['zh-cn/blog/index.html', 'blog-wrapper blog-list-page', true],
+    ['blog/tags/example.html', 'blog-wrapper blog-tags-post-list-page', true],
     ['page.html', '', false],
     ['docs/page.js', 'docs-doc-page docs-version-current', false],
   ];

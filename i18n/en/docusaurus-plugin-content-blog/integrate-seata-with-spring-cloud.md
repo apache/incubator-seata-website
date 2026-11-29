@@ -1,5 +1,6 @@
 ---
 title: Integrating Seata (formerly Fescar) Distributed Transaction with Spring Cloud
+description: "A practical introduction to integrating Seata, formerly Fescar, with Spring Cloud applications."
 author: dafei.Fei
 date: 2019/04/15
 keywords: [fescar, seata, distributed transaction]

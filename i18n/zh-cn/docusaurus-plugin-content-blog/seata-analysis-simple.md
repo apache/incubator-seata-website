@@ -1,5 +1,6 @@
 ---
 title: Fescar分布式事务原理解析探秘
+description: "介绍 Fescar 分布式事务方案的基本原理和实现思路。"
 author: 陈凯玲
 keywords: [Fescar、分布式事务]
 date: 2019/02/18

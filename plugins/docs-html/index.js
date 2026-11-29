@@ -26,10 +26,13 @@ async function cleanDocsHtml(directory) {
     } else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await fs.readFile(file, 'utf8');
       const classes = html.match(/<html\b[^>]*\bclass="([^"]*)"/i)?.[1].split(/\s+/) || [];
-      if (
-        html.includes('\0') &&
+      const readingPage = classes.includes('blog-wrapper') || (
         classes.includes('docs-doc-page') &&
         classes.some((value) => ['docs-version-current', 'docs-version-v2.6'].includes(value))
+      );
+      if (
+        html.includes('\0') &&
+        readingPage
       ) {
         // React 18 streaming SSR can insert NULs into CJK text and anchors.
         // Remove this workaround after upgrading the renderer and checking CJK output.

@@ -1,5 +1,6 @@
 ---
 title: 深度剖析一站式分布式事务方案Seata-Server
+description: "从源码分析 Seata Server 作为分布式事务协调器的实现原理。"
 author: 李钊,季敏
 date: 2019/04/08
 keywords: [fescar、seata、分布式事务]

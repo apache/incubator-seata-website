@@ -1,5 +1,6 @@
 ---
 title: Seata New Feature Support -- Undo_Log Compression
+description: "Why Seata compresses undo logs and how this feature addresses the cost of storing large rollback records."
 author: chd
 keywords: [Seata, undo_log, compress]
 date: 2021/05/07

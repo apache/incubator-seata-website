@@ -1,5 +1,6 @@
 ---
 title: 6 Major Topics Now Open for Selection | Welcome to Apply for Seata Open Source Summer
+description: "An introduction to the six Seata project topics and application process for Open Source Summer 2023."
 author: Seata Community
 date: 2023/05/12
 keywords: [open source summer, seata, distributed transaction]

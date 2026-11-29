@@ -1,5 +1,6 @@
 ---
 title: 关于新版雪花算法的答疑
+description: "围绕新版雪花算法的时间戳处理和位分配方式，解答相关设计问题。"
 author: selfishlover
 keywords: [Seata, snowflake, UUID, page split]
 date: 2021/06/21

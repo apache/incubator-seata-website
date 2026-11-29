@@ -1,5 +1,6 @@
 ---
 title: Seata Core Module Source Code Analysis
+description: "Explore the transaction models, communication protocols and RPC implementation in the Seata core module."
 author: runze.zhao
 keywords: [Seata, distributed transaction]
 date: 2019/12/23

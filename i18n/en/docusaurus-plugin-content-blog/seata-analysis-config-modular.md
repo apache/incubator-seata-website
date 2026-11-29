@@ -1,5 +1,6 @@
 ---
 title: Seata Config Module Source Code Analysis
+description: "A source-code tour of the Seata configuration module and its configuration abstractions."
 author: runze.zhao
 keywords: [Seata, distributed transaction]
 date: 2020/1/11

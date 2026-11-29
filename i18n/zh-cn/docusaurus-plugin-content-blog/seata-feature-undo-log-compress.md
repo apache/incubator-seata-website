@@ -1,5 +1,6 @@
 ---
 title: Seata新特性支持 -- undo_log压缩
+description: "介绍 Seata undo_log 压缩功能及其针对大体积回滚日志存储开销的设计。"
 author: chd
 keywords: [Seata, undo_log, compress]
 date: 2021/05/07

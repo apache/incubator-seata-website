@@ -1,5 +1,6 @@
 ---
 title: Seata RPC 模块的重构之路 
+description: "介绍 Seata RPC 模块重构的背景、设计思路和实现过程。"
 author: 张乘辉 
 keywords: [Seata、RPC模块、重构 ]
 date: 2020/07/13

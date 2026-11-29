@@ -1,5 +1,6 @@
 ---
 title: Seata Source Code - Server Startup Process in Distributed Transactions
+description: "A source-code walkthrough of Seata Server startup and the initialization of transaction coordination."
 author: xiaobing.yang
 date: 2020/07/02
 keywords: [fescar, seata, distributed transaction]

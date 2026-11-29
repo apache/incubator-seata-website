@@ -1,5 +1,6 @@
 ---
 title: In-Depth Analysis of One-Stop Distributed Transaction Solution Seata-Server
+description: "A source-code analysis of Seata Server and its role as the distributed transaction coordinator."
 author: zhao.li,min.ji
 date: 2019/04/08
 keywords: [fescar, seata, distributed transaction]

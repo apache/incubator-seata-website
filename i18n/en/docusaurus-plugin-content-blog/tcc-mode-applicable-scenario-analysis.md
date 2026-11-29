@@ -1,5 +1,6 @@
 ---
 title: Analysis of Applicable Models and Scenarios for TCC
+description: "An introduction to TCC transaction models and the business scenarios in which they can be applied."
 author: zhangthen
 date: 2019/03/27
 keywords: [seata, distributed transaction, TCC, roadmap]

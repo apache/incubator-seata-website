@@ -1,5 +1,6 @@
 ---
 title: 分布式事务Seata源码-Server端启动流程
+description: "从源码解读 Seata Server 启动及事务协调相关组件的初始化流程。"
 author: 杨晓兵|中原银行
 date: 2020/07/02
 keywords: [fescar、seata、分布式事务]

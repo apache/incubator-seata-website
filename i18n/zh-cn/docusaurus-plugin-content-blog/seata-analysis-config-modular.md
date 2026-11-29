@@ -1,5 +1,6 @@
 ---
 title: Seata config 模块源码分析
+description: "从源码分析 Seata 配置模块的配置抽象和实现方式。"
 author: 赵润泽
 keywords: [Seata、分布式事务]
 date: 2020/1/11

@@ -1,5 +1,6 @@
 ---
 title: Mac下的Seata Demo环境搭建（AT模式）
+description: "记录在 macOS 上搭建和学习 Seata AT 模式示例环境的过程。"
 author: portman xu
 date: 2020/07/20
 keywords: [seata, 分布式事务, demo, mac, at]

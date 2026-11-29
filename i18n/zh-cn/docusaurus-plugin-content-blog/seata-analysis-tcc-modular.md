@@ -1,5 +1,6 @@
 ---
 title: Seata tcc 模块源码分析
+description: "分析 Seata TCC 模块如何识别服务、创建代理并参与事务处理。"
 author: 赵润泽
 keywords: [Seata、分布式事务]
 date: 2019/12/25

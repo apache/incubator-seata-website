@@ -1,5 +1,6 @@
 ---
 title: Seata的RPC通信源码分析02：协议篇（多版本协议）
+description: "继续分析 Seata RPC 的消息编解码机制及多版本协议支持。"
 author: 谢明华
 keywords: [Seata、RPC模块、协议 ]
 date: 2024/08/15

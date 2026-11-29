@@ -2,6 +2,7 @@
 layout: post
 comments: true
 title: Analysis of Seata Application-Side Startup Process - How RM & TM Establish Connections with TC
+description: "Trace application startup to understand how Seata RM and TM clients establish connections with TC."
 date: 2021-02-28 21:08:00
 author: 'booogu'
 catalog: true

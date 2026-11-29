@@ -1,5 +1,6 @@
 ---
 title: Seata TCC Module Source Code Analysis
+description: "Follow the Seata TCC module from service detection and proxy creation to transaction participation."
 author: runze.zhao
 keywords: [Seata, distributed transaction]
 date: 2019/12/25

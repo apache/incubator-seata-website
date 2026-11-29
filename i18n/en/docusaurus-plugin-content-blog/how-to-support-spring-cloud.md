@@ -1,5 +1,6 @@
 ---
 title: Fescar Integration with Spring Cloud In-Depth Analysis of Source Code
+description: "A source-code walkthrough of how Fescar integrates distributed transactions with Spring Cloud."
 author: shukang.guo min.ji
 date: 2019/04/15
 keywords: [fescar, seata, Distributed, transaction]

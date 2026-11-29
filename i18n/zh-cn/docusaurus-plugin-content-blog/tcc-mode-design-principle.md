@@ -1,5 +1,6 @@
 ---
 title: TCC 理论及设计实现指南介绍
+description: "介绍 TCC 事务理论及实现过程中的设计要点。"
 author: zhangthen
 date: 2019/03/26
 keywords: [fescar、分布式事务、TCC、roadmap]
