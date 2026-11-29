@@ -190,7 +190,7 @@ toc_max_heading_level: 2
 证据核查日期：2026-11-29。
 
 - **名称检索：** [PODLINGNAMESEARCH-242](https://issues.apache.org/jira/browse/PODLINGNAMESEARCH-242)状态为已解决，解决结果为 Fixed。这是名称适用性记录，不是商标转让文件。
-- **SEATA 商标转让：** [2026-10-21 董事会纪要中的品牌管理报告](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_10_21.html#attachment-1)记录了转让已完成。这更新了 [2026-08-19 Seata 报告](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_08_19.html)中尚未完成的转让状态，也可查阅[十月纪要的公开文本](https://www.apache.org/foundation/records/minutes/2026/board_minutes_2026_10_21.txt)。
+- **SEATA 商标转让：** [2026-10-21 董事会纪要中的品牌管理报告](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_10_21.html#attachment-1)记录了转让已完成。这更新了 [2026-08-19 Seata 报告](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_08_19.html)中尚未完成的转让状态，也可查阅[十月纪要的公开文本](https://www.apache.org/foundation/records/minutes/2026/board_minutes_2026_10_21.txt)。 随后的 [2026 年 11 月孵化报告](https://cwiki.apache.org/confluence/spaces/INCUBATOR/pages/462816298/November2026)仍将既有商标的转让列为未完成事项。在毕业提案中引用转让结论前，PPMC 和导师应与 ASF 品牌管理团队核对两份记录涉及的范围，并在此链接公开说明。
 - **仍需说明的范围：** 董事会记录未逐项列出注册号、司法辖区、标识版权或其他品牌资产。如果评估涵盖这些资产，应关联对应的 ASF 确认，不应将 SEATA 商标的记录扩大解释为涵盖全部资产。
 - **其他域名：** 记录域名、用途和 ASF 所有权或转移确认。跳转到 Apache 官网的 HTTP 重定向不能证明域名归属。
 
