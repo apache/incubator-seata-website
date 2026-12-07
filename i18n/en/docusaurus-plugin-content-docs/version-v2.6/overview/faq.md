@@ -435,6 +435,18 @@ In the remote repository, there is no dependent version corresponding to Apple's
 Solution
 This dependence to fixed version: `com. Google. Protobuf: protoc: 3.3.0: exe: osx - x86_64`, version can be downloaded to the remote warehouse corresponding dependencies.
 
+### 46. Why does `./mvnw clean package -DskipTests=true` fail on macOS ARM64 in `seata-grpc`? {#46}
+
+On Apple Silicon, Maven may download `io.grpc:protoc-gen-grpc-java:…:exe:osx-aarch_64`. That artifact is actually an x86_64 binary (upstream grpc-java packaging). Without Rosetta or a native plugin, protobuf code generation fails with `bad CPU type in executable`. `-DskipTests` skips test execution, but does not skip protobuf test-compile generation in `seata-grpc`.
+
+Workarounds for this release:
+
+1. Install Rosetta 2, then rerun the documented build command; or
+2. Install a native plugin (`brew install protoc-gen-grpc-java`) and point the protobuf Maven plugin to that binary; or
+3. Build on Linux / x86_64.
+
+A later release will try to reduce this extra-component dependency for Apple Silicon.
+
 ### 45. Why do namingserver and console require JDK 25 to build? {#45}
 
 **What changes have been made so far?**
