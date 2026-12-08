@@ -440,6 +440,18 @@ java.nio.ByteBuffer.flip()Ljava/nio/ByteBuffer
 解决方案：
 将上述依赖改写为固定版本：`com.google.protobuf:protoc:3.3.0:exe:osx-x86_64`，即可到远程仓库下载对应版本依赖。
 
+### 46. 为什么在 macOS ARM64 上执行 `./mvnw clean package -DskipTests=true` 会在 `seata-grpc` 失败？ {#46}
+
+在 Apple Silicon 上，Maven 可能下载 `io.grpc:protoc-gen-grpc-java:…:exe:osx-aarch_64`。该制品实际上是 x86_64 二进制（上游 grpc-java 的打包方式）。如果未安装 Rosetta 或原生插件，protobuf 代码生成会报 `bad CPU type in executable`。`-DskipTests` 只会跳过测试执行，并不会跳过 `seata-grpc` 中的 protobuf test-compile 生成。
+
+本版本可用的处理方式：
+
+1. 安装 Rosetta 2 后，重新执行文档中的构建命令；或
+2. 安装原生插件（`brew install protoc-gen-grpc-java`），并将 protobuf Maven 插件指向该二进制；或
+3. 在 Linux / x86_64 环境构建。
+
+后续版本会尽量减少这类额外组件依赖，降低 Apple Silicon 构建对额外环境的要求。
+
 ### 45. 为什么构建 namingserver 和 console 需要 JDK 25？ {#45}
 
 **目前做了什么变更？**
