@@ -275,6 +275,20 @@ So, it is necessary to check whether the current business key already exists in 
 #### Idempotence Control
 * Both the original and compensation services need to ensure idempotence. Due to potential network timeouts, retry strategies can be set. When retries occur, idempotence control should be used to prevent duplicate updates of business data.
 
+#### Confirming an inventory deduction after a timeout
+
+Suppose an order service asks an inventory service to deduct one item. The inventory service may commit the deduction before the order service receives the response. Give each logical deduction a unique operation ID. Persist it with the pending request before sending, and reuse it on every retry. In the inventory database, commit the stock change and the receipt for that ID in one local transaction. A retry with the same ID and parameters can then return the recorded outcome.
+
+After a bounded number of retries without an acknowledgement, the order service can look up the receipt by operation ID. The inventory service can expose this as a read-only operation backed by its primary database. An existing inventory ledger works if it records the operation ID, item, quantity and outcome. The current stock balance alone cannot identify which order changed it.
+
+| Lookup result | Order service action |
+| --- | --- |
+| A committed receipt matches the pending operation, item and quantity | Record its outcome if the order is still waiting for that action. If cancellation has already started, a deduction receipt leaves the cancellation pending. |
+| No receipt yet | Keep the request pending. The original request may still arrive or commit. Retry the action the order currently requires using the same operation ID. |
+| The database is unavailable | Keep the pending request and retry the lookup with backoff. |
+
+If compensation arrives first, record the cancellation under the same ID so a late deduction cannot change stock. If the deduction already committed, restore stock and record the compensation in one local transaction. A repeat compensation returns the recorded outcome. Retain these records for as long as the application permits retries or redelivery.
+
 ### Dealing with Lack of Isolation
 * Since Saga transactions do not guarantee isolation, extreme situations may arise where rollback operations cannot be completed due to dirty writes. For example, in a distributed transaction, first, user A is credited, and then user B’s balance is reduced. If user A spends the balance before the transaction is committed, and the transaction needs to be rolled back, compensation is not possible. This is a typical problem caused by lack of isolation. Common approaches in practice are:
     * When designing business processes, follow the principle of “prefer overpayment to underpayment.” Overpayment means the customer has less money and the institution has more, which can be refunded based on the institution's credibility. In contrast, underpayment means the missing money might not be recoverable. Therefore, the business process design should always deduct money first.
