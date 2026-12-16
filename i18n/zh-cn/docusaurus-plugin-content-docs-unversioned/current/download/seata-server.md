@@ -9,7 +9,7 @@ hide_table_of_contents: true
 
 :::tip
 
-2.6.0 最新版本重磅升级！本次更新推出了Console端的MCP Server支持，优化了netty协议并简化配置，修复了yaml兼容性问题，实现了多数据源下同源分支事务的合并，并移除了Saga模式的@localTCC注解。
+2.7.0 已发布：Benchmark CLI、NamingServer 指标、多序列化与编解码增强，以及若干稳定性修复。详见 [Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.7.0)。
 
 :::
 
@@ -47,23 +47,23 @@ hide_table_of_contents: true
 <div className="release-downloads">
 ```
 
-#### 官方源码包 · 2.6.0
+#### 官方源码包 · 2.7.0
 
-[apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download)
+[apache-seata-2.7.0-incubating-src.zip](https://www.apache.org/dyn/closer.lua/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-src.zip?action=download)
 
-[ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)
+[ASC](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-src.zip.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-src.zip.sha512)
 
-#### 便利二进制包 · 2.6.0
+#### 便利二进制包 · 2.7.0
 
-[apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)
+[apache-seata-2.7.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-bin.tar.gz?action=download)
 
-[ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)
+[ASC](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-bin.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-bin.tar.gz.sha512)
 
 ```mdx-code-block
 </div>
 ```
 
-[2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) · [2.6.0 Quick Start](/docs/user/quickstart/)
+[2.7.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.7.0) · [2.7.0 Quick Start](/docs/user/quickstart/)
 
 1. 版本升级请参考[升级指南](/docs/ops/upgrade)
 2. 更多历史版本下载，请参考[版本历史](/release-history/seata-server)
@@ -109,8 +109,8 @@ gpg --import KEYS
 对已下载的包执行对应命令：
 
 ```bash
-gpg --verify apache-seata-2.6.0-incubating-src.tar.gz.asc apache-seata-2.6.0-incubating-src.tar.gz
-gpg --verify apache-seata-2.6.0-incubating-bin.tar.gz.asc apache-seata-2.6.0-incubating-bin.tar.gz
+gpg --verify apache-seata-2.7.0-incubating-src.zip.asc apache-seata-2.7.0-incubating-src.zip
+gpg --verify apache-seata-2.7.0-incubating-bin.tar.gz.asc apache-seata-2.7.0-incubating-bin.tar.gz
 ```
 
 `Good signature` 表示签名与已导入的密钥匹配。还应确认签署者的密钥指纹；导入 KEYS 本身并不代表已建立对密钥的信任。详见 [ASF 验证指南](https://www.apache.org/info/verification.html)。
@@ -120,8 +120,8 @@ gpg --verify apache-seata-2.6.0-incubating-bin.tar.gz.asc apache-seata-2.6.0-inc
 将下载的包及其 `.sha512` 文件放在同一目录，执行对应命令：
 
 ```bash
-shasum -a 512 -c apache-seata-2.6.0-incubating-src.tar.gz.sha512
-shasum -a 512 -c apache-seata-2.6.0-incubating-bin.tar.gz.sha512
+shasum -a 512 -c apache-seata-2.7.0-incubating-src.zip.sha512
+shasum -a 512 -c apache-seata-2.7.0-incubating-bin.tar.gz.sha512
 ```
 
 输出 `OK` 表示下载内容与公布的校验和一致。

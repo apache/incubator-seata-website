@@ -9,7 +9,7 @@ hide_table_of_contents: true
 
 :::tip
 
-2.6.0 latest version with a major upgrade! This update enforces MCP Server support for the Console, optimizing the netty protocol with simplified configuration, fixing yaml compatibility, enabling branch transaction consolidation for multi-data sources, and removing the @localTCC annotation in Saga mode.
+2.7.0 is out: Benchmark CLI, NamingServer metrics, serializer/codec enhancements, and stability fixes. See the [Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.7.0).
 
 :::
 
@@ -48,23 +48,23 @@ The source archive is the official Apache Seata (incubating) release. The binary
 <div className="release-downloads">
 ```
 
-#### Official source release · 2.6.0
+#### Official source release · 2.7.0
 
-[apache-seata-2.6.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz?action=download)
+[apache-seata-2.7.0-incubating-src.zip](https://www.apache.org/dyn/closer.lua/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-src.zip?action=download)
 
-[ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-src.tar.gz.sha512)
+[ASC](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-src.zip.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-src.zip.sha512)
 
-#### Convenience binary · 2.6.0
+#### Convenience binary · 2.7.0
 
-[apache-seata-2.6.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz?action=download)
+[apache-seata-2.7.0-incubating-bin.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-bin.tar.gz?action=download)
 
-[ASC](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.6.0/apache-seata-2.6.0-incubating-bin.tar.gz.sha512)
+[ASC](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-bin.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/2.7.0/apache-seata-2.7.0-incubating-bin.tar.gz.sha512)
 
 ```mdx-code-block
 </div>
 ```
 
-[2.6.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.6.0) · [2.6.0 Quick Start](/docs/user/quickstart/)
+[2.7.0 Release Notes](https://github.com/apache/incubator-seata/releases/tag/v2.7.0) · [2.7.0 Quick Start](/docs/user/quickstart/)
 
 1.  For version upgrade, please refer to the [upgrade guide](/docs/ops/upgrade)
 2. For more release history downloads, please refer to [Release History](/release-history/seata-server)
@@ -107,8 +107,8 @@ gpg --import KEYS
 Run the command for each archive you downloaded:
 
 ```bash
-gpg --verify apache-seata-2.6.0-incubating-src.tar.gz.asc apache-seata-2.6.0-incubating-src.tar.gz
-gpg --verify apache-seata-2.6.0-incubating-bin.tar.gz.asc apache-seata-2.6.0-incubating-bin.tar.gz
+gpg --verify apache-seata-2.7.0-incubating-src.zip.asc apache-seata-2.7.0-incubating-src.zip
+gpg --verify apache-seata-2.7.0-incubating-bin.tar.gz.asc apache-seata-2.7.0-incubating-bin.tar.gz
 ```
 
 A `Good signature` result verifies the signature against the imported key. Also confirm the signer's key fingerprint; importing KEYS does not by itself establish trust in a key. See the [ASF verification guide](https://www.apache.org/info/verification.html) for details.
@@ -118,8 +118,8 @@ A `Good signature` result verifies the signature against the imported key. Also 
 Keep each archive and its `.sha512` file in the same directory, then run the matching command:
 
 ```bash
-shasum -a 512 -c apache-seata-2.6.0-incubating-src.tar.gz.sha512
-shasum -a 512 -c apache-seata-2.6.0-incubating-bin.tar.gz.sha512
+shasum -a 512 -c apache-seata-2.7.0-incubating-src.zip.sha512
+shasum -a 512 -c apache-seata-2.7.0-incubating-bin.tar.gz.sha512
 ```
 
 An `OK` result confirms that the archive matches the published checksum.
