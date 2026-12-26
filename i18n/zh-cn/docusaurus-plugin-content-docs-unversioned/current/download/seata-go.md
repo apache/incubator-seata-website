@@ -8,7 +8,7 @@ hide_table_of_contents: true
 # 下载
 
 :::tip
-Seata Go v2.1.0 是当前稳定版本，覆盖 AT、TCC、XA、SAGA 等模式，并支持 File、Nacos、Etcd 等注册/配置中心。
+Seata Go v2.2.0 是当前稳定版本，覆盖 AT、TCC、XA、SAGA 等模式，并支持 File、Nacos、Etcd 等注册/配置中心。
 :::
 
 ## 系统要求
@@ -37,25 +37,25 @@ Seata Go v2.1.0 是当前稳定版本，覆盖 AT、TCC、XA、SAGA 等模式，
 <div className="release-downloads">
 ```
 
-### 官方源码包 · 2.1.0
+### 官方源码包 · 2.2.0
 
-[incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download)
+[apache-seata-go-v2.2.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.2.0/apache-seata-go-v2.2.0-incubating-src.tar.gz?action=download)
 
-[ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512)
+[ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.2.0/apache-seata-go-v2.2.0-incubating-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.2.0/apache-seata-go-v2.2.0-incubating-src.tar.gz.sha512)
 
 ```mdx-code-block
 </div>
 ```
 
-[v2.1.0 更新日志](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) · [参考示例](https://github.com/apache/incubator-seata-go-samples)
+[v2.2.0 更新日志](https://github.com/apache/incubator-seata-go/releases/tag/v2.2.0) · [参考示例](https://github.com/apache/incubator-seata-go-samples)
 
 1. 升级时请参考仓库 README，并确保与 Seata Server 的版本依赖保持一致。
 2. 历史版本可在 [Seata Go 存档站点](https://archive.apache.org/dist/incubator/seata/incubator-seata-go/) 获取。
 
 ## 通过 Go Modules 安装
 - （可选）设置代理以提升下载速度：`go env -w GOPROXY=https://goproxy.cn,direct`。
-- 引入 SDK：`go get seata.apache.org/seata-go/v2@v2.1.0`，依赖会写入 `go.mod` / `go.sum`。
-- 在 `go.mod` 中保留 `require seata.apache.org/seata-go/v2 v2.1.0` 并执行 `go mod tidy`，锁定依赖版本。
+- 引入 SDK：`go get seata.apache.org/seata-go/v2@v2.2.0`，依赖会写入 `go.mod` / `go.sum`。
+- 在 `go.mod` 中保留 `require seata.apache.org/seata-go/v2 v2.2.0` 并执行 `go mod tidy`，锁定依赖版本。
 - 提交前使用 `go list seata.apache.org/seata-go/v2/...` 确认依赖解析正常。
 
 
@@ -76,7 +76,7 @@ gpg --import KEYS
 对已下载的包执行对应命令：
 
 ```bash
-gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-src.tar.gz
+gpg --verify apache-seata-go-v2.2.0-incubating-src.tar.gz.asc apache-seata-go-v2.2.0-incubating-src.tar.gz
 ```
 
 `Good signature` 表示签名与已导入的密钥匹配。还应确认签署者的密钥指纹；导入 KEYS 本身并不代表已建立对密钥的信任。详见 [ASF 验证指南](https://www.apache.org/info/verification.html)。
@@ -86,7 +86,7 @@ gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-
 将下载的包及其 `.sha512` 文件放在同一目录，执行对应命令：
 
 ```bash
-shasum -a 512 -c incubator-seata-go-v2.1.0-src.tar.gz.sha512
+shasum -a 512 -c apache-seata-go-v2.2.0-incubating-src.tar.gz.sha512
 ```
 
 输出 `OK` 表示下载内容与公布的校验和一致。

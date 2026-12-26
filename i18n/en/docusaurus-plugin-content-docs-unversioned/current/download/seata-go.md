@@ -8,7 +8,7 @@ hide_table_of_contents: true
 # Download
 
 :::tip
-Seata Go v2.1.0 is the current stable release, covering AT, TCC, SAGA, and XA modes with registry options for file, Nacos, and Etcd.
+Seata Go v2.2.0 is the current stable release, covering AT, TCC, SAGA, and XA modes with registry options for file, Nacos, and Etcd.
 :::
 
 ## System Requirements
@@ -37,25 +37,25 @@ The source archive below is the official Apache Seata Go (incubating) release. G
 <div className="release-downloads">
 ```
 
-### Official source release · 2.1.0
+### Official source release · 2.2.0
 
-[incubator-seata-go-v2.1.0-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz?action=download)
+[apache-seata-go-v2.2.0-incubating-src.tar.gz](https://www.apache.org/dyn/closer.lua/incubator/seata/incubator-seata-go/v2.2.0/apache-seata-go-v2.2.0-incubating-src.tar.gz?action=download)
 
-[ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.1.0/incubator-seata-go-v2.1.0-src.tar.gz.sha512)
+[ASC](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.2.0/apache-seata-go-v2.2.0-incubating-src.tar.gz.asc) · [SHA512](https://downloads.apache.org/incubator/seata/incubator-seata-go/v2.2.0/apache-seata-go-v2.2.0-incubating-src.tar.gz.sha512)
 
 ```mdx-code-block
 </div>
 ```
 
-[v2.1.0 changelog](https://github.com/apache/incubator-seata-go/releases/tag/v2.1.0) · [Samples & docs](https://github.com/apache/incubator-seata-go-samples)
+[v2.2.0 changelog](https://github.com/apache/incubator-seata-go/releases/tag/v2.2.0) · [Samples & docs](https://github.com/apache/incubator-seata-go-samples)
 
 1. For upgrade guidance, follow the project README and keep module dependencies in sync with Seata Server.
 2. Older releases are available from the [Seata Go archive](https://archive.apache.org/dist/incubator/seata/incubator-seata-go/).
 
 ## Install via Go Modules
 - (Optional) Pin a proxy for faster downloads: `go env -w GOPROXY=https://goproxy.cn,direct`.
-- Add the SDK to your module: `go get seata.apache.org/seata-go/v2@v2.1.0` (records to `go.mod` / `go.sum`).
-- Lock the dependency explicitly by keeping `require seata.apache.org/seata-go/v2 v2.1.0` and running `go mod tidy`.
+- Add the SDK to your module: `go get seata.apache.org/seata-go/v2@v2.2.0` (records to `go.mod` / `go.sum`).
+- Lock the dependency explicitly by keeping `require seata.apache.org/seata-go/v2 v2.2.0` and running `go mod tidy`.
 - Verify dependency integrity before committing: `go list seata.apache.org/seata-go/v2/...`.
 
 ## Verify the releases
@@ -75,7 +75,7 @@ gpg --import KEYS
 Run the command for each archive you downloaded:
 
 ```bash
-gpg --verify incubator-seata-go-v2.1.0-src.tar.gz.asc incubator-seata-go-v2.1.0-src.tar.gz
+gpg --verify apache-seata-go-v2.2.0-incubating-src.tar.gz.asc apache-seata-go-v2.2.0-incubating-src.tar.gz
 ```
 
 A `Good signature` result verifies the signature against the imported key. Also confirm the signer's key fingerprint; importing KEYS does not by itself establish trust in a key. See the [ASF verification guide](https://www.apache.org/info/verification.html) for details.
@@ -85,7 +85,7 @@ A `Good signature` result verifies the signature against the imported key. Also 
 Keep each archive and its `.sha512` file in the same directory, then run the matching command:
 
 ```bash
-shasum -a 512 -c incubator-seata-go-v2.1.0-src.tar.gz.sha512
+shasum -a 512 -c apache-seata-go-v2.2.0-incubating-src.tar.gz.sha512
 ```
 
 An `OK` result confirms that the archive matches the published checksum.
