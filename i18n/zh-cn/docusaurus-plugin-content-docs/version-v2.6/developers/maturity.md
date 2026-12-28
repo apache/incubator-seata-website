@@ -43,45 +43,45 @@ toc_max_heading_level: 2
 
 ### LC10 · 发行许可
 
-按 [ASF 发布政策](https://www.apache.org/legal/release-policy.html)检查实际源码包的 LICENSE 与适用的文件头。仓库许可不能单独证明发行包符合要求。
+按 [ASF 发布政策](https://www.apache.org/legal/release-policy.html)检查每个源码包的 `LICENSE`、`NOTICE` 与适用文件头；仅凭仓库许可不能证明发行包符合要求。Seata `2.7.0` 与 Seata Go `2.2.0` 的带日期核查记录（含第三方文件头与许可修复及 CI 检查）见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### LC20 · 依赖许可限制
 
-依据 [ASF 第三方许可指南](https://www.apache.org/legal/resolved.html)审查必需与捆绑依赖。依赖清单只是起点，不等于许可兼容性结论。
+依据 [ASF 第三方许可指南](https://www.apache.org/legal/resolved.html)审查必需与捆绑依赖。自动化检查（如 SkyWalking-Eyes `dependency` 检查、Seata `2.7.0` 二进制包许可校验，以及 Seata Go `2.2.0` 修复后的依赖检查退出码透传）见[发布与许可证据及其范围](#发布与许可证据及其范围)；依赖清单与自动化检查只是起点，不能替代每次发版时对新增及传递依赖的逐版人工复核。
 
 ### LC30 · 依赖的开源属性
 
-记录被评估依赖的版本、上游源码及选用许可，同时检查捆绑的传递依赖。
+每次评估均应记录捆绑依赖的版本、上游源码及选用许可，并覆盖传递依赖。近期合规修复（例如 Seata `2.7.0` 补全 `normalize.css-MIT` 与捆绑字体许可、将 `CDDL+GPL-1.1` 替换为 `CDDL-1.1`，以及 Seata Go `2.2.0` 补齐 Go BSD 与 GitHub MIT 归属）与尚存的核查边界见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### LC40 · 贡献者协议
 
-[ICLA 流程](committer-guide/new-committer_dev.md#2-提交-icla)要求在授予提交权限前完成协议。应由有权限的维护者核对记录，不公开签署文件或个人数据。
+[ICLA 流程](committer-guide/new-committer_dev.md#2-提交-icla)要求在授予提交权限前完成协议备案。截至 2026-12-28，[孵化项目名册](https://whimsy.apache.org/roster/ppmc/seata)中的 ASF LDAP `seata` 组列出 49 名 Committers；应由有权限的维护者核对协议记录，不公开签署文件或个人数据。孵化状态页尚待补录的 SGA 与 IP clearance 日期见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### LC50 · 权属与声明
 
-逐个检查发行包的 LICENSE、NOTICE 与第三方归属说明，保留适当的上游声明，不应将第三方文件头一律替换为 ASF 文件头。
+逐个检查发行包的 `LICENSE`、`NOTICE` 与第三方归属说明，保留适当的上游声明，不应将第三方文件头一律替换为 ASF 文件头。`v2.7.0` 与 `v2.2.0` 的 `NOTICE` 核查（`Copyright 2023-2026 The Apache Software Foundation`）以及 Seata Go `2.2.0` RC1–RC3 归属修复与待回合跟进事项见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ## 版本发布
 
 ### RE10 · 源码发布
 
-[下载页](https://seata.apache.org/download/seata-server/)提供发行制品链接。评估时应检查相应版本源码包的格式与内容。
+[Seata](https://seata.apache.org/download/seata-server/) 与 [Seata Go](https://seata.apache.org/download/seata-go/) 官方下载页均将正式源码发布置顶并提供归档链接。孵化期 10 次源码发布（Seata `2.1.0–2.7.0` 与 Seata Go `2.0.0–2.2.0`）、对应归档目录以及 `downloads.apache.org` 与 `archive.apache.org` 待清理目录见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### RE20 · 发布批准
 
-孵化项目需要社区投票与 IPMC 批准。每次发布都应关联实际投票及结果邮件；两个阶段的门槛见[发布指南](release-guide/release-guide_dev.md)。
+孵化项目需要同时完成 `dev@` 社区投票与 `general@incubator` 上的 IPMC 批准，两个阶段的门槛见[发布指南](release-guide/release-guide_dev.md)。10 次孵化期发布的 `dev@` 与 `general@` 投票结果邮件链接（含 Seata Go `2.2.0` 在 RC3 通过前撤回 RC1 与 RC2 的记录）见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### RE30 · 完整性与签名
 
-对下载的制品验证 SHA-512 校验和及分离签名，并独立核对签名密钥指纹。记录实际结果，不应仅凭文件名推断。
+归档发布随源码包提供分离签名 `.asc`、`.sha512` 校验和以及 [KEYS 签名密钥文件](https://downloads.apache.org/incubator/seata/KEYS)，两个下载页也提供 `gpg` 与 `shasum` 校验命令。评估具体制品时仍应亲自验证校验和、分离签名及签名密钥指纹，不应仅凭文件名推断，带日期的核查记录见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### RE40 · 便利二进制包
 
-源码包是 Apache 正式发行内容；可随附不作单独保证的便利二进制包。按[发布检查清单](release-guide/release-guide_dev.md#3-验证候选版本)验证二进制来源与捆绑许可，并在下载入口清楚区分。
+源码包是 Apache 正式发行内容，可随附不作单独保证的便利二进制包或 Go Modules。[Seata](https://seata.apache.org/download/seata-server/) 与 [Seata Go](https://seata.apache.org/download/seata-go/) 下载页均将官方源码下载与便利二进制包或 Go Modules 明确区分；[发布检查清单](release-guide/release-guide_dev.md#3-验证候选版本)及 Seata `2.7.0` 新增的干净源码重编与二进制包许可检查见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ### RE50 · 发布流程文档
 
-[发布指南](release-guide/release-guide_dev.md)涵盖候选版本准备、验证、投票与公开发布。执行前应按目标发布分支核对命令。
+[发布指南](release-guide/release-guide_dev.md)涵盖候选版本准备、验证、投票与公开发布，孵化期 10 次发布已由 10 位不同的 Release Manager 轮换完成。执行前仍应按目标发布分支核对命令；当前 `release-guide_dev.md` 主要覆盖 Java 仓库，Seata Go 发版操作细节待后续补充或互链，详见[发布与许可证据及其范围](#发布与许可证据及其范围)。
 
 ## 质量
 
@@ -184,6 +184,57 @@ toc_max_heading_level: 2
 ### TB40 · 品牌监测
 
 遵循 [ASF 商标问题报告流程](https://www.apache.org/foundation/marks/reporting.html)，保留有日期且可公开的观察与跟进记录。政策链接本身不能证明已经实施监测。
+
+## 发布与许可证据及其范围
+
+证据核查日期：2026-12-28。
+
+### 孵化期发布与 Release Manager 轮换
+
+- **归档目录与签名密钥：** [Seata 归档目录](https://archive.apache.org/dist/incubator/seata/)、[Seata Go 归档目录](https://archive.apache.org/dist/incubator/seata/incubator-seata-go/)与 [KEYS 签名密钥](https://downloads.apache.org/incubator/seata/KEYS)。
+- **发布矩阵：** 两个仓库共完成 10 次孵化期正式发布（Seata `2.1.0–2.7.0` 共 7 次，Seata Go `2.0.0–2.2.0` 共 3 次），均含源码包、`.asc`、`.sha512` 并对应 Git tag，由 10 位不同的 Release Manager 完成：
+
+| Release | Date (`general@` result / announce) | Release Manager | `dev@` result | `general@` result |
+| --- | --- | --- | --- | --- |
+| Seata `2.1.0` | 2024-08-31 | Min Ji (`jimin`) | [dev@ 结果](https://lists.apache.org/thread/ybo9c5hrx2h2glg2bdgs3t22xg734y7r) | [general@ 结果](https://lists.apache.org/thread/z8jkdjjworfncmvytkpw4h6vngc267o6) |
+| Seata `2.2.0` | 2024-10-10 | Jianbin Chen (`jianbin`) | [dev@ 结果](https://lists.apache.org/thread/pd2l3vrf7bxgl6nnhovt5z2d77f3m0sl) | [general@ 结果](https://lists.apache.org/thread/pgqrf4qcy9pldvjfjv4dhxwnrdpvqykd) |
+| Seata `2.3.0` | 2025-03-18 | Te Wang (`yixia`) | [dev@ 结果](https://lists.apache.org/thread/yc16ch0s99yfvhb7xvvw6d0gmjdh0r1j) | [general@ 结果](https://lists.apache.org/thread/gjrsqwymkqnnmb0zs67pvn6zddhlhkxo) |
+| Seata `2.4.0` | 2025-06-27 | Zhengtao Zhong (`jsbxyyx`) | [dev@ 结果](https://lists.apache.org/thread/qj26l6fdw4d30txycz5nyz2dsqohyd0h) | [general@ 结果](https://lists.apache.org/thread/gqc5wqwbl7obgrxf6fdb1gplwxgf6hw9) |
+| Seata `2.5.0` | 2025-08-01 | Jingliu Xiong (`xjlgod`) | [dev@ 结果](https://lists.apache.org/thread/508srd74ylktff11od75snog7oyry9ds) | [general@ 结果](https://lists.apache.org/thread/fqyckn09y0rn3ztyk460m7j06ogbbvg9) |
+| Seata Go `2.0.0` | 2025-09-24 | Feng Zhang (`zfeng`) | [dev@ 结果](https://lists.apache.org/thread/zg3l67p09nrrllcy4t3oq77zwohrwklw) | [general@ 结果](https://lists.apache.org/thread/pl0p8w41xv3pll9451clqmdj8jyrry8g) |
+| Seata `2.6.0` | 2026-02-10 | Jiawei Zhang (`zhangjiawei`) | [dev@ 结果](https://lists.apache.org/thread/h6vmv8n4rnzfgwyndfjx3kc5sg0zdld7) | [general@ 结果](https://lists.apache.org/thread/28n9jxdph0x8wkj4vh7xmw7kxgopozl7) |
+| Seata Go `2.1.0` | 2026-03-10 | Xiaofeng Lv (`lxfeng`) | [dev@ 结果](https://lists.apache.org/thread/s3hno7svrfobcoz5zzpowjbqr4kkcl8m) | [general@ 结果](https://lists.apache.org/thread/xs3kjyxm5l53nl66r56o4p5dz5p15hpx) |
+| Seata `2.7.0` | 2026-12-13（[2026-12-17 发布公告](https://lists.apache.org/thread/91kofs60t3tnts80ofjvk8w10xfp71yx)） | Minghua Xie (`minghua`) | [dev@ 结果](https://lists.apache.org/thread/mb2jxh6pwh6rmok7gf4v4cwwzoqdk9z6) | [general@ 结果](https://lists.apache.org/thread/65nkrxbb613dq4noyw1wktrq1t1c1s9w) |
+| Seata Go `2.2.0` | 2026-12-26（[发布公告](https://lists.apache.org/thread/5fjccq5bvkprqyjw190mw43ng5dp6j5c)） | Tun Guo / FinnTew (`tew`) | [dev@ 结果](https://lists.apache.org/thread/nsg8z6nmyqxmtqf3nf0qt2g99rp9z0rt) | [general@ 结果](https://lists.apache.org/thread/f2gpdrtqp3rfx6cy3k8jhywvd3wqvsot) |
+
+### Seata Go `2.2.0` RC1–RC3 归属修复与后续 CI 检查闭环
+
+- **RC1：** [incubator-seata-go#1210](https://github.com/apache/incubator-seata-go/pull/1210) 补入 Go BSD 全文；RC1 [dev@ 投票](https://lists.apache.org/thread/b8vql7t2dm7g739cz1k7pfjt2wm2mcbd)于 2026-12-05 撤回（[撤回邮件](https://lists.apache.org/thread/s85wzn705rztpwq860pm7y6v30fp7j19)）。随后合入：
+  - [incubator-seata-go#1240](https://github.com/apache/incubator-seata-go/pull/1240)：将 `NOTICE` 年份更新至 2026。
+  - [incubator-seata-go#1241](https://github.com/apache/incubator-seata-go/pull/1241)：恢复 `pkg/datasource/sql/util/{convert,ctxutil,sql}.go` 的 Go Authors BSD 头、纠正 `lockkey.go` 归属、移除 `.github` 宽泛豁免、新增 `.licenserc-go-bsd.yaml` CI 检查并修复依赖检查退出码透传。
+  - [incubator-seata-go#1244](https://github.com/apache/incubator-seata-go/pull/1244)：保留 `codeql.yml` 的 GitHub MIT 许可。
+- **RC2：** 通过 [dev@ 投票](https://lists.apache.org/thread/rks54z6k037kbgc52n2rz3wpdhk674yw)后送审 [general@](https://lists.apache.org/thread/l86g39wchqo7zh1jgto8qygtxllgf3t0)；2026-12-10 IPMC 评审指出 `pkg/util/convert/convert.go` 归属问题（[评审意见](https://lists.apache.org/thread/16wwwrdzoq6nso51mzx5brspxtkvnhko)），并提醒 `KEYS` 应使用 `downloads.apache.org`（[KEYS 提醒](https://lists.apache.org/thread/993ylw2m5vkqpwzo5376xcd0ft2wnyh4)）；Release Manager 于当日撤回 RC2（[撤回邮件](https://lists.apache.org/thread/rsjw46lfdgmjtw2y3w5kcqb2y3h4gdp6)）。
+- **RC3：** 2026-12-11 [incubator-seata-go#1259](https://github.com/apache/incubator-seata-go/pull/1259) 在 `2.2.0-release` 分支恢复 `pkg/util/convert/convert.go` 的 Go Authors BSD 头、更新 `LICENSE` 并纳入 `.licenserc-go-bsd.yaml`；RC3 经 `dev@` 多人独立验包（3 binding + 3 non-binding，[dev@ 结果](https://lists.apache.org/thread/nsg8z6nmyqxmtqf3nf0qt2g99rp9z0rt)）并获 `general@` 3 IPMC binding `+1` 通过（[general@ 结果](https://lists.apache.org/thread/f2gpdrtqp3rfx6cy3k8jhywvd3wqvsot)），于 2026-12-26 发布（[发布公告](https://lists.apache.org/thread/5fjccq5bvkprqyjw190mw43ng5dp6j5c)）。
+
+### Seata `2.7.0` 发布与合规检查闭环
+
+- [incubator-seata#8336](https://github.com/apache/incubator-seata/pull/8336)：清理 `.licenserc.yaml` 排除注释并将 `README.md` 的 `LICENSE` 链接改为相对路径。
+- [incubator-seata#8338](https://github.com/apache/incubator-seata/pull/8338)：补全捆绑字体许可并修复发布组装合规。
+- [incubator-seata#8378](https://github.com/apache/incubator-seata/pull/8378)：将 `2.7.0` 合规修复（如 `normalize.css-MIT`、ANTLR MySQL grammar `META-INF/LICENSE`、`PathMap.js` Snap.svg 归属、将 `CDDL+GPL-1.1` 替换为 `CDDL-1.1`）合入 `2.x`。
+- [incubator-seata#8374](https://github.com/apache/incubator-seata/pull/8374) 与 [incubator-seata#8395](https://github.com/apache/incubator-seata/pull/8395)：新增 `.github/workflows/source-archive-build.yml` 与 `script/release/verify_binary_licenses.py`，在 CI 中从干净源码包离线重编并校验二进制包法律文件，配合 `.github/workflows/license-checker.yaml`（SkyWalking-Eyes `header` 与 `dependency` 检查）。
+
+### 下载页、ICLA 与版权声明
+
+- **官方下载页：** [seata.apache.org/download/seata-server/](https://seata.apache.org/download/seata-server/)（经 [incubator-seata-website#1152](https://github.com/apache/incubator-seata-website/pull/1152) 更新至 `2.7.0`）与 [seata.apache.org/download/seata-go/](https://seata.apache.org/download/seata-go/)（经 [incubator-seata-website#1153](https://github.com/apache/incubator-seata-website/pull/1153) 更新至 `2.2.0`）均置顶官方源码发布，明确区分便利二进制包 / Go Modules，提供 `closer.lua`、`.asc`/`.sha512`、`KEYS` 与 `gpg`/`shasum` 校验命令。
+- **ICLA 与名册：** ASF LDAP `seata` 组截至 2026-12-28 在[孵化项目名册](https://whimsy.apache.org/roster/ppmc/seata)列出 49 名 Committers；不公开个人数据或签署文件。
+- **版权声明：** `v2.7.0` 与 `v2.2.0` 的 `NOTICE` 均为 `Copyright 2023-2026 The Apache Software Foundation`，并保留上游归属说明。
+
+### 证据范围与待跟进项
+
+- **Seata Go `master` 回合与历史归档：** [incubator-seata-go#1284](https://github.com/apache/incubator-seata-go/pull/1284)（将 `#1259` 回合到 `master`）截至 2026-12-28 仍为 OPEN；历史 `2.0.0` 与 `2.1.0` 归档仍含修复前文件，`v2.2.0` 已修正。
+- **分发与归档目录清理：** `downloads.apache.org/incubator/seata/` 截至 2026-12-28 仍保留上一版本 `2.6.0/` 与 `incubator-seata-go/v2.1.0/`（旧文件名 `incubator-seata-go-v2.1.0-src.tar.gz`，已在 `v2.2.0` 规范化），`archive.apache.org/dist/incubator/seata/incubator-seata-go/2.0.0/` 残留历史子目录 `2.0.0-RC1/`；若旧分支不再维护，建议后续清理 `downloads` 仅留 `archive`。
+- **孵化状态页更新：** [孵化状态页](https://incubator.apache.org/projects/seata.html)截至 2026-12-28 的 News 停留在 `2025-08-17`（待补 5 次发布与近期新成员），且 Copyright / Verify distribution rights / Committers 行仍为空（`-`）；SGA 与 IP clearance 完成日期需由 PPMC 与导师补录。
+- **复核与文档边界：** CI 依赖许可检查与构建清单不能替代每次发版时对新增及传递依赖的逐版人工复核；官网 `release-guide_dev.md` 主要覆盖 Java 仓库，Seata Go 发版操作细节待后续补充或互链。
 
 ## 品牌证据及其范围
 
