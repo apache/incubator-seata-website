@@ -194,7 +194,7 @@ toc_max_heading_level: 2
 - **归档目录与签名密钥：** [Seata 归档目录](https://archive.apache.org/dist/incubator/seata/)、[Seata Go 归档目录](https://archive.apache.org/dist/incubator/seata/incubator-seata-go/)与 [KEYS 签名密钥](https://downloads.apache.org/incubator/seata/KEYS)。
 - **发布矩阵：** 两个仓库共完成 10 次孵化期正式发布（Seata `2.1.0–2.7.0` 共 7 次，Seata Go `2.0.0–2.2.0` 共 3 次），均含源码包、`.asc`、`.sha512` 并对应 Git tag，由 10 位不同的 Release Manager 完成：
 
-| Release | Date (`general@` result / announce) | Release Manager | `dev@` result | `general@` result |
+| 版本 | 日期（`general@` 结果 / 公告） | Release Manager | `dev@` 结果 | `general@` 结果 |
 | --- | --- | --- | --- | --- |
 | Seata `2.1.0` | 2024-08-31 | Min Ji (`jimin`) | [dev@ 结果](https://lists.apache.org/thread/ybo9c5hrx2h2glg2bdgs3t22xg734y7r) | [general@ 结果](https://lists.apache.org/thread/z8jkdjjworfncmvytkpw4h6vngc267o6) |
 | Seata `2.2.0` | 2024-10-10 | Jianbin Chen (`jianbin`) | [dev@ 结果](https://lists.apache.org/thread/pd2l3vrf7bxgl6nnhovt5z2d77f3m0sl) | [general@ 结果](https://lists.apache.org/thread/pgqrf4qcy9pldvjfjv4dhxwnrdpvqykd) |

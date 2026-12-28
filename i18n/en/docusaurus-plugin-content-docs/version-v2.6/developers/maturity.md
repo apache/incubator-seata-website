@@ -73,7 +73,7 @@ For a podling, both a community vote on `dev@` and IPMC approval on `general@inc
 
 ### RE30 · Integrity and signatures
 
-Archived releases include source tarballs, detached `.asc` signatures and `.sha512` checksums alongside the [signing KEYS](https://downloads.apache.org/incubator/seata/KEYS) file, and both download pages provide `gpg` and `shasum` verification commands. Reviewers should still verify checksums, detached signatures and signing-key fingerprints directly for any assessed artifact rather than inferring them from file names; see [Release and licensing evidence and its scope](#release-and-licensing-evidence-and-its-scope).
+Archived releases include source archives, detached `.asc` signatures and `.sha512` checksums alongside the [signing KEYS](https://downloads.apache.org/incubator/seata/KEYS) file, and both download pages provide `gpg` and `shasum` verification commands. Reviewers should still verify checksums, detached signatures and signing-key fingerprints directly for any assessed artifact rather than inferring them from file names; see [Release and licensing evidence and its scope](#release-and-licensing-evidence-and-its-scope).
 
 ### RE40 · Convenience binaries
 
